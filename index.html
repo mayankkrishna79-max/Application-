@@ -228,6 +228,7 @@
         .preview-wrapper {
             display: flex;
             justify-content: center;
+            overflow-x: auto;
         }
 
         .a4-sheet {
@@ -327,24 +328,50 @@
             margin-bottom: 12px;
         }
 
-        /* Print Media Query */
+        /* Reliable Print Fix for Desktop & Mobile Browsers */
+        @page {
+            size: A4 portrait;
+            margin: 12mm;
+        }
+
         @media print {
-            body {
-                background: white;
+            html, body {
+                background: #fff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                height: auto !important;
             }
-            header, .form-panel {
-                display: none !important;
+
+            body * {
+                visibility: hidden;
             }
-            .container {
-                display: block;
-                margin: 0;
-                padding: 0;
+
+            #applicationPreview,
+            #applicationPreview * {
+                visibility: visible !important;
             }
-            .a4-sheet {
-                box-shadow: none;
-                width: 100%;
-                min-height: auto;
-                padding: 12mm 15mm;
+
+            .container,
+            .preview-wrapper {
+                display: block !important;
+                position: static !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                overflow: visible !important;
+            }
+
+            #applicationPreview {
+                position: absolute !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 5mm 8mm !important;
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
             }
         }
     </style>
@@ -480,7 +507,7 @@
         </div>
 
         <div class="btn-group">
-            <button type="button" class="btn-print" onclick="window.print()">🖨️ प्रिंट / PDF सेव करें</button>
+            <button type="button" class="btn-print" onclick="printApplication()">🖨️ प्रिंट / PDF सेव करें</button>
             <button type="button" class="btn-reset" onclick="resetForm()">रीसेट (Reset)</button>
         </div>
 
@@ -538,4 +565,329 @@
             hi: "पुरुष शिक्षकों को अधिकतम दो जीवित संतानों तक 15 दिनों का सवैतनिक पितृत्व अवकाश (प्रसव के 15 दिन पूर्व से 6 माह के अंदर) देय है।",
             en: "Male teachers are entitled to 15 days of paid Paternity Leave (from 15 days prior to delivery up to 6 months after) for up to two children.",
             titleHi: "पितृत्व अवकाश (Paternity Leave - 15 दिन)",
-            titleEn: "Pater
+            titleEn: "Paternity Leave (15 Days)"
+        },
+        CCL: {
+            hi: "महिला शिक्षिकाओं (एवं पात्र एकल पुरुष अभिभावक) को 18 वर्ष से कम आयु के दो संतानों की देखभाल हेतु पूरे सेवाकाल में अधिकतम 730 दिनों का CCL देय है।",
+            en: "Up to 730 days of Child Care Leave (CCL) during entire service for taking care of up to two children below 18 years of age.",
+            titleHi: "शिशु देखभाल अवकाश (Child Care Leave - CCL)",
+            titleEn: "Child Care Leave (CCL)"
+        },
+        COMP: {
+            hi: "विभागीय आदेशानुसार अवकाश के दिनों में विद्यालय / निर्वाचन / प्रशिक्षण कार्य करने के बदले क्षतिपूरक अवकाश देय होता है।",
+            en: "Compensatory Leave is granted against official duty performed on holidays as per departmental orders.",
+            titleHi: "क्षतिपूरक अवकाश (Compensatory Leave)",
+            titleEn: "Compensatory Leave"
+        }
+    };
+
+    function formatDate(dateStr) {
+        if (!dateStr) return "____/____/2026";
+        const parts = dateStr.split("-");
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function calculateDays() {
+        const from = document.getElementById("fromDate").value;
+        const to = document.getElementById("toDate").value;
+        if (from && to) {
+            const d1 = new Date(from);
+            const d2 = new Date(to);
+            const diffTime = d2 - d1;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
+            if (diffDays > 0) {
+                document.getElementById("totalDays").value = diffDays;
+            }
+        }
+        updatePreview();
+    }
+
+    function onLeaveTypeChange() {
+        const type = document.getElementById("leaveType").value;
+        const lang = document.getElementById("lang").value;
+        const infoBox = document.getElementById("leaveRuleInfo");
+        infoBox.innerHTML = `<strong>${lang === 'hi' ? 'विभागीय नियम:' : 'Bihar Rule:'}</strong> ${leaveRules[type][lang]}`;
+
+        const authSelect = document.getElementById("authority");
+        if (["MAT", "PAT", "CCL", "EL"].includes(type)) {
+            authSelect.value = "DEO";
+        } else if (type === "ML") {
+            authSelect.value = "BEO";
+        } else {
+            authSelect.value = "HM";
+        }
+        updatePreview();
+    }
+
+    function getAttachmentsText(type, lang) {
+        if (lang === "hi") {
+            switch (type) {
+                case "ML": return "निबंधित चिकित्सक का चिकित्सा प्रमाण-पत्र (Medical Certificate) संलग्न।";
+                case "MAT": return "चिकित्सक का प्रसव संबंधी प्रमाण-पत्र (EDD/Delivery Certificate) संलग्न।";
+                case "PAT": return "शिशु का जन्म प्रमाण-पत्र / चिकित्सकीय प्रमाण-पत्र संलग्न।";
+                case "CCL": return "संतान का जन्म प्रमाण-पत्र / विद्यालय प्रमाण-पत्र संलग्न।";
+                case "COMP": return "अवकाश अवधि में कार्य करने से संबंधित विभागीय आदेश की छायाप्रति संलग्न।";
+                default: return "आवश्यकतानुसार (लागू होने पर)।";
+            }
+        } else {
+            switch (type) {
+                case "ML": return "Medical Certificate issued by a registered medical practitioner.";
+                case "MAT": return "Medical / Expected Date of Delivery (EDD) Certificate.";
+                case "PAT": return "Birth Certificate / Hospital Discharge Summary.";
+                case "CCL": return "Child's Birth Certificate / School Bonafide Certificate.";
+                case "COMP": return "Copy of Departmental Duty Order for holiday work.";
+                default: return "Not Applicable / As required.";
+            }
+        }
+    }
+
+    function updatePreview() {
+        const lang = document.getElementById("lang").value;
+        const type = document.getElementById("leaveType").value;
+        const authority = document.getElementById("authority").value;
+        const name = document.getElementById("teacherName").value || "______________________";
+        const designation = document.getElementById("designation").value;
+        const teacherId = document.getElementById("teacherId").value || "______________";
+        const mobile = document.getElementById("mobile").value || "______________";
+        const school = document.getElementById("schoolName").value || "____________________________________";
+        const block = document.getElementById("blockName").value || "____________";
+        const district = document.getElementById("districtName").value || "____________";
+        const fromDate = formatDate(document.getElementById("fromDate").value);
+        const toDate = formatDate(document.getElementById("toDate").value);
+        const totalDays = document.getElementById("totalDays").value || "1";
+        const availedDays = document.getElementById("availedDays").value || "0";
+        const reason = document.getElementById("reason").value || (lang === "hi" ? "अपरिहार्य पारिवारिक / व्यक्तिगत कार्य" : "urgent personal/family work");
+        const leaveAddress = document.getElementById("leaveAddress").value || (lang === "hi" ? "उपरोक्त विद्यालय/गृह पता" : "Same as residential address");
+
+        const today = new Date().toLocaleDateString("en-GB");
+        const preview = document.getElementById("applicationPreview");
+
+        if (lang === "hi") {
+            let toHtml = "";
+            if (authority === "HM") {
+                toHtml = `सेवा में,<br>
+                          <strong>श्रीमान् प्रधानाध्यापक / प्रभारी प्रधानाध्यापक,</strong><br>
+                          ${school},<br>
+                          प्रखंड- ${block}, जिला- ${district} (बिहार)`;
+            } else if (authority === "BEO") {
+                toHtml = `सेवा में,<br>
+                          <strong>श्रीमान् प्रखंड शिक्षा पदाधिकारी (BEO),</strong><br>
+                          प्रखंड- ${block}, जिला- ${district}<br>
+                          <em>द्वारा: प्रधानाध्यापक, ${school}</em>`;
+            } else {
+                toHtml = `सेवा में,<br>
+                          <strong>श्रीमान् जिला कार्यक्रम पदाधिकारी (स्थापना),</strong><br>
+                          शिक्षा विभाग, जिला- ${district} (बिहार)<br>
+                          <em>द्वारा: प्रधानाध्यापक, ${school}, प्रखंड- ${block}</em>`;
+            }
+
+            preview.innerHTML = `
+                <div class="doc-header">
+                    <h3>बिहार सरकार — शिक्षा विभाग</h3>
+                    <p>शिक्षक अवकाश आवेदन प्रपत्र (Teacher Leave Application Format)</p>
+                </div>
+
+                <div class="to-section">
+                    ${toHtml}
+                </div>
+
+                <div class="subject-line">
+                    विषय: ${totalDays} दिनों के ${leaveRules[type].titleHi} की स्वीकृति के संबंध में।
+                </div>
+
+                <p>महाशय,</p>
+
+                <p class="body-text">
+                    सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। मुझे <strong>${reason}</strong> के कारण दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिन</strong> के <strong>${leaveRules[type].titleHi}</strong> की अति आवश्यकता है।
+                </p>
+
+                <table class="details-table">
+                    <tr>
+                        <th>1. आवेदक शिक्षक का नाम एवं पद</th>
+                        <td>${name} (${designation})</td>
+                    </tr>
+                    <tr>
+                        <th>2. e-Shikshakosh ID / UAN</th>
+                        <td>${teacherId}</td>
+                    </tr>
+                    <tr>
+                        <th>3. अवकाश का प्रकार</th>
+                        <td><strong>${leaveRules[type].titleHi}</strong></td>
+                    </tr>
+                    <tr>
+                        <th>4. अवकाश की अवधि एवं कुल दिन</th>
+                        <td>दिनांक ${fromDate} से ${toDate} तक (कुल ${totalDays} दिन)</td>
+                    </tr>
+                    <tr>
+                        <th>5. पूर्व में उपभोगित अवकाश (चालू वर्ष)</th>
+                        <td>${availedDays} दिन</td>
+                    </tr>
+                    <tr>
+                        <th>6. अवकाश अवधि में पत्राचार का पता एवं मो. नं.</th>
+                        <td>${leaveAddress} (मो.: ${mobile})</td>
+                    </tr>
+                    <tr>
+                        <th>7. संलग्न प्रमाण-पत्र (यदि लागू हो)</th>
+                        <td>${getAttachmentsText(type, "hi")}</td>
+                    </tr>
+                </table>
+
+                <p class="closing-text">
+                    अतः श्रीमान् से विनम्र प्रार्थना है कि उपरोक्त वर्णित परिस्थिति पर सहानुभूतिपूर्वक विचार करते हुए दिनांक ${fromDate} से ${toDate} तक (${totalDays} दिन) का <strong>${leaveRules[type].titleHi}</strong> स्वीकृत करने की कृपा की जाए। इसके लिए मैं सदा आपका आभारी रहूँगा/रहूँगी।
+                </p>
+
+                <div class="signature-grid">
+                    <div class="sig-box">
+                        <strong>दिनांक:</strong> ${today}<br>
+                        <strong>स्थान:</strong> ${block}, ${district}
+                    </div>
+                    <div class="sig-box sig-right">
+                        भवदीय / भवदीया<br><br>
+                        <strong>(${name})</strong><br>
+                        ${designation}<br>
+                        e-Shikshakosh ID: ${teacherId}
+                    </div>
+                </div>
+
+                <div class="office-use">
+                    <h4>केवल कार्यालय उपयोग हेतु (प्रधानाध्यापक / सक्षम प्राधिकार की अनुशंसा)</h4>
+                    <p>आवेदक शिक्षक का अवकाश लेखा (Leave Account) जाँच लिया गया है। दिनांक ${fromDate} से ${toDate} तक कुल ${totalDays} दिनों के <strong>${leaveRules[type].titleHi}</strong> की स्वीकृति हेतु अनुशंसित / स्वीकृत किया जाता है।</p>
+                    <br><br>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span><strong>ज्ञापांक / पंजी संख्या:</strong> ______________</span>
+                        <span><strong>हस्ताक्षर एवं मुहर (प्रधानाध्यापक / प्राधिकार)</strong></span>
+                    </div>
+                </div>
+            `;
+        } else {
+            let toHtml = "";
+            if (authority === "HM") {
+                toHtml = `To,<br>
+                          <strong>The Headmaster / In-charge Headmaster,</strong><br>
+                          ${school},<br>
+                          Block- ${block}, District- ${district} (Bihar)`;
+            } else if (authority === "BEO") {
+                toHtml = `To,<br>
+                          <strong>The Block Education Officer (BEO),</strong><br>
+                          Block- ${block}, District- ${district}<br>
+                          <em>Through: The Headmaster, ${school}</em>`;
+            } else {
+                toHtml = `To,<br>
+                          <strong>The District Programme Officer (Establishment),</strong><br>
+                          Education Department, District- ${district} (Bihar)<br>
+                          <em>Through: The Headmaster, ${school}, Block- ${block}</em>`;
+            }
+
+            preview.innerHTML = `
+                <div class="doc-header">
+                    <h3>GOVERNMENT OF BIHAR — EDUCATION DEPARTMENT</h3>
+                    <p>Teacher Leave Application Format</p>
+                </div>
+
+                <div class="to-section">
+                    ${toHtml}
+                </div>
+
+                <div class="subject-line">
+                    Subject: Application for grant of ${leaveRules[type].titleEn} for ${totalDays} day(s).
+                </div>
+
+                <p>Sir / Madam,</p>
+
+                <p class="body-text">
+                    With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, beg to state that I need to avail <strong>${leaveRules[type].titleEn}</strong> for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong> due to <strong>${reason}</strong>.
+                </p>
+
+                <table class="details-table">
+                    <tr>
+                        <th>1. Name & Designation of Teacher</th>
+                        <td>${name} (${designation})</td>
+                    </tr>
+                    <tr>
+                        <th>2. e-Shikshakosh ID / UAN</th>
+                        <td>${teacherId}</td>
+                    </tr>
+                    <tr>
+                        <th>3. Nature of Leave Applied For</th>
+                        <td><strong>${leaveRules[type].titleEn}</strong></td>
+                    </tr>
+                    <tr>
+                        <th>4. Period & Total Days of Leave</th>
+                        <td>From ${fromDate} to ${toDate} (${totalDays} Day(s))</td>
+                    </tr>
+                    <tr>
+                        <th>5. Leave Already Availed (Current Year)</th>
+                        <td>${availedDays} Day(s)</td>
+                    </tr>
+                    <tr>
+                        <th>6. Address & Contact During Leave</th>
+                        <td>${leaveAddress} (Mob: ${mobile})</td>
+                    </tr>
+                    <tr>
+                        <th>7. Supporting Documents Enclosed</th>
+                        <td>${getAttachmentsText(type, "en")}</td>
+                    </tr>
+                </table>
+
+                <p class="closing-text">
+                    Therefore, I kindly request you to grant me <strong>${leaveRules[type].titleEn}</strong> from ${fromDate} to ${toDate} (${totalDays} day(s)). I shall resume my duties promptly upon expiry of the leave.
+                </p>
+
+                <div class="signature-grid">
+                    <div class="sig-box">
+                        <strong>Date:</strong> ${today}<br>
+                        <strong>Place:</strong> ${block}, ${district}
+                    </div>
+                    <div class="sig-box sig-right">
+                        Yours faithfully,<br><br>
+                        <strong>(${name})</strong><br>
+                        ${designation}<br>
+                        e-Shikshakosh ID: ${teacherId}
+                    </div>
+                </div>
+
+                <div class="office-use">
+                    <h4>FOR OFFICE USE ONLY (RECOMMENDATION / SANCTION)</h4>
+                    <p>Verified from the Teacher's Leave Register. ${leaveRules[type].titleEn} for ${totalDays} day(s) from ${fromDate} to ${toDate} is hereby recommended / sanctioned.</p>
+                    <br><br>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span><strong>Memo / Register No.:</strong> ______________</span>
+                        <span><strong>Signature & Seal (Headmaster / Authority)</strong></span>
+                    </div>
+                </div>
+            `;
+        }
+    }
+
+    function printApplication() {
+        updatePreview();
+        setTimeout(() => {
+            window.print();
+        }, 150);
+    }
+
+    function resetForm() {
+        document.querySelectorAll("input, textarea").forEach(el => {
+            if (el.id === "totalDays") el.value = "1";
+            else if (el.id === "availedDays") el.value = "0";
+            else el.value = "";
+        });
+        updatePreview();
+    }
+
+    function initApp() {
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("fromDate").value = today;
+        document.getElementById("toDate").value = today;
+        onLeaveTypeChange();
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+        initApp();
+    }
+</script>
+
+</body>
+</html>
