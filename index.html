@@ -4,19 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light only">
-    <title>Bihar Teacher Leave Application Generator | बिहार शिक्षक अवकाश आवेदन पत्र</title>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Bihar Teacher Leave Application Generator | बिहार शिक्षक अवकाश आवेदन पत्र (SOP 2026)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            color-scheme: light only;
             --primary: #1e3a8a;
-            --primary-light: #eff6ff;
-            --whatsapp: #25D366;
-            --whatsapp-dark: #128C7E;
+            --primary-light: #2563eb;
+            --bg-app: #f1f5f9;
             --border: #cbd5e1;
-            --text: #1e293b;
-            --muted: #64748b;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
         }
 
         * {
@@ -25,135 +22,31 @@
             padding: 0;
         }
 
-        html, body {
+        body {
             font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-            background-color: #f1f5f9 !important;
-            color: #1e293b !important;
-            line-height: 1.6;
-        }
-
-        /* Mandatory First-Time WhatsApp Channel Modal */
-        .wa-gate-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(4px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            padding: 1rem;
-        }
-
-        .wa-gate-overlay.hidden {
-            display: none !important;
-        }
-
-        .wa-gate-card {
-            background: #ffffff;
-            max-width: 440px;
-            width: 100%;
-            border-radius: 14px;
-            padding: 1.8rem 1.5rem;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            border-top: 5px solid var(--whatsapp);
-        }
-
-        .wa-gate-icon {
-            width: 58px;
-            height: 58px;
-            background: #dcfce7;
-            color: var(--whatsapp-dark);
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 0.9rem;
-        }
-
-        .wa-gate-card h3 {
-            font-size: 1.2rem;
-            color: #0f172a;
-            margin-bottom: 0.5rem;
-        }
-
-        .wa-gate-card p {
-            font-size: 0.9rem;
-            color: #475569;
-            margin-bottom: 1.2rem;
-            line-height: 1.55;
-        }
-
-        .wa-gate-join-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            width: 100%;
-            background: var(--whatsapp);
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.98rem;
-            padding: 0.8rem 1rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
-            transition: background 0.2s, transform 0.15s;
-            margin-bottom: 0.75rem;
-        }
-
-        .wa-gate-join-btn:hover {
-            background: var(--whatsapp-dark);
-            transform: translateY(-1px);
-        }
-
-        .wa-gate-verify-btn {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 8px;
-            border: 1px solid #cbd5e1;
-            background: #f8fafc;
-            color: #64748b;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: not-allowed;
-            transition: all 0.2s;
-        }
-
-        .wa-gate-verify-btn.unlocked {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--primary);
-            cursor: pointer;
-        }
-
-        .wa-gate-verify-btn.unlocked:hover {
-            background: #172554;
-        }
-
-        .wa-gate-note {
-            font-size: 0.76rem;
-            color: #64748b;
-            margin-top: 0.7rem;
+            background-color: var(--bg-app);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
         }
 
         /* Header */
-        header {
-            background: var(--primary);
+        .app-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
             color: white;
-            padding: 0.9rem 1.5rem;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            padding: 0.9rem 1.25rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
             display: flex;
             flex-wrap: wrap;
-            justify-content: space-between;
             align-items: center;
-            gap: 0.85rem;
+            justify-content: space-between;
+            gap: 0.75rem;
         }
 
         .header-title h1 {
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             font-weight: 700;
+            letter-spacing: -0.01em;
         }
 
         .header-title p {
@@ -161,410 +54,245 @@
             opacity: 0.9;
         }
 
-        .header-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.6rem;
+        .header-badge {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.3rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
         }
 
-        .wa-header-btn, .rule-header-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.84rem;
-            padding: 0.5rem 0.95rem;
-            border-radius: 50px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-            transition: background-color 0.2s, transform 0.15s;
-        }
-
-        .wa-header-btn {
-            background-color: var(--whatsapp);
-        }
-
-        .wa-header-btn:hover {
-            background-color: var(--whatsapp-dark);
-            transform: translateY(-1px);
-        }
-
-        .rule-header-btn {
-            background-color: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-        }
-
-        .rule-header-btn:hover {
-            background-color: rgba(255, 255, 255, 0.28);
-            transform: translateY(-1px);
-        }
-
-        /* Main Layout */
-        .container {
-            max-width: 1280px;
-            margin: 1.5rem auto;
-            padding: 0 1rem;
+        /* Layout Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 1rem auto;
+            padding: 0 0.9rem 5rem;
             display: grid;
             grid-template-columns: 440px 1fr;
-            gap: 1.5rem;
-        }
-
-        @media (max-width: 980px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-            header {
-                justify-content: center;
-                text-align: center;
-            }
-            .header-actions {
-                justify-content: center;
-            }
+            gap: 1.25rem;
+            align-items: start;
         }
 
         /* Form Panel */
         .form-panel {
-            background: #ffffff;
-            padding: 1.4rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            height: fit-content;
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+            border: 1px solid #e2e8f0;
         }
 
-        .form-panel-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid var(--primary-light);
-            gap: 8px;
-        }
-
-        .form-panel-header h2 {
-            font-size: 1.05rem;
-            color: var(--primary);
-        }
-
-        .saved-badge {
-            font-size: 0.73rem;
-            background: #dcfce7;
-            color: #166534;
-            padding: 0.22rem 0.55rem;
-            border-radius: 999px;
+        .section-title {
+            font-size: 0.95rem;
             font-weight: 700;
-            white-space: nowrap;
+            color: var(--primary);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.45rem;
+            margin: 1rem 0 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
-        .form-group {
-            margin-bottom: 0.85rem;
+        .section-title:first-child {
+            margin-top: 0;
         }
 
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
+            gap: 0.7rem;
         }
 
-        .form-row-3 {
-            display: grid;
-            grid-template-columns: 1fr 1fr 0.8fr;
-            gap: 0.65rem;
-        }
-
-        @media (max-width: 480px) {
-            .form-row, .form-row-3 {
-                grid-template-columns: 1fr;
-            }
+        .form-group {
+            margin-bottom: 0.75rem;
         }
 
         label {
             display: block;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 0.3rem;
             color: #334155;
+            margin-bottom: 0.25rem;
         }
 
         input[type="text"],
-        input[type="number"],
         input[type="date"],
+        input[type="tel"],
         select,
         textarea {
             width: 100%;
-            padding: 0.55rem 0.75rem;
+            padding: 0.55rem 0.7rem;
             border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 0.9rem;
+            border-radius: 8px;
+            font-size: 16px;
             font-family: inherit;
-            background-color: #ffffff;
-            color: #1e293b;
-            transition: border-color 0.2s;
+            color: var(--text-dark);
+            background-color: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        input:focus, select:focus, textarea:focus {
+        input:focus,
+        select:focus,
+        textarea:focus {
             outline: none;
-            border-color: var(--primary);
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
         }
 
-        .leave-info-box {
-            background: var(--primary-light);
-            border-left: 4px solid var(--primary);
-            padding: 0.75rem 0.85rem;
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        /* SOP Rule Info Card */
+        .sop-card {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 0.7rem 0.85rem;
+            border-radius: 8px;
+            margin-bottom: 0.85rem;
             font-size: 0.8rem;
-            margin-bottom: 0.95rem;
-            border-radius: 0 6px 6px 0;
-            color: #1e3a8a;
-            line-height: 1.5;
-        }
-
-        .rule-meta-grid {
-            margin-top: 0.45rem;
-            padding-top: 0.45rem;
-            border-top: 1px dashed #93c5fd;
-            font-size: 0.77rem;
-            color: #0f172a;
-        }
-
-        .rule-doc-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            margin-top: 0.45rem;
-            color: #1d4ed8;
-            font-weight: 700;
-            text-decoration: underline;
-            font-size: 0.79rem;
-        }
-
-        .rule-doc-link:hover {
             color: #1e3a8a;
         }
 
-        /* Signature & Attachment Upload Boxes */
-        .sign-upload-box {
-            border: 1px dashed #94a3b8;
-            background: #f8fafc;
-            padding: 0.7rem;
-            border-radius: 6px;
+        .sop-card strong {
+            display: block;
+            margin-bottom: 0.2rem;
+            font-size: 0.84rem;
         }
 
-        .sign-upload-box input[type="file"] {
-            font-size: 0.82rem;
-            width: 100%;
-        }
-
-        .sign-options-row {
+        .sop-meta {
             display: flex;
             flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            margin-top: 0.5rem;
-            font-size: 0.78rem;
-            color: #334155;
+            gap: 0.4rem;
+            margin-top: 0.4rem;
         }
 
-        .checkbox-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
+        .sop-tag {
+            background: white;
+            border: 1px solid #bfdbfe;
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.73rem;
             font-weight: 600;
-            margin-bottom: 0;
+            color: #1d4ed8;
         }
 
-        .checkbox-label input[type="checkbox"] {
-            width: 15px;
-            height: 15px;
-            accent-color: var(--primary);
+        /* Upload Boxes */
+        .upload-box {
+            border: 1.5px dashed #94a3b8;
+            border-radius: 8px;
+            padding: 0.65rem;
+            background: #f8fafc;
+            font-size: 0.8rem;
         }
 
-        .sign-preview-controls {
+        .checkbox-inline {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            margin-top: 0.55rem;
-            gap: 0.5rem;
-            background: #ffffff;
-            padding: 0.4rem 0.6rem;
-            border-radius: 6px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .sign-thumb-bg {
-            background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
-                              linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
-                              linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
-                              linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
-            background-size: 10px 10px;
-            background-position: 0 0, 0 5px, 5px -5px, -5px 0;
-            padding: 4px 8px;
-            border-radius: 4px;
-            border: 1px solid #cbd5e1;
-        }
-
-        .sign-preview-controls img {
-            max-height: 42px;
-            max-width: 150px;
-            display: block;
-            object-fit: contain;
-        }
-
-        .btn-remove-sign {
-            background: #fee2e2;
-            color: #b91c1c;
-            border: 1px solid #fecaca;
-            padding: 0.28rem 0.6rem;
-            font-size: 0.75rem;
-            border-radius: 4px;
+            gap: 0.4rem;
+            margin-top: 0.45rem;
+            font-size: 0.78rem;
+            color: #334155;
             cursor: pointer;
-            flex: none;
-            font-weight: 600;
         }
 
-        /* Uploaded Attachments List */
         .attachment-list {
             margin-top: 0.5rem;
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
+            gap: 0.35rem;
         }
 
-        .attachment-item {
+        .attachment-chip {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            background: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 0.4rem 0.65rem;
-            font-size: 0.78rem;
-        }
-
-        .attachment-item-info {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            overflow: hidden;
-        }
-
-        .attachment-item-name {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            font-weight: 600;
-            color: #1e293b;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 1.2rem;
-        }
-
-        .btn-print, .btn-reset {
-            flex: 1;
-            padding: 0.75rem 1rem;
-            border: none;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.92rem;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-print {
-            background: var(--primary);
-            color: white;
-        }
-
-        .btn-print:hover {
-            background: #172554;
-        }
-
-        .btn-reset {
             background: #e2e8f0;
-            color: #334155;
+            padding: 0.3rem 0.55rem;
+            border-radius: 6px;
+            font-size: 0.76rem;
         }
 
-        .btn-reset:hover {
-            background: #cbd5e1;
+        .attachment-chip button {
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            cursor: pointer;
+            font-size: 0.72rem;
         }
 
-        /* WhatsApp Promo Card inside Form Panel */
-        .wa-promo-card {
-            margin-top: 1.2rem;
-            padding: 0.85rem 1rem;
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
+        /* Action Buttons */
+        .action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.65rem 0.9rem;
+            border: none;
             border-radius: 8px;
-            text-align: center;
-        }
-
-        .wa-promo-card p {
-            font-size: 0.82rem;
-            color: #065f46;
-            margin-bottom: 0.55rem;
             font-weight: 600;
-        }
-
-        .wa-card-btn {
+            font-size: 0.88rem;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            width: 100%;
-            background: var(--whatsapp-dark);
+            gap: 0.4rem;
+            transition: transform 0.1s, opacity 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: #1d4ed8;
             color: white;
-            text-decoration: none;
-            padding: 0.6rem 1rem;
-            border-radius: 6px;
-            font-size: 0.86rem;
-            font-weight: 700;
-            transition: background 0.2s;
+            grid-column: span 2;
         }
 
-        .wa-card-btn:hover {
-            background: #075E54;
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
         }
 
-        /* Preview Wrapper */
-        .preview-section {
+        .btn-danger {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* Preview Panel */
+        .preview-wrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
             width: 100%;
-            min-width: 0;
+            overflow: hidden;
         }
 
-        .preview-label-bar {
+        .preview-toolbar {
             width: 100%;
             max-width: 210mm;
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 0.6rem;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #334155;
-            gap: 8px;
+            padding: 0.5rem 0.8rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.82rem;
+            color: #475569;
         }
 
-        .preview-wrapper {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-            overflow-x: hidden;
-            padding-bottom: 1rem;
-        }
-
-        .a4-scale-box {
+        .scale-container {
             width: 100%;
             display: flex;
             flex-direction: column;
@@ -572,1514 +300,1340 @@
             transform-origin: top center;
         }
 
-        /* Traditional A4 Application Format */
-        .a4-sheet {
-            background: #ffffff !important;
-            color: #000000 !important;
+        /* A4 Paper Sheet */
+        .a4-page {
             width: 210mm;
             min-height: 297mm;
-            padding: 22mm 24mm;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            background: white;
+            padding: 18mm 22mm;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+            color: #000;
             font-family: 'Noto Sans Devanagari', 'Times New Roman', serif;
-            font-size: 12pt;
-            line-height: 1.75;
+            font-size: 14.5px;
+            line-height: 1.72;
             position: relative;
+            margin-bottom: 1.25rem;
         }
 
         .letter-to {
-            margin-bottom: 18px;
+            margin-bottom: 0.85rem;
         }
 
         .letter-subject {
             font-weight: 700;
-            margin: 18px 0;
+            margin: 0.85rem 0;
         }
 
         .letter-salutation {
-            margin-bottom: 12px;
+            margin-bottom: 0.65rem;
         }
 
-        .letter-paragraph {
+        .letter-body {
             text-align: justify;
-            text-indent: 40px;
-            margin-bottom: 14px;
+            text-indent: 2.2rem;
+            margin-bottom: 0.85rem;
         }
 
         .letter-closing {
             text-align: justify;
-            text-indent: 40px;
-            margin-top: 14px;
-            margin-bottom: 35px;
+            text-indent: 2.2rem;
+            margin-bottom: 1.1rem;
         }
 
-        .letter-footer-grid {
+        .enclosure-block {
+            margin-top: 0.85rem;
+            font-size: 13.5px;
+        }
+
+        .footer-grid {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: 30px;
+            margin-top: 2.2rem;
+            gap: 1.5rem;
         }
 
-        .letter-date-place {
-            width: 48%;
+        .date-place-block {
+            font-size: 14px;
+            line-height: 1.65;
         }
 
-        .letter-sign-block {
-            width: 48%;
+        .signature-block {
             text-align: center;
+            min-width: 220px;
+            font-size: 14px;
+            line-height: 1.55;
         }
 
-        .sig-image-wrapper {
-            min-height: 50px;
+        .sig-title {
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .sig-img-box {
+            min-height: 54px;
             display: flex;
+            align-items: center;
             justify-content: center;
-            align-items: flex-end;
-            margin: 6px 0 4px 0;
+            margin: 0.2rem 0;
         }
 
-        .sig-image-wrapper img {
-            max-height: 55px;
-            max-width: 180px;
+        .sig-img-box img {
+            max-height: 52px;
+            max-width: 175px;
             object-fit: contain;
         }
 
-        .enclosure-note {
-            margin-top: 28px;
-            font-size: 11pt;
-            border-top: 1px dotted #94a3b8;
-            padding-top: 10px;
+        .forwarding-box {
+            margin-top: 2rem;
+            padding-top: 0.9rem;
+            border-top: 1px dashed #64748b;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #1e293b;
         }
 
-        /* Attached Document Pages in Preview & Print */
+        /* Attachment Print Pages */
         .attachment-page {
-            background: #ffffff !important;
-            color: #000000 !important;
             width: 210mm;
             min-height: 297mm;
-            padding: 16mm 18mm;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            font-family: 'Noto Sans Devanagari', 'Times New Roman', serif;
+            background: white;
+            padding: 15mm;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+            margin-bottom: 1.25rem;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: flex-start;
         }
 
         .attachment-page-header {
             width: 100%;
-            font-size: 10.5pt;
-            font-weight: 700;
-            color: #334155;
             border-bottom: 1px solid #cbd5e1;
-            padding-bottom: 6px;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.8rem;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
         }
 
         .attachment-page img {
             max-width: 100%;
-            max-height: 245mm;
+            max-height: 255mm;
             object-fit: contain;
-            border: 1px solid #e2e8f0;
         }
 
-        /* Mobile Responsive Enhancements */
-        .mobile-sticky-bar {
+        /* Mobile Sticky Bottom Bar */
+        .mobile-bottom-bar {
             display: none;
-        }
-
-        @media (max-width: 768px) {
-            body {
-                padding-bottom: 68px;
-            }
-
-            header {
-                padding: 0.85rem 1rem;
-            }
-
-            .header-title h1 {
-                font-size: 1.12rem;
-            }
-
-            .header-title p {
-                font-size: 0.74rem;
-            }
-
-            .wa-header-btn, .rule-header-btn {
-                font-size: 0.78rem;
-                padding: 0.45rem 0.8rem;
-            }
-
-            .container {
-                margin: 0.85rem auto;
-                padding: 0 0.65rem;
-                gap: 1.1rem;
-            }
-
-            .form-panel {
-                padding: 1rem;
-            }
-
-            input[type="text"],
-            input[type="number"],
-            input[type="date"],
-            select,
-            textarea {
-                font-size: 16px;
-                padding: 0.6rem 0.75rem;
-            }
-
-            .mobile-sticky-bar {
-                display: flex;
-                position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                background: #ffffff;
-                border-top: 1px solid #cbd5e1;
-                padding: 0.55rem 0.75rem;
-                gap: 0.6rem;
-                z-index: 9000;
-                box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
-            }
-
-            .mobile-sticky-bar button {
-                flex: 1;
-                padding: 0.65rem 0.75rem;
-                border-radius: 8px;
-                font-weight: 700;
-                font-size: 0.86rem;
-                border: none;
-                cursor: pointer;
-            }
-
-            .mobile-btn-preview {
-                background: #eff6ff;
-                color: var(--primary);
-                border: 1px solid #bfdbfe !important;
-            }
-
-            .mobile-btn-print {
-                background: var(--primary);
-                color: #ffffff;
-            }
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #cbd5e1;
+            padding: 0.55rem 0.8rem;
+            z-index: 900;
+            gap: 0.6rem;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
         }
 
         /* Toast Notification */
         .toast {
             position: fixed;
-            bottom: 76px;
-            right: 16px;
-            left: 16px;
-            max-width: 360px;
-            margin: 0 auto;
-            background: #1e293b;
-            color: #fff;
-            padding: 0.7rem 1.1rem;
+            bottom: 4.2rem;
+            right: 1rem;
+            background: #0f172a;
+            color: white;
+            padding: 0.6rem 1rem;
             border-radius: 8px;
-            font-size: 0.85rem;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            z-index: 9998;
+            font-size: 0.82rem;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.25s;
+            z-index: 1200;
         }
 
         .toast.show {
             opacity: 1;
         }
 
-        /* Clean Print CSS (Zero Browser Header/Footer URLs or Page Numbers) */
-        @page {
-            size: A4 portrait;
-            margin: 0mm;
+        /* WhatsApp Channel Gate Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 2000;
         }
 
+        .modal-card {
+            background: white;
+            max-width: 410px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-icon {
+            width: 56px;
+            height: 56px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin: 0 auto 0.85rem;
+        }
+
+        .modal-card h3 {
+            font-size: 1.15rem;
+            color: #0f172a;
+            margin-bottom: 0.45rem;
+        }
+
+        .modal-card p {
+            font-size: 0.86rem;
+            color: #475569;
+            margin-bottom: 1.1rem;
+        }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+            transition: background 0.2s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #15803d;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .mobile-bottom-bar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .header-title h1 {
+                font-size: 1rem;
+            }
+        }
+
+        /* Clean Print CSS (Removes Browser Header/Footer URLs & Dates) */
         @media print {
-            html, body {
-                background: #ffffff !important;
+            @page {
+                size: A4 portrait;
+                margin: 0mm;
+            }
+            body {
+                background: white !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                width: 210mm !important;
             }
-
-            .no-print,
-            header,
+            .app-header,
             .form-panel,
-            .preview-label-bar,
-            .mobile-sticky-bar,
-            .wa-gate-overlay,
+            .preview-toolbar,
+            .mobile-bottom-bar,
+            .modal-backdrop,
             .toast {
                 display: none !important;
             }
-
-            .container {
+            .main-container {
                 display: block !important;
                 margin: 0 !important;
                 padding: 0 !important;
-                max-width: none !important;
-                width: 100% !important;
+                max-width: 100% !important;
             }
-
-            .preview-section,
-            .preview-wrapper,
-            .a4-scale-box {
-                display: block !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                width: 100% !important;
-                height: auto !important;
-                transform: none !important;
+            .preview-wrapper {
                 overflow: visible !important;
             }
-
-            .a4-sheet {
-                box-shadow: none !important;
-                border: none !important;
-                width: 210mm !important;
-                min-height: 297mm !important;
-                margin: 0 !important;
-                padding: 20mm 22mm !important;
+            .scale-container {
+                transform: none !important;
+                height: auto !important;
             }
-
+            .a4-page,
             .attachment-page {
-                box-shadow: none !important;
-                border: none !important;
                 width: 210mm !important;
                 min-height: 297mm !important;
                 margin: 0 !important;
-                padding: 16mm 18mm !important;
-                page-break-before: always;
-                break-before: page;
+                box-shadow: none !important;
+                page-break-after: always;
+                break-after: page;
+            }
+            .a4-page:last-child,
+            .attachment-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
             }
         }
     </style>
 </head>
 <body>
 
-<!-- Mandatory First-Time WhatsApp Channel Modal -->
-<div id="waGateModal" class="wa-gate-overlay no-print hidden">
-    <div class="wa-gate-card">
-        <div class="wa-gate-icon">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406C8.445 21.488 10.16 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-        </div>
-        <h3>बिहार शिक्षक WhatsApp चैनल से जुड़ें</h3>
-        <p>अवकाश आवेदन जनरेटर का उपयोग करने से पहले कृपया हमारे आधिकारिक <strong>WhatsApp चैनल</strong> को फॉलो करें। यह केवल पहली बार अनिवार्य है।</p>
-
-        <a href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P" target="_blank" rel="noopener noreferrer" class="wa-gate-join-btn" onclick="handleFirstChannelClick()">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406C8.445 21.488 10.16 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-            Join WhatsApp Channel (चैनल से जुड़ें)
-        </a>
-
-        <div class="wa-gate-note">चैनल लिंक पर एक बार क्लिक करते ही आवेदन जनरेटर अपने आप खुल जाएगा।</div>
-    </div>
-</div>
-
-<!-- Header -->
-<header class="no-print">
-    <div class="header-title">
-        <h1>बिहार शिक्षक अवकाश आवेदन पत्र जनरेटर</h1>
-        <p>Bihar Education Department Leave Application Generator (SOP 2026 & Bihar Service Code)</p>
-    </div>
-    <div class="header-actions">
-        <a href="https://drive.google.com/file/d/1iS2c02tn_ebp8SSQ4uJFfm1FgmfFAdMK/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="rule-header-btn">
-            📄 अवकाश नियमावली (Leave Rules PDF)
-        </a>
-        <a href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P" target="_blank" rel="noopener noreferrer" class="wa-header-btn">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406C8.445 21.488 10.16 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-            Join WhatsApp Channel
-        </a>
-    </div>
-</header>
-
-<div class="container">
-    <!-- Input Controls -->
-    <div class="form-panel no-print">
-        <div class="form-panel-header">
-            <h2>आवेदन विवरण भरें (Application Details)</h2>
-            <span id="autoSaveBadge" class="saved-badge">✓ Auto-Saved</span>
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-                <label>भाषा (Language)</label>
-                <select id="lang" onchange="onLanguageChange()">
-                    <option value="hi">हिंदी (Hindi - Official)</option>
-                    <option value="en">English</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>लिंग (Gender)</label>
-                <select id="gender" onchange="onGenderChange()">
-                    <option value="male">पुरुष (Male)</option>
-                    <option value="female">महिला (Female)</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>अवकाश का प्रकार (Leave Type — SOP 2026)</label>
-            <select id="leaveType" onchange="onLeaveTypeChange()">
-                <option value="CL">1. आकस्मिक अवकाश (Casual Leave - CL)</option>
-                <option value="SL">2. विशेष आकस्मिक अवकाश (Special Casual Leave - SL)</option>
-                <option value="MAT">3. मातृत्व / प्रसव अवकाश (Maternity Leave - 180 दिन)</option>
-                <option value="CCL">4. शिशु देखभाल अवकाश (Child Care Leave - CCL)</option>
-                <option value="PAT">5. पितृत्व अवकाश (Paternity Leave - 15 दिन)</option>
-                <option value="EL">6. उपार्जित अवकाश (Earned Leave - EL)</option>
-                <option value="HPL">7. आधे वेतन पर छुट्टी (Half Pay Leave - HPL)</option>
-                <option value="COMM">8. रूपांतरित छुट्टी (Commuted / Medical Leave)</option>
-                <option value="EOL">9. असाधारण अवकाश (Extraordinary Leave - Without Pay)</option>
-                <option value="LND">10. अदेय छुट्टी (Leave Not Due - Medical)</option>
-                <option value="COMP">11. क्षतिपूर्ति अवकाश (Compensatory Leave - Vacation Duty)</option>
-            </select>
-        </div>
-
-        <div id="leaveRuleInfo" class="leave-info-box"></div>
-
-        <div class="form-row">
-            <div class="form-group">
-                <label>आवेदक का पदनाम (Applicant Designation)</label>
-                <select id="designation" onchange="onDesignationChange()">
-                    <option value="विद्यालय अध्यापक">विद्यालय अध्यापक (BPSC)</option>
-                    <option value="विशिष्ट शिक्षक">विशिष्ट शिक्षक (Exclusive Teacher)</option>
-                    <option value="सहायक शिक्षक">नियमित सहायक शिक्षक</option>
-                    <option value="प्रधानाध्यापक">प्रधानाध्यापक (Headmaster)</option>
-                    <option value="प्रभारी प्रधानाध्यापक">प्रभारी प्रधानाध्यापक (In-charge HM)</option>
-                    <option value="प्रधान शिक्षक">प्रधान शिक्षक (Head Teacher)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>सक्षम प्राधिकार (Sanctioning Authority)</label>
-                <select id="authority" onchange="handleInputChange()">
-                    <option value="HM">प्रधानाध्यापक (Headmaster)</option>
-                    <option value="IC_HM">प्रभारी प्रधानाध्यापक (In-charge HM)</option>
-                    <option value="HT">प्रधान शिक्षक (Head Teacher)</option>
-                    <option value="BEO">प्रखंड शिक्षा पदाधिकारी (BEO)</option>
-                    <option value="DEO_VIA_HM">जिला शिक्षा पदाधिकारी (DEO) - द्वारा प्रधानाध्यापक</option>
-                    <option value="DEO_VIA_ICHM">जिला शिक्षा पदाधिकारी (DEO) - द्वारा प्रभारी प्रधानाध्यापक</option>
-                    <option value="DEO_VIA_HT">जिला शिक्षा पदाधिकारी (DEO) - द्वारा प्रधान शिक्षक</option>
-                    <option value="DEO_VIA_BEO">जिला शिक्षा पदाधिकारी (DEO) - द्वारा BEO</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>शिक्षक / प्रधानाध्यापक का नाम (Applicant Name)</label>
-            <input type="text" id="teacherName" placeholder="उदा. राजेश कुमार" oninput="handleInputChange()">
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-                <label>e-Shikshakosh ID / UAN</label>
-                <input type="text" id="teacherId" placeholder="उदा. 1029384756" oninput="handleInputChange()">
-            </div>
-            <div class="form-group">
-                <label>मोबाइल नंबर (Mobile No.)</label>
-                <input type="text" id="mobile" placeholder="उदा. 9876543210" oninput="handleInputChange()">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>विद्यालय का नाम (School Name)</label>
-            <input type="text" id="schoolName" placeholder="उदा. उत्क्रमित मध्य विद्यालय, रामपुर" oninput="handleInputChange()">
-        </div>
-
-        <div class="form-row">
-            <div class="form-group">
-                <label>प्रखंड (Block)</label>
-                <input type="text" id="blockName" placeholder="उदा. सदर" oninput="handleInputChange()">
-            </div>
-            <div class="form-group">
-                <label>जिला (District)</label>
-                <input type="text" id="districtName" placeholder="उदा. दरभंगा" oninput="handleInputChange()">
-            </div>
-        </div>
-
-        <div class="form-row-3">
-            <div class="form-group">
-                <label>कब से (From Date)</label>
-                <input type="date" id="fromDate" onchange="calculateDays()">
-            </div>
-            <div class="form-group">
-                <label>कब तक (To Date)</label>
-                <input type="date" id="toDate" onchange="calculateDays()">
-            </div>
-            <div class="form-group">
-                <label>कुल दिन (Days)</label>
-                <input type="number" id="totalDays" value="1" min="1" oninput="updatePreview()">
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>अवकाश का कारण (Reason for Leave - Optional)</label>
-            <textarea id="reason" rows="2" placeholder="वैकल्पिक — खाली छोड़ने पर आवेदन में कारण नहीं लिखा जाएगा" oninput="updatePreview()"></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>अवकाश अवधि में पता (Address During Leave)</label>
-            <input type="text" id="leaveAddress" placeholder="उदा. ग्राम+पोस्ट- रामपुर, जिला- दरभंगा" oninput="handleInputChange()">
-        </div>
-
-        <!-- Enclosure / Attachment Text + File Upload -->
-        <div class="form-group">
-            <label>संलग्नक / दस्तावेज़ (Attachments / Enclosures - Optional)</label>
-            <input type="text" id="enclosureText" placeholder="उदा. चिकित्सा प्रमाण-पत्र / जन्म प्रमाण-पत्र की छायाप्रति" oninput="updatePreview()" style="margin-bottom: 0.45rem;">
-            <div class="sign-upload-box">
-                <input type="file" id="attachmentUpload" accept="image/*,.pdf" multiple onchange="handleAttachmentUpload(event)">
-                <div style="font-size: 0.74rem; color: #64748b; margin-top: 0.3rem;">
-                    चिकित्सा प्रमाण-पत्र, आदेश या अन्य दस्तावेज़ की फोटो (Image) जोड़ें — प्रिंट/PDF में यह स्वतः अगले पेज पर जुड़ जाएगी।
-                </div>
-                <div id="attachmentList" class="attachment-list"></div>
-            </div>
-        </div>
-
-        <!-- Signature Upload with Auto Background Remover -->
-        <div class="form-group">
-            <label>हस्ताक्षर अपलोड करें (Upload Signature - Auto BG Remove)</label>
-            <div class="sign-upload-box">
-                <input type="file" id="signUpload" accept="image/*" onchange="handleSignatureUpload(event)">
-                <div class="sign-options-row">
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="removeBgToggle" checked onchange="reprocessSignature()">
-                        सफ़ेद बैकग्राउंड हटाएं (Remove White BG)
-                    </label>
-                </div>
-                <div id="signPreviewControls" class="sign-preview-controls" style="display: none;">
-                    <div class="sign-thumb-bg">
-                        <img id="signThumb" src="" alt="Signature Preview">
-                    </div>
-                    <button type="button" class="btn-remove-sign" onclick="removeSignature()">हटाएं (Remove)</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="btn-group">
-            <button type="button" class="btn-print" onclick="printApplication()">🖨️ प्रिंट / PDF सेव करें</button>
-            <button type="button" class="btn-reset" onclick="resetForm()">रीसेट (Reset)</button>
-        </div>
-
-        <!-- WhatsApp Channel Follow Card -->
-        <div class="wa-promo-card">
-            <p>शिक्षा विभाग के ताज़ा पत्र, आदेश एवं शिक्षक अपडेट्स पाने के लिए हमारे WhatsApp चैनल से जुड़ें:</p>
-            <a href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P" target="_blank" rel="noopener noreferrer" class="wa-card-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406C8.445 21.488 10.16 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-                WhatsApp चैनल फॉलो करें (Follow Channel)
+    <!-- WhatsApp Channel Single-Click Gate Modal -->
+    <div id="waGateModal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-icon">📢</div>
+            <h3>बिहार शिक्षा विभाग अपडेट्स</h3>
+            <p>आवेदन पत्र जेनरेटर का उपयोग करने के लिए कृपया हमारे आधिकारिक WhatsApp चैनल से जुड़ें। नीचे दिए गए बटन पर एक बार क्लिक करें:</p>
+            <a href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" onclick="unlockWaGate()">
+                <span>Join WhatsApp Channel (चैनल से जुड़ें)</span>
             </a>
         </div>
     </div>
 
-    <!-- Live A4 Application Preview -->
-    <div class="preview-section" id="previewSection">
-        <div class="preview-label-bar no-print">
-            <span>📄 लाइव आवेदन पूर्वावलोकन (Live A4 Preview)</span>
-            <span style="color: #64748b; font-weight: 500;">A4 Clean Print Ready</span>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-title">
+            <h1>बिहार शिक्षक अवकाश आवेदन पत्र जेनरेटर</h1>
+            <p>शिक्षा विभाग, बिहार सरकार — SOP ज्ञापांक-1263 (दिनांक 27.10.2026) एवं e-Shikshakosh अनुरूप</p>
         </div>
-        <div class="preview-wrapper" id="previewContainer">
-            <div class="a4-scale-box" id="a4ScaleBox">
-                <div class="a4-sheet" id="applicationPreview"></div>
-                <div id="attachedPagesContainer"></div>
+        <span class="header-badge">SOP 2026 & Bihar Service Code</span>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="main-container">
+        <!-- Left Input Form -->
+        <aside class="form-panel">
+            <div class="section-title">
+                <span>1. भाषा एवं अवकाश विवरण</span>
+                <span style="font-size: 0.72rem; color: #16a34a; font-weight: 600;">● Auto-Saved</span>
             </div>
-        </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="lang">आवेदन की भाषा (Language)</label>
+                    <select id="lang" onchange="onLanguageChange()">
+                        <option value="hi" selected>हिन्दी (Hindi)</option>
+                        <option value="en">English (अंग्रेज़ी)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="gender">लिंग (Gender)</label>
+                    <select id="gender" onchange="onGenderChange()">
+                        <option value="male" selected>पुरुष (Male)</option>
+                        <option value="female">महिला (Female)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="leaveType">अवकाश का प्रकार (SOP 2026 Leave Type)</label>
+                <select id="leaveType" onchange="onLeaveTypeChange()">
+                    <option value="cl">1. आकस्मिक अवकाश (Casual Leave - CL)</option>
+                    <option value="sl" data-female-only="true">2. विशेष आकस्मिक अवकाश (Special Leave - SL)</option>
+                    <option value="maternity" data-female-only="true">3. मातृत्व / प्रसव अवकाश (Maternity Leave)</option>
+                    <option value="ccl" data-female-only="true">4. शिशु देखभाल अवकाश (Child Care Leave - CCL)</option>
+                    <option value="paternity" data-male-only="true">5. पितृत्व अवकाश (Paternity Leave)</option>
+                    <option value="el">6. उपार्जित अवकाश (Earned Leave - EL)</option>
+                    <option value="hpl">7. आधे वेतन पर छुट्टी (Half Pay Leave - HPL)</option>
+                    <option value="commuted">8. रूपांतरित चिकित्सा अवकाश (Commuted Medical Leave)</option>
+                    <option value="eol">9. असाधारण अवकाश - वेतन रहित (Extraordinary Leave)</option>
+                    <option value="lnd">10. अदेय छुट्टी - चिकित्सा आधार (Leave Not Due)</option>
+                    <option value="comp">11. क्षतिपूर्ति अवकाश (Compensatory Leave)</option>
+                </select>
+            </div>
+
+            <!-- Dynamic SOP 2026 Guidance Box -->
+            <div class="sop-card" id="sopInfoBox">
+                <strong id="sopRuleTitle">नियम एवं पात्रता (SOP 2026)</strong>
+                <span id="sopRuleDesc">कैलेंडर वर्ष में 16 दिन अनुमान्य (लगातार अधिकतम 12 दिन)।</span>
+                <div class="sop-meta">
+                    <span class="sop-tag" id="sopForwardingTag">अग्रसारण: लागू नहीं</span>
+                    <span class="sop-tag" id="sopTimelineTag">स्वीकृति: उसी दिन</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fromDate">अवकाश प्रारंभ तिथि (From)</label>
+                    <input type="date" id="fromDate" onchange="onFromDateChange()">
+                </div>
+                <div class="form-group">
+                    <label for="toDate">अवकाश समाप्ति तिथि (To)</label>
+                    <input type="date" id="toDate" onchange="handleInputChange()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">अवकाश का कारण (वैकल्पिक / Optional)</label>
+                <textarea id="reason" placeholder="यदि आवश्यक हो तो कारण लिखें (खाली छोड़ने पर स्वतः साफ़ प्रारूप बनेगा)..." oninput="handleInputChange()"></textarea>
+            </div>
+
+            <div class="section-title">
+                <span>2. आवेदक एवं प्राधिकार विवरण</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="designation">आवेदक का पदनाम (Designation)</label>
+                    <select id="designation" onchange="onDesignationChange()">
+                        <option value="विद्यालय अध्यापक" selected>विद्यालय अध्यापक (BPSC)</option>
+                        <option value="विशिष्ट शिक्षक">विशिष्ट शिक्षक</option>
+                        <option value="सहायक शिक्षक">सहायक शिक्षक</option>
+                        <option value="नियोजित शिक्षक">नियोजित शिक्षक</option>
+                        <option value="प्रधानाध्यापक">प्रधानाध्यापक (HM)</option>
+                        <option value="प्रभारी प्रधानाध्यापक">प्रभारी प्रधानाध्यापक (In-charge HM)</option>
+                        <option value="प्रधान शिक्षक">प्रधान शिक्षक (Head Teacher)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="authority">सेवा में / सक्षम प्राधिकार</label>
+                    <select id="authority" onchange="handleInputChange()">
+                        <option value="hm">प्रधानाध्यापक (विद्यालय)</option>
+                        <option value="incharge_hm">प्रभारी प्रधानाध्यापक (विद्यालय)</option>
+                        <option value="ht">प्रधान शिक्षक (विद्यालय)</option>
+                        <option value="beo">प्रखंड शिक्षा पदाधिकारी (BEO)</option>
+                        <option value="deo_via_hm">जिला शिक्षा पदाधिकारी (द्वारा: प्रधानाध्यापक)</option>
+                        <option value="deo_via_incharge">जिला शिक्षा पदाधिकारी (द्वारा: प्रभारी प्रधानाध्यापक)</option>
+                        <option value="deo_via_ht">जिला शिक्षा पदाधिकारी (द्वारा: प्रधान शिक्षक)</option>
+                        <option value="deo_via_beo">जिला शिक्षा पदाधिकारी (द्वारा: प्रखंड शिक्षा पदाधिकारी)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="teacherName">शिक्षक / प्रधानाध्यापक का नाम (Applicant Name)</label>
+                <input type="text" id="teacherName" placeholder="उदा. राजेश कुमार" oninput="handleInputChange()">
+            </div>
+
+            <!-- In-charge Handover Line (Visible for HM / In-charge HM / HT) -->
+            <div class="form-group" id="inchargeHandoverGroup" style="display: none; background: #fffbeb; border: 1px solid #fde68a; padding: 0.7rem; border-radius: 8px;">
+                <label for="inchargeTeacherName" style="color: #92400e;">अनुपस्थिति में प्रभार लेने वाले शिक्षक / शिक्षिका का विवरण</label>
+                <div class="form-row" style="grid-template-columns: 145px 1fr; gap: 0.5rem;">
+                    <select id="inchargeTeacherGender" onchange="handleInputChange()">
+                        <option value="male" selected>शिक्षक (पुरुष)</option>
+                        <option value="female">शिक्षिका (महिला)</option>
+                    </select>
+                    <input type="text" id="inchargeTeacherName" placeholder="उदा. श्री सुनील कुमार (वरीय शिक्षक)" oninput="handleInputChange()">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="eshikshaId">e-Shikshakosh Teacher ID</label>
+                    <input type="text" id="eshikshaId" placeholder="उदा. 1029384756" oninput="handleInputChange()">
+                </div>
+                <div class="form-group">
+                    <label for="mobile">मोबाइल नंबर (Mobile No.)</label>
+                    <input type="tel" id="mobile" placeholder="उदा. 9876543210" oninput="handleInputChange()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="schoolName">विद्यालय का नाम (School Name)</label>
+                <input type="text" id="schoolName" placeholder="उदा. उत्क्रमित मध्य विद्यालय, रामपुर" oninput="handleInputChange()">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="blockName">प्रखंड (Block)</label>
+                    <input type="text" id="blockName" placeholder="उदा. सदर" oninput="handleInputChange()">
+                </div>
+                <div class="form-group">
+                    <label for="districtName">जिला (District)</label>
+                    <input type="text" id="districtName" placeholder="उदा. दरभंगा" oninput="handleInputChange()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">अवकाश अवधि का पता / स्थान (Address / Place)</label>
+                <input type="text" id="address" placeholder="उदा. ग्राम+पोस्ट- रामपुर, जिला- दरभंगा" oninput="handleInputChange()">
+            </div>
+
+            <div class="section-title">
+                <span>3. हस्ताक्षर एवं संलग्नक (Signature & Attachments)</span>
+            </div>
+
+            <div class="form-group">
+                <label for="sigUpload">हस्ताक्षर अपलोड करें (Auto Background Remove)</label>
+                <div class="upload-box">
+                    <input type="file" id="sigUpload" accept="image/*" onchange="handleSignatureUpload(event)">
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="removeBgToggle" checked onchange="reprocessSignature()">
+                        <span>कागज़ का सफ़ेद बैकग्राउंड अपने आप हटाएं (Transparent Signature)</span>
+                    </label>
+                    <button type="button" id="clearSigBtn" onclick="clearSignature()" style="display:none; margin-top:0.4rem; background:#fee2e2; color:#b91c1c; border:none; padding:0.25rem 0.6rem; border-radius:5px; font-size:0.75rem; cursor:pointer;">हस्ताक्षर हटाएं</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="enclosureText">संलग्नक विवरण (Enclosure Text - वैकल्पिक)</label>
+                <input type="text" id="enclosureText" placeholder="उदा. चिकित्सा प्रमाण-पत्र / आदेश की छायाप्रति" oninput="handleInputChange()">
+            </div>
+
+            <div class="form-group">
+                <label for="attachmentFiles">दस्तावेज़ फ़ाइल संलग्न करें (Image / PDF अगला पेज जोड़ने हेतु)</label>
+                <div class="upload-box">
+                    <input type="file" id="attachmentFiles" accept="image/*,application/pdf" multiple onchange="handleAttachmentUpload(event)">
+                    <div id="attachmentList" class="attachment-list"></div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ प्रिंट करें / Save as PDF (Clean A4)</button>
+                <button type="button" class="btn btn-secondary" onclick="copyLetterText()">📋 टेक्स्ट कॉपी करें</button>
+                <button type="button" class="btn btn-danger" onclick="resetForm()">🔄 फॉर्म रीसेट करें</button>
+            </div>
+        </aside>
+
+        <!-- Right A4 Live Preview -->
+        <main class="preview-wrapper" id="previewSection">
+            <div class="preview-toolbar">
+                <span>📄 लाइव A4 आधिकारिक प्रारूप (SOP 2026)</span>
+                <span id="dayBadge" style="font-weight: 700; color: #1d4ed8;">कुल अवधि: 1 दिन</span>
+            </div>
+            <div class="scale-container" id="scaleContainer">
+                <div class="a4-page" id="letterPreview">
+                    <!-- Dynamic Letter Rendered Here -->
+                </div>
+                <div id="attachmentPagesContainer"></div>
+            </div>
+        </main>
     </div>
-</div>
 
-<!-- Mobile Sticky Bottom Action Bar -->
-<div class="mobile-sticky-bar no-print">
-    <button type="button" class="mobile-btn-preview" onclick="scrollToPreview()">👁️ प्रीव्यू देखें</button>
-    <button type="button" class="mobile-btn-print" onclick="printApplication()">🖨️ प्रिंट / PDF सेव करें</button>
-</div>
+    <!-- Mobile Bottom Sticky Bar -->
+    <div class="mobile-bottom-bar">
+        <button type="button" class="btn btn-secondary" onclick="scrollToPreview()">👁️ प्रीव्यू देखें</button>
+        <button type="button" class="btn btn-primary" style="grid-column: auto;" onclick="window.print()">🖨️ प्रिंट / PDF</button>
+    </div>
 
-<div id="toast" class="toast no-print"></div>
+    <!-- Toast -->
+    <div id="toast" class="toast">संदेश</div>
 
-<script>
-    const WA_STORAGE_KEY = "bihar_teacher_wa_joined_v1";
-    const PROFILE_STORAGE_KEY = "bihar_teacher_profile_v1";
-    const LEAVE_RULE_URL = "https://drive.google.com/file/d/1iS2c02tn_ebp8SSQ4uJFfm1FgmfFAdMK/view?usp=drivesdk";
+    <script>
+        const STORAGE_KEY = "bihar_teacher_sop2026_profile_v1";
+        let rawSignatureDataUrl = null;
+        let processedSignatureDataUrl = null;
+        let uploadedAttachments = [];
 
-    let rawSignatureDataUrl = "";
-    let signatureDataUrl = "";
-    let uploadedAttachments = [];
-
-    const leaveRules = {
-        CL: {
-            hi: "प्रति कैलेंडर वर्ष 16 दिन (नियुक्ति वर्ष में समानुपातिक)। सार्वजनिक अवकाश सहित लगातार अधिकतम 12 दिन तक स्वीकृत।",
-            en: "16 days per calendar year (pro-rata in joining year). Max 12 consecutive days including public holidays.",
-            authHi: "शिक्षक हेतु: प्रधानाध्यापक / प्रधान शिक्षक | HM/HT हेतु: BEO",
-            authEn: "For Teachers: HM / Head Teacher | For HM/HT: BEO",
-            timeHi: "आवेदन तिथि को ही (1 दिन के अंदर)",
-            timeEn: "Same day (Within 1 day)",
-            titleHi: "आकस्मिक अवकाश (Casual Leave)",
-            titleEn: "Casual Leave (CL)"
-        },
-        SL: {
-            hi: "महिला शिक्षकों को प्रत्येक माह में लगातार 02 दिन अनुमान्य। सार्वजनिक एवं आकस्मिक अवकाश सहित लगातार 12 दिन से अधिक नहीं।",
-            en: "2 consecutive days per month for female teachers. Not exceeding 12 consecutive days including holidays/CL.",
-            authHi: "शिक्षक हेतु: प्रधानाध्यापक / प्रधान शिक्षक | HM/HT हेतु: BEO",
-            authEn: "For Teachers: HM / Head Teacher | For HM/HT: BEO",
-            timeHi: "आवेदन तिथि को ही (1 दिन के अंदर)",
-            timeEn: "Same day (Within 1 day)",
-            titleHi: "विशेष आकस्मिक अवकाश (Special Casual Leave)",
-            titleEn: "Special Casual Leave (SL)"
-        },
-        MAT: {
-            hi: "बिहार सेवा संहिता नियम-220: 2 से कम जीवित संतान वाली महिला सेवक को पूर्ण वेतन पर 180 दिन (गर्भपात मामले में 06 सप्ताह)।",
-            en: "Rule 220: 180 days on full pay for female employees with fewer than 2 surviving children (6 weeks for miscarriage).",
-            authHi: "जिला शिक्षा पदाधिकारी (DEO) — HM/BEO द्वारा 3 कार्य दिवस में अग्रसारित",
-            authEn: "District Education Officer (DEO) — Forwarded within 3 working days",
-            timeHi: "अग्रसारण के 07 कार्य दिवस के अंदर",
-            timeEn: "Within 07 working days of forwarding",
-            titleHi: "मातृत्व / प्रसव अवकाश (Maternity Leave)",
-            titleEn: "Maternity Leave"
-        },
-        CCL: {
-            hi: "नियम-220(A): संपूर्ण सेवाकाल में 2 अवयस्क संतान तक अधिकतम 730 दिन। वर्ष में अधिकतम 3 बार एवं एक बार में न्यूनतम 15 दिन।",
-            en: "Rule 220(A): Max 730 days across service for up to 2 minor children. Max 3 spells/year, min 15 days per spell.",
-            authHi: "जिला शिक्षा पदाधिकारी (DEO) — HM/BEO द्वारा 3 कार्य दिवस में अग्रसारित",
-            authEn: "District Education Officer (DEO) — Forwarded within 3 working days",
-            timeHi: "अग्रसारण के 07 कार्य दिवस के अंदर",
-            timeEn: "Within 07 working days of forwarding",
-            titleHi: "शिशु देखभाल अवकाश (Child Care Leave - CCL)",
-            titleEn: "Child Care Leave (CCL)"
-        },
-        PAT: {
-            hi: "परिपत्र-9889: 2 से कम जीवित संतान वाले पुरुष कर्मी को पत्नी के प्रसव की संभावित तिथि से 15 दिन पूर्व से 6 माह तक 15 दिन देय।",
-            en: "Circular 9889: 15 consecutive days for male staff with <2 surviving children (from 15 days before EDD up to 6 months).",
-            authHi: "जिला शिक्षा पदाधिकारी (DEO) — HM/BEO द्वारा 3 कार्य दिवस में अग्रसारित",
-            authEn: "District Education Officer (DEO) — Forwarded within 3 working days",
-            timeHi: "अग्रसारण के 07 कार्य दिवस के अंदर",
-            timeEn: "Within 07 working days of forwarding",
-            titleHi: "पितृत्व अवकाश (Paternity Leave)",
-            titleEn: "Paternity Leave"
-        },
-        EL: {
-            hi: "नियम-227 एवं 240(घ): प्रथम 3 वर्ष की सेवा पूर्ण होने पर अर्जन प्रारंभ; अधिकतम 300 दिनों तक संचय की सीमा।",
-            en: "Rules 227 & 240(d): Accrues after completing first 3 years of service; maximum accumulation up to 300 days.",
-            authHi: "जिला शिक्षा पदाधिकारी (DEO) — HM/BEO द्वारा 3 कार्य दिवस में अग्रसारित",
-            authEn: "District Education Officer (DEO) — Forwarded within 3 working days",
-            timeHi: "अग्रसारण के 07 कार्य दिवस के अंदर",
-            timeEn: "Within 07 working days of forwarding",
-            titleHi: "उपार्जित अवकाश (Earned Leave - EL)",
-            titleEn: "Earned Leave (EL)"
-        },
-        HPL: {
-            hi: "नियम-232, 233 एवं 248: निजी कार्य अथवा स्वास्थ्य प्रमाण-पत्र के आधार पर देय आधे वेतन पर अवकाश।",
-            en: "Rules 232, 233 & 248: Half Pay Leave admissible on private affairs or medical certificate.",
-            authHi: "जिला शिक्षा पदाधिकारी (DEO) — HM/BEO द्वारा 3 कार्य दिवस में अग्रसारित",
-            authEn: "District Education Officer (DEO) — Forwarded within 3 working days",
-            timeHi: "अग्रसारण के 07 कार्य दिवस के अंदर",
-            timeEn: "Within 07 working days of forwarding",
-            titleHi: "आधे वेतन पर छुट्टी (Half Pay Leave)",
-            titleEn: "Half Pay Leave (HPL)"
-        },
-        COMM: {
-            hi: "नियम-234 एवं 248: चिकित्सीय आधार पर आधे वेतन की छुट्टी को पूर्ण वेतन में रूपांतरित (पूरे सेवाकाल में अधिकतम 180 दिन)।",
-            en: "Rules 234 & 248: Conversion of Half Pay Leave into full pay on medical grounds (max 180 days in entire service).",
-            authHi: "जिला शिक्षा पदाधिकारी (DEO) — HM/BEO द्वारा 3 कार्य दिवस में अग्रसारित",
-            authEn: "District Education Officer (DEO) — Forwarded within 3 working days",
-            timeHi: "अग्रसारण के 07 कार्य दिवस के अंदर",
-            timeEn: "Within 07 working days of forwarding",
-            titleHi: "रूपांतरित छुट्टी (Commuted Medical Leave)",
-            titleEn: "Commuted Leave (Medical)"
-        },
-        EOL: {
-            hi: "नियम-180, 236 एवं 240(घ): जब कोई अन्य अवकाश देय न हो; प्रथम 3 वर्ष सेवा में 11 माह कर्तव्य पर 1 माह (अधिकतम 2 माह) वेतन-रहित।",
-            en: "Rules 180, 236 & 240(d): Without pay when no other leave is due (max 1 month per 11 months duty in first 3 years).",
-            authHi: "जिला शिक्षा पदाधिकारी (DEO) — HM/BEO द्वारा 3 कार्य दिवस में अग्रसारित",
-            authEn: "District Education Officer (DEO) — Forwarded within 3 working days",
-            timeHi: "अग्रसारण के 07 कार्य दिवस के अंदर",
-            timeEn: "Within 07 working days of forwarding",
-            titleHi: "असाधारण अवकाश (Extraordinary Leave)",
-            titleEn: "Extraordinary Leave (Without Pay)"
-        },
-        LND: {
-            hi: "नियम-235: केवल मेडिकल प्रमाण-पत्र के आधार पर पूरे सेवाकाल में अधिकतम 180 दिन (भविष्य में अर्जित होने वाले HPL से समायोज्य)।",
-            en: "Rule 235: Max 180 days in entire service strictly on Medical Certificate (adjusted against future HPL).",
-            authHi: "जिला शिक्षा पदाधिकारी (DEO) — HM/BEO द्वारा 3 कार्य दिवस में अग्रसारित",
-            authEn: "District Education Officer (DEO) — Forwarded within 3 working days",
-            timeHi: "अग्रसारण के 07 कार्य दिवस के अंदर",
-            timeEn: "Within 07 working days of forwarding",
-            titleHi: "अदेय छुट्टी (Leave Not Due)",
-            titleEn: "Leave Not Due (Medical)"
-        },
-        COMP: {
-            hi: "SOP कंडिका-5: ग्रीष्मावकाश / दीर्घावकाश के दौरान सक्षम प्राधिकार के आदेश से परीक्षा, चुनाव, मूल्यांकन आदि कार्य करने के बदले देय।",
-            en: "SOP Clause 5: Granted in lieu of official duty (exams, election, evaluation) performed during declared vacation.",
-            authHi: "प्रधानाध्यापक / प्रखंड शिक्षा पदाधिकारी / जिला शिक्षा पदाधिकारी",
-            authEn: "Headmaster / BEO / DEO",
-            timeHi: "विभागीय आदेशानुसार",
-            timeEn: "As per departmental order",
-            titleHi: "क्षतिपूर्ति अवकाश (Compensatory Leave)",
-            titleEn: "Compensatory Leave"
-        }
-    };
-
-    /* Toast Notification */
-    function showToast(msg) {
-        const toast = document.getElementById("toast");
-        toast.textContent = msg;
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    /* Local Storage Save & Load */
-    function saveProfileToLocal() {
-        try {
-            const profileData = {
-                lang: document.getElementById("lang").value,
-                gender: document.getElementById("gender").value,
-                designation: document.getElementById("designation").value,
-                authority: document.getElementById("authority").value,
-                teacherName: document.getElementById("teacherName").value,
-                teacherId: document.getElementById("teacherId").value,
-                mobile: document.getElementById("mobile").value,
-                schoolName: document.getElementById("schoolName").value,
-                blockName: document.getElementById("blockName").value,
-                districtName: document.getElementById("districtName").value,
-                leaveAddress: document.getElementById("leaveAddress").value,
-                removeBg: document.getElementById("removeBgToggle").checked,
-                rawSignatureDataUrl: rawSignatureDataUrl,
-                signatureDataUrl: signatureDataUrl
-            };
-            localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileData));
-            const badge = document.getElementById("autoSaveBadge");
-            if (badge) {
-                badge.textContent = "✓ Saved Locally";
-                setTimeout(() => { badge.textContent = "✓ Auto-Saved"; }, 1200);
+        // Official Bihar Education Dept SOP 2026 Rules & Tailored Letter Templates
+        const leaveRules = {
+            cl: {
+                titleHi: "आकस्मिक अवकाश (Casual Leave)",
+                titleEn: "Casual Leave (CL)",
+                ruleDescHi: "एक कैलेंडर वर्ष में सामान्यतः 16 दिन अनुमान्य (नवनियुक्त शिक्षकों हेतु समानुपातिक)। सार्वजनिक अवकाश सहित लगातार अधिकतम 12 दिनों से अधिक देय नहीं।",
+                ruleDescEn: "16 days per calendar year (pro-rata in joining year). Max 12 consecutive days including holidays.",
+                forwardingHi: "अग्रसारण: लागू नहीं (सीधे स्वीकृति)",
+                timelineHi: "स्वीकृति: आवेदन की तिथि को ही (1 दिन)",
+                defaultEncHi: "",
+                defaultEncEn: "",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), आपके विद्यालय <strong>${ctx.school}</strong> में कार्यरत ${ctx.hoon}। मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिन</strong> के <strong>आकस्मिक अवकाश (Casual Leave)</strong> की आवश्यकता है।`,
+                bodyEn: (ctx) => `With due respect, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, submit that I require <strong>Casual Leave</strong> for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong>${ctx.reasonClauseEn}.`
+            },
+            sl: {
+                titleHi: "विशेष आकस्मिक अवकाश (Special Casual Leave)",
+                titleEn: "Special Casual Leave (SL)",
+                ruleDescHi: "महिला शिक्षकों के लिए प्रत्येक माह में लगातार 02 दिन अनुमान्य। आकस्मिक व सार्वजनिक अवकाश सहित लगातार 12 दिनों से अधिक नहीं।",
+                ruleDescEn: "2 consecutive days per month admissible for female teachers (max 12 days combined).",
+                forwardingHi: "अग्रसारण: लागू नहीं (सीधे स्वीकृति)",
+                timelineHi: "स्वीकृति: आवेदन की तिथि को ही (1 दिन)",
+                defaultEncHi: "",
+                defaultEncEn: "",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), आपके विद्यालय <strong>${ctx.school}</strong> में कार्यरत हूँ। शिक्षा विभाग, बिहार के प्रावधानुसार महिला कर्मियों को देय <strong>विशेष आकस्मिक अवकाश (Special Leave)</strong> के अंतर्गत मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिन</strong> के विशेष अवकाश की आवश्यकता है।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Special Casual Leave</strong> admissible to female teachers for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong>${ctx.reasonClauseEn}.`
+            },
+            maternity: {
+                titleHi: "मातृत्व / प्रसव अवकाश (Maternity Leave)",
+                titleEn: "Maternity Leave",
+                ruleDescHi: "बिहार सेवा संहिता नियम-220 एवं वित्त विभाग परिपत्र 9889 के तहत 2 से कम जीवित संतान वाली महिला शिक्षिका को पूर्ण वेतन पर 180 दिन (गर्भपात मामले में 6 सप्ताह) देय।",
+                ruleDescEn: "Up to 180 days on full pay for female teachers with fewer than 2 surviving children (Rule 220).",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. चिकित्सा / प्रसव संबंधी प्रमाण-पत्र। 2. संतान संबंधी स्व-घोषणा पत्र।",
+                defaultEncEn: "1. Medical / Pregnancy Certificate. 2. Self-declaration regarding surviving children.",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत हूँ। बिहार सेवा संहिता के नियम-220 एवं वित्त विभाग के परिपत्र संख्या-9889 के आलोक में प्रसव / मातृत्व देखभाल हेतु मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> के पूर्ण वेतन पर <strong>मातृत्व अवकाश (Maternity Leave)</strong> की आवश्यकता है। मेरी दो से कम जीवित संतान है।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, apply for <strong>Maternity Leave</strong> on full pay for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong> under Rule 220 of Bihar Service Code${ctx.reasonClauseEn}. I have fewer than two surviving children.`
+            },
+            ccl: {
+                titleHi: "शिशु देखभाल अवकाश (Child Care Leave - CCL)",
+                titleEn: "Child Care Leave (CCL)",
+                ruleDescHi: "नियम 220(A) के तहत संपूर्ण सेवाकाल में अवयस्क संतान (अधिकतम 2 संतान) हेतु 730 दिन देय। एक वर्ष में अधिकतम 3 बार एवं एक बार में न्यूनतम 15 दिन अनिवार्य।",
+                ruleDescEn: "Up to 730 days in entire service for minor children (Rule 220A). Max 3 spells/year, min 15 days per spell.",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. संतान का जन्म प्रमाण-पत्र। 2. आवश्यकता संबंधी साक्ष्य / प्रमाण-पत्र।",
+                defaultEncEn: "1. Birth Certificate of child. 2. Supporting document for child care.",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत हूँ। बिहार सेवा संहिता के नियम-220(A) के अंतर्गत अपनी अवयस्क संतान के पालन-पोषण / बीमारी / परीक्षा में देखभाल हेतु मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> के <strong>शिशु देखभाल अवकाश (Child Care Leave)</strong> की आवश्यकता है।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Child Care Leave (CCL)</strong> for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong> under Rule 220(A) of Bihar Service Code for the care of my minor child${ctx.reasonClauseEn}.`
+            },
+            paternity: {
+                titleHi: "पितृत्व अवकाश (Paternity Leave)",
+                titleEn: "Paternity Leave",
+                ruleDescHi: "वित्त विभाग परिपत्र 9889 के अनुसार 2 से कम जीवित संतान वाले पुरुष शिक्षक को पत्नी के प्रसव की संभावित तिथि से 15 दिन पूर्व से 6 माह के भीतर लगातार 15 दिन देय।",
+                ruleDescEn: "15 consecutive days for male teachers with <2 surviving children (15 days before EDD up to 6 months after delivery).",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. पत्नी का प्रसव / चिकित्सा प्रमाण-पत्र। 2. संतान संबंधी स्व-घोषणा पत्र।",
+                defaultEncEn: "1. Medical / Delivery Certificate of spouse. 2. Self-declaration regarding surviving children.",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत हूँ। वित्त विभाग, बिहार के परिपत्र संख्या-9889 के आलोक में पत्नी के प्रसव एवं नवजात शिशु की देखभाल हेतु मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> के <strong>पितृत्व अवकाश (Paternity Leave)</strong> की आवश्यकता है। मेरी दो से कम जीवित संतान है।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Paternity Leave</strong> for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong> as per Finance Dept Circular 9889${ctx.reasonClauseEn}.`
+            },
+            el: {
+                titleHi: "उपार्जित अवकाश (Earned Leave - EL)",
+                titleEn: "Earned Leave (EL)",
+                ruleDescHi: "बिहार सेवा संहिता नियम 227 एवं 240(घ) के तहत प्रथम 3 वर्षों की सेवा पूर्ण होने पर अर्जन एवं अधिकतम 300 दिनों तक संचय की सीमा।",
+                ruleDescEn: "Accrues after completion of first 3 years of service; max accumulation up to 300 days (Rules 227 & 240(d)).",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. सेवा पुस्तिका / अवकाश लेखा की छायाप्रति।",
+                defaultEncEn: "1. Copy of Service Book / Leave Account.",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत ${ctx.hoon}। बिहार सेवा संहिता के नियम-227 एवं 240(घ) के अंतर्गत मेरे खाते में संचित <strong>उपार्जित अवकाश (Earned Leave)</strong> में से मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> के उपार्जित अवकाश की आवश्यकता है।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Earned Leave (EL)</strong> for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong> under Rules 227 & 240(d) of Bihar Service Code${ctx.reasonClauseEn}.`
+            },
+            hpl: {
+                titleHi: "आधे वेतन पर छुट्टी (Half Pay Leave - HPL)",
+                titleEn: "Half Pay Leave (HPL)",
+                ruleDescHi: "बिहार सेवा संहिता नियम 232, 233 एवं 248 के अंतर्गत निजी कार्य अथवा स्वास्थ्य प्रमाण-पत्र के आधार पर देय।",
+                ruleDescEn: "Admissible on medical certificate or for private affairs under Rules 232, 233 & 248 of Bihar Service Code.",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. आवश्यक दस्तावेज़ / चिकित्सा प्रमाण-पत्र (यदि लागू हो)।",
+                defaultEncEn: "1. Supporting Document / Medical Certificate (if applicable).",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत ${ctx.hoon}। बिहार सेवा संहिता के नियम-232, 233 एवं 248 के अंतर्गत मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> की <strong>आधे वेतन पर छुट्टी (Half Pay Leave)</strong> स्वीकृत करने की आवश्यकता है।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Half Pay Leave (HPL)</strong> for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong> under Rules 232, 233 & 248 of Bihar Service Code${ctx.reasonClauseEn}.`
+            },
+            commuted: {
+                titleHi: "रूपांतरित चिकित्सा अवकाश (Commuted Medical Leave)",
+                titleEn: "Commuted Leave (Medical Ground)",
+                ruleDescHi: "नियम 234 एवं 248 के तहत चिकित्सीय आधार पर आधे वेतन की छुट्टी को पूर्ण वेतन में रूपांतरित (संपूर्ण सेवाकाल में अधिकतम 180 दिन) किया जा सकता है।",
+                ruleDescEn: "Conversion of HPL into full-pay leave on medical certificate up to 180 days in entire service (Rules 234 & 248).",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. निबंधित चिकित्सक द्वारा निर्गत चिकित्सा प्रमाण-पत्र (Medical Certificate)।",
+                defaultEncEn: "1. Medical Certificate issued by Registered Medical Practitioner.",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत ${ctx.hoon}। अस्वस्थता के कारण चिकित्सक के परामर्शानुसार मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> के <strong>रूपांतरित चिकित्सा अवकाश (Commuted Leave on Medical Ground)</strong> की आवश्यकता है (बिहार सेवा संहिता नियम-234 एवं 248 के अंतर्गत)।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Commuted Leave on Medical Ground</strong> for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong> under Rules 234 & 248 of Bihar Service Code${ctx.reasonClauseEn}.`
+            },
+            eol: {
+                titleHi: "असाधारण अवकाश - वेतन रहित (Extraordinary Leave)",
+                titleEn: "Extraordinary Leave (Without Pay)",
+                ruleDescHi: "नियम 180, 236 एवं 240(घ) के तहत जब कोई अन्य अवकाश देय न हो, तो लिखित अनुरोध पर वेतन-रहित असाधारण अवकाश दिया जा सकता है।",
+                ruleDescEn: "Granted without pay under Rules 180, 236 & 240(d) when no other leave is admissible.",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. संबंधित साक्ष्य / प्रमाण-पत्र।",
+                defaultEncEn: "1. Supporting Documents / Certificates.",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत ${ctx.hoon}। वर्तमान में अन्य सवेतन अवकाश देय नहीं होने के कारण बिहार सेवा संहिता के नियम-180, 236 एवं 240(घ) के अंतर्गत मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> का <strong>असाधारण अवकाश (Extraordinary Leave without pay)</strong> प्रदान करने की कृपा की जाए।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Extraordinary Leave (without pay)</strong> for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong> under Rules 180, 236 & 240(d) of Bihar Service Code${ctx.reasonClauseEn}.`
+            },
+            lnd: {
+                titleHi: "अदेय छुट्टी - चिकित्सा आधार (Leave Not Due)",
+                titleEn: "Leave Not Due (Medical Certificate)",
+                ruleDescHi: "बिहार सेवा संहिता नियम-235 के तहत केवल मेडिकल प्रमाण-पत्र के आधार पर संपूर्ण सेवाकाल में अधिकतम 180 दिन देय (बाद के HPL से समायोज्य)।",
+                ruleDescEn: "Up to 180 days in entire service strictly on Medical Certificate under Rule 235 (adjusted against future HPL).",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. चिकित्सीय प्रमाण-पत्र (Medical Certificate)।",
+                defaultEncEn: "1. Medical Certificate.",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत ${ctx.hoon}। गंभीर अस्वस्थता एवं चिकित्सीय प्रमाण-पत्र के आधार पर बिहार सेवा संहिता के नियम-235 के अंतर्गत मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> की <strong>अदेय छुट्टी (Leave Not Due)</strong> स्वीकृत करने की कृपा की जाए।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Leave Not Due</strong> for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong> strictly on Medical Certificate under Rule 235 of Bihar Service Code${ctx.reasonClauseEn}.`
+            },
+            comp: {
+                titleHi: "क्षतिपूर्ति अवकाश (Compensatory Leave)",
+                titleEn: "Compensatory Leave",
+                ruleDescHi: "SOP कंडिका-5: ग्रीष्मावकाश/दीर्घावकाश के दौरान सक्षम प्राधिकार के आदेश से परीक्षा, चुनाव, जनगणना या मूल्यांकन कार्य में प्रतिनियुक्ति के एवज में देय।",
+                ruleDescEn: "SOP Para-5: Granted in lieu of official duty (exams, election, census, evaluation) performed during declared vacation.",
+                forwardingHi: "अग्रसारण: HM/BEO द्वारा 03 कार्य दिवस में",
+                timelineHi: "स्वीकृति (DEO): 07 कार्य दिवस में",
+                defaultEncHi: "1. दीर्घावकाश में प्रतिनियुक्ति आदेश एवं कार्य विरमन प्रमाण-पत्र की छायाप्रति।",
+                defaultEncEn: "1. Copy of Vacation Duty Deputation Order & Relieving Certificate.",
+                bodyHi: (ctx) => `सविनय निवेदन है कि मैं <strong>${ctx.name}</strong>, पद- <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>), विद्यालय- <strong>${ctx.school}</strong> में कार्यरत ${ctx.hoon}। विभागीय SOP कंडिका-5 के अनुसार दीर्घावकाश (ग्रीष्मावकाश / शीतकालीन अवकाश) में विभागीय कर्तव्य निर्वहन के फलस्वरूप अर्जित <strong>क्षतिपूर्ति अवकाश (Compensatory Leave)</strong> में से मुझे ${ctx.reasonClauseHi} दिनांक <strong>${ctx.fromDate}</strong> से दिनांक <strong>${ctx.toDate}</strong> तक कुल <strong>${ctx.days} दिनों</strong> के क्षतिपूर्ति अवकाश की आवश्यकता है।`,
+                bodyEn: (ctx) => `Respectfully, I, <strong>${ctx.name}</strong>, working as <strong>${ctx.designation}</strong> (e-Shikshakosh ID: <strong>${ctx.id}</strong>) at <strong>${ctx.school}</strong>, request <strong>Compensatory Leave</strong> earned against official duty performed during vacation as per SOP Para-5, for <strong>${ctx.days} day(s)</strong> from <strong>${ctx.fromDate}</strong> to <strong>${ctx.toDate}</strong>${ctx.reasonClauseEn}.`
             }
-        } catch (e) {
-            console.warn("Local storage quota reached:", e);
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2600);
         }
-    }
 
-    function loadProfileFromLocal() {
-        try {
-            const saved = localStorage.getItem(PROFILE_STORAGE_KEY);
-            if (!saved) return;
-            const data = JSON.parse(saved);
-            if (data.lang) document.getElementById("lang").value = data.lang;
-            if (data.gender) document.getElementById("gender").value = data.gender;
-            if (data.designation) document.getElementById("designation").value = data.designation;
-            if (data.authority) document.getElementById("authority").value = data.authority;
-            if (data.teacherName) document.getElementById("teacherName").value = data.teacherName;
-            if (data.teacherId) document.getElementById("teacherId").value = data.teacherId;
-            if (data.mobile) document.getElementById("mobile").value = data.mobile;
-            if (data.schoolName) document.getElementById("schoolName").value = data.schoolName;
-            if (data.blockName) document.getElementById("blockName").value = data.blockName;
-            if (data.districtName) document.getElementById("districtName").value = data.districtName;
-            if (data.leaveAddress) document.getElementById("leaveAddress").value = data.leaveAddress;
-            if (typeof data.removeBg === "boolean") {
-                document.getElementById("removeBgToggle").checked = data.removeBg;
-            }
-            if (data.signatureDataUrl) {
-                rawSignatureDataUrl = data.rawSignatureDataUrl || data.signatureDataUrl;
-                signatureDataUrl = data.signatureDataUrl;
-                document.getElementById("signThumb").src = signatureDataUrl;
-                document.getElementById("signPreviewControls").style.display = "flex";
-            }
-        } catch (e) {
-            console.warn("Could not load saved profile:", e);
+        function formatDate(dateStr) {
+            if (!dateStr) return "__/__/____";
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
-    }
 
-    function handleInputChange() {
-        saveProfileToLocal();
-        updatePreview();
-    }
-
-    /* Mandatory First-Time WhatsApp Channel Check */
-    function checkWhatsAppGate() {
-        try {
-            const hasJoined = localStorage.getItem(WA_STORAGE_KEY);
-            if (!hasJoined) {
-                document.getElementById("waGateModal").classList.remove("hidden");
-            }
-        } catch (e) {
-            document.getElementById("waGateModal").classList.remove("hidden");
+        function calculateDays(fromStr, toStr) {
+            if (!fromStr || !toStr) return 1;
+            const d1 = new Date(fromStr);
+            const d2 = new Date(toStr);
+            if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return 1;
+            const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+            return diff > 0 ? diff : 1;
         }
-    }
 
-    function handleFirstChannelClick() {
-        try {
-            localStorage.setItem(WA_STORAGE_KEY, "true");
-        } catch (e) {}
-        setTimeout(() => {
-            const modal = document.getElementById("waGateModal");
-            if (modal) modal.classList.add("hidden");
-            showToast("धन्यवाद! अब आप अपना अवकाश आवेदन पत्र बना सकते हैं।");
-        }, 400);
-    }
+        function onLanguageChange() {
+            onLeaveTypeChange();
+            saveProfileToLocal();
+            updatePreview();
+        }
 
-    function completeChannelJoin() {
-        try {
-            localStorage.setItem(WA_STORAGE_KEY, "true");
-        } catch (e) {}
-        document.getElementById("waGateModal").classList.add("hidden");
-        showToast("धन्यवाद! अब आप अपना अवकाश आवेदन पत्र बना सकते हैं।");
-    }
+        function onGenderChange() {
+            filterLeavesByGender();
+            saveProfileToLocal();
+            updatePreview();
+        }
 
-    function formatDate(dateStr) {
-        if (!dateStr) return "____/____/2026";
-        const parts = dateStr.split("-");
-        return `${parts[2]}/${parts[1]}/${parts[0]}`;
-    }
-
-    function calculateDays() {
-        const from = document.getElementById("fromDate").value;
-        const to = document.getElementById("toDate").value;
-        if (from && to) {
-            const d1 = new Date(from);
-            const d2 = new Date(to);
-            const diffTime = d2 - d1;
-            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)) + 1;
-            if (diffDays > 0) {
-                document.getElementById("totalDays").value = diffDays;
+        function filterLeavesByGender() {
+            const gender = document.getElementById("gender").value;
+            const select = document.getElementById("leaveType");
+            Array.from(select.options).forEach(opt => {
+                const femaleOnly = opt.getAttribute("data-female-only") === "true";
+                const maleOnly = opt.getAttribute("data-male-only") === "true";
+                if (gender === "male" && femaleOnly) {
+                    opt.hidden = true;
+                    opt.disabled = true;
+                } else if (gender === "female" && maleOnly) {
+                    opt.hidden = true;
+                    opt.disabled = true;
+                } else {
+                    opt.hidden = false;
+                    opt.disabled = false;
+                }
+            });
+            if (select.selectedOptions[0] && select.selectedOptions[0].disabled) {
+                select.value = "cl";
             }
         }
-        updatePreview();
-    }
 
-    /* Filter leave types based on Gender */
-    function filterLeavesByGender() {
-        const gender = document.getElementById("gender").value;
-        const leaveSelect = document.getElementById("leaveType");
-        const currentVal = leaveSelect.value;
+        function onDesignationChange() {
+            toggleInchargeField();
+            autoSelectAuthority();
+            saveProfileToLocal();
+            updatePreview();
+        }
 
-        Array.from(leaveSelect.options).forEach(opt => {
-            if (gender === "male") {
-                opt.hidden = (opt.value === "SL" || opt.value === "MAT");
+        function toggleInchargeField() {
+            const designation = document.getElementById("designation").value;
+            const isHead = ["प्रधानाध्यापक", "प्रभारी प्रधानाध्यापक", "प्रधान शिक्षक"].includes(designation);
+            const group = document.getElementById("inchargeHandoverGroup");
+            if (group) {
+                group.style.display = isHead ? "block" : "none";
+            }
+        }
+
+        function autoSelectAuthority() {
+            const type = document.getElementById("leaveType").value;
+            const designation = document.getElementById("designation").value;
+            const authSelect = document.getElementById("authority");
+            const isHead = ["प्रधानाध्यापक", "प्रभारी प्रधानाध्यापक", "प्रधान शिक्षक"].includes(designation);
+
+            if (type === "cl" || type === "sl") {
+                if (isHead) {
+                    authSelect.value = "beo";
+                } else if (!["hm", "incharge_hm", "ht"].includes(authSelect.value)) {
+                    authSelect.value = "hm";
+                }
             } else {
-                opt.hidden = (opt.value === "PAT");
-            }
-        });
-
-        if (gender === "male" && (currentVal === "SL" || currentVal === "MAT")) {
-            leaveSelect.value = "CL";
-        } else if (gender === "female" && currentVal === "PAT") {
-            leaveSelect.value = "CL";
-        }
-    }
-
-    function onLanguageChange() {
-        saveProfileToLocal();
-        onLeaveTypeChange();
-    }
-
-    function onGenderChange() {
-        filterLeavesByGender();
-        saveProfileToLocal();
-        onLeaveTypeChange();
-    }
-
-    function onDesignationChange() {
-        autoSelectAuthority();
-        saveProfileToLocal();
-        updatePreview();
-    }
-
-    function autoSelectAuthority() {
-        const type = document.getElementById("leaveType").value;
-        const designation = document.getElementById("designation").value;
-        const authSelect = document.getElementById("authority");
-        const isHead = ["प्रधानाध्यापक", "प्रभारी प्रधानाध्यापक", "प्रधान शिक्षक"].includes(designation);
-
-        if (type === "CL" || type === "SL") {
-            if (isHead) {
-                authSelect.value = "BEO";
-            } else if (!["HM", "IC_HM", "HT"].includes(authSelect.value)) {
-                authSelect.value = "HM";
-            }
-        } else if (["MAT", "CCL", "PAT", "EL", "HPL", "COMM", "EOL", "LND"].includes(type)) {
-            if (isHead) {
-                authSelect.value = "DEO_VIA_BEO";
-            } else if (!["DEO_VIA_HM", "DEO_VIA_ICHM", "DEO_VIA_HT"].includes(authSelect.value)) {
-                authSelect.value = "DEO_VIA_HM";
+                if (isHead) {
+                    authSelect.value = "deo_via_beo";
+                } else if (!["deo_via_hm", "deo_via_incharge", "deo_via_ht"].includes(authSelect.value)) {
+                    authSelect.value = "deo_via_hm";
+                }
             }
         }
-    }
 
-    function onLeaveTypeChange() {
-        const type = document.getElementById("leaveType").value;
-        const lang = document.getElementById("lang").value;
-        const infoBox = document.getElementById("leaveRuleInfo");
-        const rule = leaveRules[type];
+        function onLeaveTypeChange() {
+            const type = document.getElementById("leaveType").value;
+            const lang = document.getElementById("lang").value;
+            const rule = leaveRules[type] || leaveRules.cl;
 
-        if (lang === "hi") {
-            infoBox.innerHTML = `
-                <div><strong>पात्रता एवं शर्तें:</strong> ${rule.hi}</div>
-                <div class="rule-meta-grid">
-                    <div><strong>सक्षम प्राधिकार:</strong> ${rule.authHi}</div>
-                    <div><strong>स्वीकृति समय-सीमा:</strong> ${rule.timeHi}</div>
-                </div>
-                <a href="${LEAVE_RULE_URL}" target="_blank" rel="noopener noreferrer" class="rule-doc-link">
-                    📄 संपूर्ण बिहार शिक्षक अवकाश नियमावली (SOP 2026 PDF) देखें ↗
-                </a>
-            `;
-        } else {
-            infoBox.innerHTML = `
-                <div><strong>Eligibility & Rules:</strong> ${rule.en}</div>
-                <div class="rule-meta-grid">
-                    <div><strong>Sanctioning Authority:</strong> ${rule.authEn}</div>
-                    <div><strong>Approval Timeline:</strong> ${rule.timeEn}</div>
-                </div>
-                <a href="${LEAVE_RULE_URL}" target="_blank" rel="noopener noreferrer" class="rule-doc-link">
-                    📄 View Official Bihar Teacher Leave SOP 2026 PDF ↗
-                </a>
-            `;
+            document.getElementById("sopRuleTitle").textContent = lang === "hi" ? rule.titleHi : rule.titleEn;
+            document.getElementById("sopRuleDesc").textContent = lang === "hi" ? rule.ruleDescHi : rule.ruleDescEn;
+            document.getElementById("sopForwardingTag").textContent = rule.forwardingHi;
+            document.getElementById("sopTimelineTag").textContent = rule.timelineHi;
+
+            autoSelectAuthority();
+            updatePreview();
         }
 
-        autoSelectAuthority();
-        updatePreview();
-    }
+        function onFromDateChange() {
+            const fromEl = document.getElementById("fromDate");
+            const toEl = document.getElementById("toDate");
+            if (fromEl.value && (!toEl.value || toEl.value < fromEl.value)) {
+                toEl.value = fromEl.value;
+            }
+            handleInputChange();
+        }
 
-    /* Image Compression Helper for Safe LocalStorage */
-    function compressDataUrl(dataUrl, maxWidth = 420) {
-        return new Promise((resolve) => {
+        function handleInputChange() {
+            saveProfileToLocal();
+            updatePreview();
+        }
+
+        function getAuthorityHtml(authCode, lang, school, block, district) {
+            const schoolDisp = school || "____________________________";
+            const blockDisp = block || "____________";
+            const distDisp = district || "____________";
+
+            if (lang === "hi") {
+                switch (authCode) {
+                    case "hm":
+                        return `सेवा में,<br><strong>श्रीमान् प्रधानाध्यापक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
+                    case "incharge_hm":
+                        return `सेवा में,<br><strong>श्रीमान् प्रभारी प्रधानाध्यापक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
+                    case "ht":
+                        return `सेवा में,<br><strong>श्रीमान् प्रधान शिक्षक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
+                    case "beo":
+                        return `सेवा में,<br><strong>श्रीमान् प्रखंड शिक्षा पदाधिकारी,</strong><br>प्रखंड- ${blockDisp}<br>जिला- ${distDisp} (बिहार)`;
+                    case "deo_via_hm":
+                        return `सेवा में,<br><strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रधानाध्यापक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
+                    case "deo_via_incharge":
+                        return `सेवा में,<br><strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रभारी प्रधानाध्यापक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
+                    case "deo_via_ht":
+                        return `सेवा में,<br><strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रधान शिक्षक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
+                    case "deo_via_beo":
+                        return `सेवा में,<br><strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रखंड शिक्षा पदाधिकारी, प्रखंड- ${blockDisp}`;
+                    default:
+                        return `सेवा में,<br><strong>श्रीमान् प्रधानाध्यापक,</strong><br>${schoolDisp}`;
+                }
+            } else {
+                switch (authCode) {
+                    case "hm":
+                        return `To,<br><strong>The Headmaster,</strong><br>${schoolDisp}<br>Block- ${blockDisp}, Dist.- ${distDisp} (Bihar)`;
+                    case "incharge_hm":
+                        return `To,<br><strong>The In-charge Headmaster,</strong><br>${schoolDisp}<br>Block- ${blockDisp}, Dist.- ${distDisp} (Bihar)`;
+                    case "ht":
+                        return `To,<br><strong>The Head Teacher,</strong><br>${schoolDisp}<br>Block- ${blockDisp}, Dist.- ${distDisp} (Bihar)`;
+                    case "beo":
+                        return `To,<br><strong>The Block Education Officer (BEO),</strong><br>Block- ${blockDisp}<br>Dist.- ${distDisp} (Bihar)`;
+                    case "deo_via_hm":
+                        return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The Headmaster, ${schoolDisp}, Block- ${blockDisp}`;
+                    case "deo_via_incharge":
+                        return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The In-charge Headmaster, ${schoolDisp}, Block- ${blockDisp}`;
+                    case "deo_via_ht":
+                        return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The Head Teacher, ${schoolDisp}, Block- ${blockDisp}`;
+                    case "deo_via_beo":
+                        return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The Block Education Officer, Block- ${blockDisp}`;
+                    default:
+                        return `To,<br><strong>The Headmaster,</strong><br>${schoolDisp}`;
+                }
+            }
+        }
+
+        function getEnclosureLine(type, lang) {
+            const customEnc = document.getElementById("enclosureText").value.trim();
+            const rule = leaveRules[type] || leaveRules.cl;
+            const fileNames = uploadedAttachments.map(a => a.name);
+
+            let items = [];
+            if (customEnc) {
+                items.push(customEnc);
+            } else if (lang === "hi" && rule.defaultEncHi) {
+                items.push(rule.defaultEncHi);
+            } else if (lang === "en" && rule.defaultEncEn) {
+                items.push(rule.defaultEncEn);
+            }
+
+            if (fileNames.length > 0) {
+                items.push(fileNames.join(", "));
+            }
+
+            if (items.length === 0) return "";
+            const label = lang === "hi" ? "संलग्नक:" : "Enclosures:";
+            return `<div class="enclosure-block"><strong>${label}</strong> ${items.join(" | ")}</div>`;
+        }
+
+        function updatePreview() {
+            const lang = document.getElementById("lang").value;
+            const gender = document.getElementById("gender").value;
+            const type = document.getElementById("leaveType").value;
+            const rule = leaveRules[type] || leaveRules.cl;
+
+            const fromRaw = document.getElementById("fromDate").value;
+            const toRaw = document.getElementById("toDate").value;
+            const fromDate = formatDate(fromRaw);
+            const toDate = formatDate(toRaw);
+            const totalDays = calculateDays(fromRaw, toRaw);
+
+            document.getElementById("dayBadge").textContent =
+                lang === "hi" ? `कुल अवधि: ${totalDays} दिन` : `Total Duration: ${totalDays} Day(s)`;
+
+            const reason = document.getElementById("reason").value.trim();
+            const designation = document.getElementById("designation").value;
+            const authority = document.getElementById("authority").value;
+            const rawName = document.getElementById("teacherName").value.trim();
+            const name = rawName || "________________________";
+            const id = document.getElementById("eshikshaId").value.trim() || "______________";
+            const mobile = document.getElementById("mobile").value.trim() || "______________";
+            const school = document.getElementById("schoolName").value.trim() || "____________________________";
+            const block = document.getElementById("blockName").value.trim() || "____________";
+            const district = document.getElementById("districtName").value.trim() || "____________";
+            const address = document.getElementById("address").value.trim();
+
+            const inchargeTeacherName = document.getElementById("inchargeTeacherName")
+                ? document.getElementById("inchargeTeacherName").value.trim()
+                : "";
+            const inchargeTeacherGender = document.getElementById("inchargeTeacherGender")
+                ? document.getElementById("inchargeTeacherGender").value
+                : "male";
+            const isHeadDesignation = ["प्रधानाध्यापक", "प्रभारी प्रधानाध्यापक", "प्रधान शिक्षक"].includes(designation);
+
+            let handoverLineHi = "";
+            let handoverLineEn = "";
+            if (isHeadDesignation) {
+                const icNameDisplay = inchargeTeacherName || "______________________";
+                const icTitleHi = inchargeTeacherGender === "female" ? "शिक्षिका" : "शिक्षक";
+                const icVerbHi = inchargeTeacherGender === "female" ? "रहेंगी" : "रहेंगे";
+                handoverLineHi = ` मेरी अनुपस्थिति में विद्यालय के ${icTitleHi} <strong>${icNameDisplay}</strong> प्रभार में ${icVerbHi}।`;
+                handoverLineEn = ` During my absence, teacher <strong>${icNameDisplay}</strong> will remain in-charge of the school.`;
+            }
+
+            const reasonClauseHi = reason ? `<strong>${reason}</strong> के कारण` : `आवश्यक कार्यवश`;
+            const reasonClauseEn = reason ? ` due to <strong>${reason}</strong>` : ` due to urgent personal/official work`;
+
+            const hoon = gender === "female" ? "हूँ" : "हूँ";
+            const rahoonga = gender === "female" ? "रहूँगी" : "रहूँगा";
+            const doonga = gender === "female" ? "दूँगी" : "दूँगा";
+            const bhavadiya = gender === "female" ? "भवदीया" : "भवदीय";
+            const today = new Date().toLocaleDateString("en-GB");
+
+            const toHtml = getAuthorityHtml(authority, lang, school, block, district);
+            const enclosureHtml = getEnclosureLine(type, lang);
+            const sigImgHtml = processedSignatureDataUrl
+                ? `<img src="${processedSignatureDataUrl}" alt="Signature">`
+                : `<span style="color:#94a3b8; font-size:12px;">(हस्ताक्षर / Signature)</span>`;
+
+            const isDeoForwarded = authority.startsWith("deo_via_");
+            const forwardingFooterHtml = isDeoForwarded
+                ? `<div class="forwarding-box">
+                        <div><strong>अग्रसारित एवं अनुशंसित (SOP 2026):</strong><br>दिनांक: _______________</div>
+                        <div style="text-align:center;">__________________________<br>अग्रसारण पदाधिकारी का हस्ताक्षर एवं मुहर</div>
+                   </div>`
+                : "";
+
+            const ctx = {
+                name,
+                designation,
+                id,
+                school,
+                fromDate,
+                toDate,
+                days: totalDays,
+                reasonClauseHi,
+                reasonClauseEn,
+                hoon
+            };
+
+            const previewEl = document.getElementById("letterPreview");
+            if (lang === "hi") {
+                const contactLine = address
+                    ? `अवकाश अवधि में मेरा संपर्क पता <strong>${address}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा।`
+                    : `अवकाश अवधि में मेरा संपर्क मोबाइल नंबर <strong>${mobile}</strong> पर उपलब्ध रहेगा।`;
+
+                previewEl.innerHTML = `
+                    <div class="letter-to">${toHtml}</div>
+                    <div class="letter-subject">विषय: ${totalDays} दिनों के ${rule.titleHi} की स्वीकृति के संबंध में।</div>
+                    <div class="letter-salutation">महाशय,</div>
+                    <p class="letter-body">${rule.bodyHi(ctx)}</p>
+                    <p class="letter-body">${contactLine} अवकाश समाप्ति के पश्चात् मैं पुनः अपने कर्तव्य पर योगदान ${doonga}।</p>
+                    <p class="letter-closing">
+                        अतः श्रीमान् से विनम्र प्रार्थना है कि उपरोक्त परिस्थिति पर सहानुभूतिपूर्वक विचार करते हुए दिनांक <strong>${fromDate}</strong> से <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिन</strong> का <strong>${rule.titleHi}</strong> स्वीकृत करने की कृपा की जाए।${handoverLineHi} इसके लिए मैं सदा आपका आभारी ${rahoonga}।
+                    </p>
+                    ${enclosureHtml}
+                    <div class="footer-grid">
+                        <div class="date-place-block">
+                            <div><strong>दिनांक:</strong> ${today}</div>
+                            <div><strong>स्थान:</strong> ${block}, ${district}</div>
+                        </div>
+                        <div class="signature-block">
+                            <div class="sig-title">${bhavadiya}</div>
+                            <div class="sig-img-box">${sigImgHtml}</div>
+                            <div><strong>(${name})</strong></div>
+                            <div>${designation}</div>
+                            <div>e-Shikshakosh ID: ${id}</div>
+                            <div>मो. नं.: ${mobile}</div>
+                        </div>
+                    </div>
+                    ${forwardingFooterHtml}
+                `;
+            } else {
+                const contactLineEn = address
+                    ? `During the leave period, my contact address will be <strong>${address}</strong> and mobile number <strong>${mobile}</strong>.`
+                    : `During the leave period, I will be reachable on mobile number <strong>${mobile}</strong>.`;
+
+                previewEl.innerHTML = `
+                    <div class="letter-to">${toHtml}</div>
+                    <div class="letter-subject">Subject: Application for grant of ${totalDays} day(s) ${rule.titleEn}.</div>
+                    <div class="letter-salutation">Sir/Madam,</div>
+                    <p class="letter-body">${rule.bodyEn(ctx)}</p>
+                    <p class="letter-body">${contactLineEn} I shall resume my duties immediately after the expiry of leave.</p>
+                    <p class="letter-closing">
+                        Therefore, I kindly request you to grant me <strong>${rule.titleEn}</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong> (${totalDays} day(s)).${handoverLineEn} I shall remain ever grateful to you for this kindness.
+                    </p>
+                    ${enclosureHtml}
+                    <div class="footer-grid">
+                        <div class="date-place-block">
+                            <div><strong>Date:</strong> ${today}</div>
+                            <div><strong>Place:</strong> ${block}, ${district}</div>
+                        </div>
+                        <div class="signature-block">
+                            <div class="sig-title">Yours faithfully,</div>
+                            <div class="sig-img-box">${sigImgHtml}</div>
+                            <div><strong>(${name})</strong></div>
+                            <div>${designation}</div>
+                            <div>e-Shikshakosh ID: ${id}</div>
+                            <div>Mob. No.: ${mobile}</div>
+                        </div>
+                    </div>
+                    ${forwardingFooterHtml}
+                `;
+            }
+
+            renderAttachmentPages();
+            scalePreviewForMobile();
+        }
+
+        /* Signature Upload & Auto White-Background Removal */
+        function handleSignatureUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                rawSignatureDataUrl = e.target.result;
+                reprocessSignature();
+                document.getElementById("clearSigBtn").style.display = "inline-block";
+                showToast("हस्ताक्षर अपलोड हो गया!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function reprocessSignature() {
+            if (!rawSignatureDataUrl) return;
+            const shouldRemoveBg = document.getElementById("removeBgToggle").checked;
+            if (!shouldRemoveBg) {
+                compressImageDataUrl(rawSignatureDataUrl, 400, (compressed) => {
+                    processedSignatureDataUrl = compressed;
+                    saveProfileToLocal();
+                    updatePreview();
+                });
+                return;
+            }
+            removeWhiteBackground(rawSignatureDataUrl, (transparentUrl) => {
+                processedSignatureDataUrl = transparentUrl;
+                saveProfileToLocal();
+                updatePreview();
+            });
+        }
+
+        function removeWhiteBackground(dataUrl, callback) {
             const img = new Image();
             img.onload = function () {
-                const scale = Math.min(1, maxWidth / img.width);
-                const canvas = document.createElement("canvas");
-                canvas.width = Math.round(img.width * scale);
-                canvas.height = Math.round(img.height * scale);
-                const ctx = canvas.getContext("2d");
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                resolve(canvas.toDataURL("image/png"));
-            };
-            img.onerror = function () {
-                resolve(dataUrl);
-            };
-            img.src = dataUrl;
-        });
-    }
+                const maxW = 420;
+                const scale = Math.min(1, maxW / img.width);
+                const w = Math.round(img.width * scale);
+                const h = Math.round(img.height * scale);
 
-    /* Automatic White/Paper Background Removal for Signature */
-    function removeWhiteBackground(dataUrl) {
-        return new Promise((resolve) => {
-            const img = new Image();
-            img.onload = function () {
-                const maxWidth = 420;
-                const scale = Math.min(1, maxWidth / img.width);
                 const canvas = document.createElement("canvas");
-                canvas.width = Math.round(img.width * scale);
-                canvas.height = Math.round(img.height * scale);
+                canvas.width = w;
+                canvas.height = h;
                 const ctx = canvas.getContext("2d");
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, w, h);
 
-                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                const data = imageData.data;
+                const imgData = ctx.getImageData(0, 0, w, h);
+                const data = imgData.data;
 
                 for (let i = 0; i < data.length; i += 4) {
                     const r = data[i];
                     const g = data[i + 1];
                     const b = data[i + 2];
                     const brightness = (r + g + b) / 3;
-                    const maxDiff = Math.max(Math.abs(r - g), Math.abs(g - b), Math.abs(r - b));
-
-                    if (brightness > 195 && maxDiff < 35) {
+                    if (brightness > 185 && Math.abs(r - g) < 28 && Math.abs(g - b) < 28) {
                         data[i + 3] = 0;
-                    } else if (brightness > 155 && maxDiff < 35) {
-                        data[i + 3] = Math.round(((195 - brightness) / 40) * 255);
                     } else {
+                        // Enhance ink contrast slightly
                         data[i] = Math.max(0, r - 25);
                         data[i + 1] = Math.max(0, g - 25);
                         data[i + 2] = Math.max(0, b - 25);
                     }
                 }
-
-                ctx.putImageData(imageData, 0, 0);
-                resolve(canvas.toDataURL("image/png"));
-            };
-            img.onerror = function () {
-                resolve(dataUrl);
+                ctx.putImageData(imgData, 0, 0);
+                callback(canvas.toDataURL("image/png"));
             };
             img.src = dataUrl;
-        });
-    }
-
-    function handleSignatureUpload(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = async function (e) {
-            rawSignatureDataUrl = await compressDataUrl(e.target.result);
-            await reprocessSignature();
-            showToast("हस्ताक्षर अपलोड एवं सेव हो गया है!");
-        };
-        reader.readAsDataURL(file);
-    }
-
-    async function reprocessSignature() {
-        if (!rawSignatureDataUrl) return;
-        const shouldRemoveBg = document.getElementById("removeBgToggle").checked;
-        if (shouldRemoveBg) {
-            signatureDataUrl = await removeWhiteBackground(rawSignatureDataUrl);
-        } else {
-            signatureDataUrl = rawSignatureDataUrl;
         }
-        document.getElementById("signThumb").src = signatureDataUrl;
-        document.getElementById("signPreviewControls").style.display = "flex";
-        saveProfileToLocal();
-        updatePreview();
-    }
 
-    function removeSignature() {
-        rawSignatureDataUrl = "";
-        signatureDataUrl = "";
-        document.getElementById("signUpload").value = "";
-        document.getElementById("signPreviewControls").style.display = "none";
-        saveProfileToLocal();
-        updatePreview();
-    }
-
-    /* Handle Multiple Attachment Uploads */
-    function handleAttachmentUpload(event) {
-        const files = Array.from(event.target.files || []);
-        if (!files.length) return;
-
-        files.forEach(file => {
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                uploadedAttachments.push({
-                    name: file.name,
-                    type: file.type,
-                    dataUrl: e.target.result
-                });
-                renderAttachmentList();
-                renderAttachedPages();
-                updatePreview();
+        function compressImageDataUrl(dataUrl, maxW, callback) {
+            const img = new Image();
+            img.onload = function () {
+                const scale = Math.min(1, maxW / img.width);
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                callback(canvas.toDataURL("image/png"));
             };
-            reader.readAsDataURL(file);
-        });
-
-        event.target.value = "";
-        showToast("संलग्नक (Attachment) जोड़ दिया गया है!");
-    }
-
-    function removeAttachment(index) {
-        uploadedAttachments.splice(index, 1);
-        renderAttachmentList();
-        renderAttachedPages();
-        updatePreview();
-    }
-
-    function renderAttachmentList() {
-        const listEl = document.getElementById("attachmentList");
-        if (!uploadedAttachments.length) {
-            listEl.innerHTML = "";
-            return;
+            img.src = dataUrl;
         }
-        listEl.innerHTML = uploadedAttachments.map((att, idx) => `
-            <div class="attachment-item">
-                <div class="attachment-item-info">
-                    <span>${att.type.startsWith("image/") ? "🖼️" : "📄"}</span>
-                    <span class="attachment-item-name" title="${att.name}">${att.name}</span>
-                </div>
-                <button type="button" class="btn-remove-sign" onclick="removeAttachment(${idx})">हटाएं</button>
-            </div>
-        `).join("");
-    }
 
-    function renderAttachedPages() {
-        const container = document.getElementById("attachedPagesContainer");
-        const imageAttachments = uploadedAttachments.filter(att => att.type.startsWith("image/"));
-        if (!imageAttachments.length) {
-            container.innerHTML = "";
-            return;
+        function clearSignature() {
+            rawSignatureDataUrl = null;
+            processedSignatureDataUrl = null;
+            document.getElementById("sigUpload").value = "";
+            document.getElementById("clearSigBtn").style.display = "none";
+            saveProfileToLocal();
+            updatePreview();
+            showToast("हस्ताक्षर हटाया गया");
         }
-        container.innerHTML = imageAttachments.map((att, idx) => `
-            <div class="attachment-page">
-                <div class="attachment-page-header">
-                    <span>संलग्नक-${idx + 1} (Attachment-${idx + 1})</span>
-                    <span>${att.name}</span>
-                </div>
-                <img src="${att.dataUrl}" alt="${att.name}">
-            </div>
-        `).join("");
-        scalePreviewForMobile();
-    }
 
-    function scalePreviewForMobile() {
-        const wrapper = document.getElementById("previewContainer");
-        const scaleBox = document.getElementById("a4ScaleBox");
-        if (!wrapper || !scaleBox) return;
+        /* Attachment Files Upload */
+        function handleAttachmentUpload(event) {
+            const files = Array.from(event.target.files);
+            if (!files.length) return;
 
-        const a4WidthPx = 793.7; // 210mm in px at 96dpi
-        const availableWidth = wrapper.clientWidth;
-
-        if (availableWidth > 0 && availableWidth < a4WidthPx) {
-            const scale = (availableWidth - 8) / a4WidthPx;
-            scaleBox.style.transform = `scale(${scale})`;
-            scaleBox.style.width = `${a4WidthPx}px`;
-            // Adjust wrapper height so there is no empty gap below scaled A4 sheet
-            requestAnimationFrame(() => {
-                const scaledHeight = scaleBox.scrollHeight * scale;
-                wrapper.style.height = `${scaledHeight + 16}px`;
+            files.forEach(file => {
+                const isImage = file.type.startsWith("image/");
+                if (isImage) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        uploadedAttachments.push({
+                            name: file.name,
+                            type: "image",
+                            dataUrl: e.target.result
+                        });
+                        renderAttachmentList();
+                        updatePreview();
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    uploadedAttachments.push({
+                        name: file.name,
+                        type: "pdf",
+                        dataUrl: null
+                    });
+                    renderAttachmentList();
+                    updatePreview();
+                }
             });
-        } else {
-            scaleBox.style.transform = "none";
-            scaleBox.style.width = "100%";
-            wrapper.style.height = "auto";
-        }
-    }
-
-    function scrollToPreview() {
-        const previewEl = document.getElementById("previewSection");
-        if (previewEl) {
-            previewEl.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-    }
-
-    function getEnclosureLine(type, lang) {
-        const customText = document.getElementById("enclosureText").value.trim();
-        const fileNames = uploadedAttachments.map(att => att.name).join(", ");
-        let defaultText = "";
-
-        if (lang === "hi") {
-            if (["HPL", "COMM", "LND"].includes(type)) defaultText = "निबंधित चिकित्सक का चिकित्सा प्रमाण-पत्र।";
-            else if (type === "MAT") defaultText = "प्रसव / चिकित्सकीय प्रमाण-पत्र।";
-            else if (type === "PAT") defaultText = "शिशु का जन्म प्रमाण-पत्र / चिकित्सकीय प्रमाण-पत्र।";
-            else if (type === "CCL") defaultText = "संतान का जन्म प्रमाण-पत्र / विद्यालय प्रमाण-पत्र।";
-            else if (type === "COMP") defaultText = "अवकाश अवधि में कार्य करने से संबंधित विभागीय आदेश की छायाप्रति।";
-        } else {
-            if (["HPL", "COMM", "LND"].includes(type)) defaultText = "Medical Certificate from a registered practitioner.";
-            else if (type === "MAT") defaultText = "Medical / Expected Date of Delivery Certificate.";
-            else if (type === "PAT") defaultText = "Child's Birth Certificate / Hospital Discharge Summary.";
-            else if (type === "CCL") defaultText = "Child's Birth Certificate / School Bonafide Certificate.";
-            else if (type === "COMP") defaultText = "Copy of Departmental Duty Order for holiday work.";
+            event.target.value = "";
+            showToast("संलग्नक जोड़ा गया!");
         }
 
-        const parts = [customText || defaultText, fileNames].filter(Boolean);
-        return parts.join(" | ");
-    }
+        function removeAttachment(idx) {
+            uploadedAttachments.splice(idx, 1);
+            renderAttachmentList();
+            updatePreview();
+        }
 
-    /* Tailored Application Letter Body per Leave Type */
-    function buildTailoredApplicationBody(type, lang, ctx) {
-        const { name, designation, teacherId, school, fromDate, toDate, totalDays, reason, leaveAddress, mobile, doonga } = ctx;
-        const title = lang === "hi" ? leaveRules[type].titleHi : leaveRules[type].titleEn;
-        const hasReason = Boolean(reason && reason.trim().length > 0);
-        const r = reason ? reason.trim() : "";
+        function renderAttachmentList() {
+            const container = document.getElementById("attachmentList");
+            container.innerHTML = uploadedAttachments.map((item, idx) => `
+                <div class="attachment-chip">
+                    <span>📎 ${item.name}</span>
+                    <button type="button" onclick="removeAttachment(${idx})">हटाएं</button>
+                </div>
+            `).join("");
+        }
 
-        if (lang === "hi") {
-            const reasonPhrase = hasReason ? ` <strong>${r}</strong> के कारण` : "";
-            const reasonHetu = hasReason ? ` (<strong>${r}</strong>)` : "";
-            switch (type) {
-                case "CL":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। मुझे${reasonPhrase} दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिन</strong> के <strong>${title}</strong> की अति आवश्यकता है।
-                        </p>
-                        <p class="letter-paragraph">
-                            अवकाश अवधि के दौरान मेरा संपर्क पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के पश्चात् मैं पुनः विद्यालय में अपने कर्तव्य पर योगदान ${doonga}।
-                        </p>
-                    `;
-                case "SL":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। विभागीय नियमानुसार महिला शिक्षकों हेतु अनुमान्य <strong>${title}</strong> के अंतर्गत मुझे${reasonPhrase} दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिन</strong> के विशेष आकस्मिक अवकाश की आवश्यकता है।
-                        </p>
-                        <p class="letter-paragraph">
-                            अवकाश अवधि में मेरा संपर्क पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के उपरांत मैं नियमित रूप से विद्यालय में योगदान ${doonga}।
-                        </p>
-                    `;
-                case "MAT":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। बिहार सेवा संहिता के नियम-220 एवं वित्त विभाग के परिपत्र संख्या-9889 के आलोक में प्रसव / मातृत्व देखभाल${reasonHetu} हेतु मुझे दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिनों</strong> के पूर्ण वेतन पर <strong>${title}</strong> की आवश्यकता है। इस संबंध में चिकित्सकीय प्रमाण-पत्र आवेदन के साथ संलग्न है।
-                        </p>
-                        <p class="letter-paragraph">
-                            मातृत्व अवकाश अवधि के दौरान मेरा आवासीय/पत्राचार पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के पश्चात् मैं पुनः अपने कर्तव्य पर योगदान ${doonga}।
-                        </p>
-                    `;
-                case "CCL":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। बिहार सेवा संहिता के नियम-220(A) एवं विभागीय SOP के आलोक में अपनी अवयस्क संतान के पालन-पोषण / देखभाल${reasonHetu} हेतु मुझे दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिनों</strong> के <strong>${title}</strong> की आवश्यकता है।
-                        </p>
-                        <p class="letter-paragraph">
-                            उक्त अवकाश अवधि में मेरा संपर्क पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश की समाप्ति पर मैं पुनः विद्यालय में अपना योगदान ${doonga}।
-                        </p>
-                    `;
-                case "PAT":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। वित्त विभाग के परिपत्र संख्या-9889 के आलोक में मेरी पत्नी के प्रसव एवं नवजात शिशु की देखभाल${reasonHetu} हेतु मुझे दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिनों</strong> के सवैतनिक <strong>${title}</strong> की आवश्यकता है। संबंधित प्रमाण-पत्र संलग्न है।
-                        </p>
-                        <p class="letter-paragraph">
-                            अवकाश अवधि के दौरान मेरा संपर्क पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के पश्चात् मैं पुनः कर्तव्य पर योगदान ${doonga}।
-                        </p>
-                    `;
-                case "EL":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। बिहार सेवा संहिता के नियम-227 एवं 240(घ) के आलोक में मेरे सेवा लेखा में संचित उपार्जित अवकाश से${reasonPhrase} दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिनों</strong> के <strong>${title}</strong> की स्वीकृति आवश्यक है।
-                        </p>
-                        <p class="letter-paragraph">
-                            अवकाश अवधि में मेरा पत्राचार पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के उपरांत मैं पुनः अपने कर्तव्य पर योगदान ${doonga}।
-                        </p>
-                    `;
-                case "HPL":
-                case "COMM":
-                case "LND":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ।${reasonPhrase} निबंधित चिकित्सक के परामर्शानुसार मुझे दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिनों</strong> के <strong>${title}</strong> की आवश्यकता है। चिकित्सा प्रमाण-पत्र आवेदन के साथ संलग्न है।
-                        </p>
-                        <p class="letter-paragraph">
-                            अवकाश अवधि में मेरा संपर्क पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। स्वस्थ होने के पश्चात् चिकित्सकीय स्वस्थता प्रमाण-पत्र (Fitness Certificate) के साथ मैं पुनः कर्तव्य पर योगदान ${doonga}।
-                        </p>
-                    `;
-                case "EOL":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। वर्तमान में मेरे खाते में अन्य सवैतनिक अवकाश शेष/देय नहीं होने${hasReason ? ` तथा <strong>${r}</strong> की अपरिहार्य स्थिति` : ""} के कारण बिहार सेवा संहिता के नियम-180 एवं 236 के तहत मुझे दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिनों</strong> के वेतन-रहित <strong>${title}</strong> की स्वीकृति प्रदान की जाए।
-                        </p>
-                        <p class="letter-paragraph">
-                            अवकाश अवधि में मेरा संपर्क पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के पश्चात् मैं पुनः अपने कर्तव्य पर योगदान ${doonga}।
-                        </p>
-                    `;
-                case "COMP":
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। विभागीय आदेशानुसार विश्रामावकाश / अवकाश अवधि में सरकारी कर्तव्य पर प्रतिनियुक्त रहने के एवज में शिक्षा विभाग के SOP कंडिका-5 के आलोक में मुझे${hasReason ? ` <strong>${r}</strong> हेतु` : ""} दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिनों</strong> के <strong>${title}</strong> की आवश्यकता है।
-                        </p>
-                        <p class="letter-paragraph">
-                            अवकाश अवधि में मेरा संपर्क पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के पश्चात् मैं पुनः कर्तव्य पर योगदान ${doonga}।
-                        </p>
-                    `;
-                default:
-                    return `
-                        <p class="letter-paragraph">
-                            सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत हूँ। मुझे${reasonPhrase} दिनांक <strong>${fromDate}</strong> से दिनांक <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिन</strong> के <strong>${title}</strong> की अति आवश्यकता है।
-                        </p>
-                        <p class="letter-paragraph">
-                            अवकाश अवधि के दौरान मेरा संपर्क पता <strong>${leaveAddress}</strong> एवं मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के पश्चात् मैं पुनः अपने कर्तव्य पर योगदान ${doonga}।
-                        </p>
-                    `;
+        function renderAttachmentPages() {
+            const container = document.getElementById("attachmentPagesContainer");
+            if (!uploadedAttachments.length) {
+                container.innerHTML = "";
+                return;
             }
-        } else {
-            const dueToPhrase = hasReason ? ` due to <strong>${r}</strong>` : "";
-            const parenReason = hasReason ? ` (<strong>${r}</strong>)` : "";
-            switch (type) {
-                case "MAT":
+            container.innerHTML = uploadedAttachments.map((item, idx) => {
+                if (item.type === "image" && item.dataUrl) {
                     return `
-                        <p class="letter-paragraph">
-                            With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, submit that under Rule 220 of the Bihar Service Code and Finance Department Circular No. 9889, I require <strong>${title}</strong> on full pay for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong> for maternity / childbirth care${parenReason}. Supporting medical documents are enclosed herewith.
-                        </p>
-                        <p class="letter-paragraph">
-                            During the leave period, my correspondence address will be <strong>${leaveAddress}</strong> and my contact number will be <strong>${mobile}</strong>. I shall resume my duties promptly upon expiry of the leave.
-                        </p>
+                        <div class="attachment-page">
+                            <div class="attachment-page-header">संलग्नक (Enclosure) #${idx + 1}: ${item.name}</div>
+                            <img src="${item.dataUrl}" alt="${item.name}">
+                        </div>
                     `;
-                case "CCL":
-                    return `
-                        <p class="letter-paragraph">
-                            With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, submit that under Rule 220(A) of the Bihar Service Code, I need to avail <strong>${title}</strong> for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong> for the care and upbringing of my minor child${parenReason}.
-                        </p>
-                        <p class="letter-paragraph">
-                            During the leave period, my correspondence address will be <strong>${leaveAddress}</strong> and my contact number will be <strong>${mobile}</strong>. I shall rejoin my duties immediately after the leave ends.
-                        </p>
-                    `;
-                case "PAT":
-                    return `
-                        <p class="letter-paragraph">
-                            With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, submit that under Finance Department Circular No. 9889, I require <strong>${title}</strong> for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong> on account of my wife's delivery and newborn care${parenReason}. Supporting documents are attached.
-                        </p>
-                        <p class="letter-paragraph">
-                            During this period, my contact address will be <strong>${leaveAddress}</strong> and mobile number will be <strong>${mobile}</strong>. I shall resume my duties promptly upon expiry of the leave.
-                        </p>
-                    `;
-                case "EL":
-                    return `
-                        <p class="letter-paragraph">
-                            With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, request the grant of <strong>${title}</strong> from my accumulated leave account under Rules 227 & 240(d) of the Bihar Service Code for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong>${dueToPhrase}.
-                        </p>
-                        <p class="letter-paragraph">
-                            During the leave period, my address will be <strong>${leaveAddress}</strong> and my contact number will be <strong>${mobile}</strong>. I shall report back for duty promptly upon expiry of the leave.
-                        </p>
-                    `;
-                case "HPL":
-                case "COMM":
-                case "LND":
-                    return `
-                        <p class="letter-paragraph">
-                            With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, submit that as advised by a registered medical practitioner${dueToPhrase}, I require <strong>${title}</strong> for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong>. The Medical Certificate is enclosed herewith.
-                        </p>
-                        <p class="letter-paragraph">
-                            During the leave period, my address will be <strong>${leaveAddress}</strong> and contact number will be <strong>${mobile}</strong>. I shall rejoin duty along with a Medical Fitness Certificate upon recovery.
-                        </p>
-                    `;
-                case "EOL":
-                    return `
-                        <p class="letter-paragraph">
-                            With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, submit that as no other paid leave is admissible at my credit${hasReason ? ` and due to <strong>${r}</strong>` : ""}, I request grant of <strong>${title}</strong> under Rules 180 & 236 of the Bihar Service Code for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong>.
-                        </p>
-                        <p class="letter-paragraph">
-                            During this period, my correspondence address will be <strong>${leaveAddress}</strong> and contact number will be <strong>${mobile}</strong>. I shall resume my duties promptly upon expiry of the leave.
-                        </p>
-                    `;
-                case "COMP":
-                    return `
-                        <p class="letter-paragraph">
-                            With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, submit that in lieu of official duty performed during vacation as per departmental deputation orders, I request grant of <strong>${title}</strong> under SOP Clause 5 for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong>${dueToPhrase}.
-                        </p>
-                        <p class="letter-paragraph">
-                            During the leave period, my address will be <strong>${leaveAddress}</strong> and contact number will be <strong>${mobile}</strong>. I shall resume my duties promptly upon expiry of the leave.
-                        </p>
-                    `;
-                default:
-                    return `
-                        <p class="letter-paragraph">
-                            With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${teacherId}</strong>) at <strong>${school}</strong>, beg to state that I need to avail <strong>${title}</strong> for <strong>${totalDays} day(s)</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong>${dueToPhrase}.
-                        </p>
-                        <p class="letter-paragraph">
-                            During the leave period, my correspondence address will be <strong>${leaveAddress}</strong> and my contact number will be <strong>${mobile}</strong>. I shall resume my duties promptly upon expiry of the leave.
-                        </p>
-                    `;
+                }
+                return `
+                    <div class="attachment-page" style="justify-content:center; text-align:center;">
+                        <div class="attachment-page-header" style="position:absolute; top:15mm; left:15mm; right:15mm; width:auto;">संलग्नक (Enclosure) #${idx + 1}: ${item.name}</div>
+                        <div style="border:2px dashed #94a3b8; padding:2rem; border-radius:12px; color:#334155;">
+                            <div style="font-size:2.5rem; margin-bottom:0.5rem;">📄</div>
+                            <strong>संलग्न PDF दस्तावेज़: ${item.name}</strong>
+                            <p style="font-size:13px; margin-top:0.4rem;">(प्रिंट करने के पश्चात् इस पृष्ठ के स्थान पर मूल/छायाप्रति संलग्न करें)</p>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        /* Local Storage Auto-Save */
+        function saveProfileToLocal() {
+            try {
+                const profileData = {
+                    lang: document.getElementById("lang").value,
+                    gender: document.getElementById("gender").value,
+                    designation: document.getElementById("designation").value,
+                    inchargeTeacherGender: document.getElementById("inchargeTeacherGender") ? document.getElementById("inchargeTeacherGender").value : "male",
+                    inchargeTeacherName: document.getElementById("inchargeTeacherName") ? document.getElementById("inchargeTeacherName").value : "",
+                    authority: document.getElementById("authority").value,
+                    teacherName: document.getElementById("teacherName").value,
+                    eshikshaId: document.getElementById("eshikshaId").value,
+                    mobile: document.getElementById("mobile").value,
+                    schoolName: document.getElementById("schoolName").value,
+                    blockName: document.getElementById("blockName").value,
+                    districtName: document.getElementById("districtName").value,
+                    address: document.getElementById("address").value,
+                    signature: processedSignatureDataUrl
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(profileData));
+            } catch (err) {
+                console.warn("Local storage quota notice:", err);
             }
         }
-    }
 
-    function updatePreview() {
-        const lang = document.getElementById("lang").value;
-        const gender = document.getElementById("gender").value;
-        const type = document.getElementById("leaveType").value;
-        const authority = document.getElementById("authority").value;
-        const name = document.getElementById("teacherName").value.trim() || "______________________";
-        const designation = document.getElementById("designation").value;
-        const teacherId = document.getElementById("teacherId").value.trim() || "______________";
-        const mobile = document.getElementById("mobile").value.trim() || "______________";
-        const school = document.getElementById("schoolName").value.trim() || "____________________________________";
-        const block = document.getElementById("blockName").value.trim() || "____________";
-        const district = document.getElementById("districtName").value.trim() || "____________";
-        const fromDate = formatDate(document.getElementById("fromDate").value);
-        const toDate = formatDate(document.getElementById("toDate").value);
-        const totalDays = document.getElementById("totalDays").value || "1";
-        const reason = document.getElementById("reason").value.trim();
-        const leaveAddress = document.getElementById("leaveAddress").value.trim() || (lang === "hi" ? "उपरोक्त गृह पता" : "same as residential address");
+        function loadProfileFromLocal() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (!saved) return;
+                const data = JSON.parse(saved);
+                if (data.lang) document.getElementById("lang").value = data.lang;
+                if (data.gender) document.getElementById("gender").value = data.gender;
+                if (data.designation) document.getElementById("designation").value = data.designation;
+                if (data.inchargeTeacherGender && document.getElementById("inchargeTeacherGender")) {
+                    document.getElementById("inchargeTeacherGender").value = data.inchargeTeacherGender;
+                }
+                if (data.inchargeTeacherName && document.getElementById("inchargeTeacherName")) {
+                    document.getElementById("inchargeTeacherName").value = data.inchargeTeacherName;
+                }
+                if (data.authority) document.getElementById("authority").value = data.authority;
+                if (data.teacherName) document.getElementById("teacherName").value = data.teacherName;
+                if (data.eshikshaId) document.getElementById("eshikshaId").value = data.eshikshaId;
+                if (data.mobile) document.getElementById("mobile").value = data.mobile;
+                if (data.schoolName) document.getElementById("schoolName").value = data.schoolName;
+                if (data.blockName) document.getElementById("blockName").value = data.blockName;
+                if (data.districtName) document.getElementById("districtName").value = data.districtName;
+                if (data.address) document.getElementById("address").value = data.address;
+                if (data.signature) {
+                    rawSignatureDataUrl = data.signature;
+                    processedSignatureDataUrl = data.signature;
+                    document.getElementById("clearSigBtn").style.display = "inline-block";
+                }
+            } catch (err) {
+                console.warn("Error loading saved profile:", err);
+            }
+        }
 
-        const today = new Date().toLocaleDateString("en-GB");
-        const preview = document.getElementById("applicationPreview");
-        const enclosureText = getEnclosureLine(type, lang);
+        function copyLetterText() {
+            const text = document.getElementById("letterPreview").innerText;
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast("आवेदन पत्र का टेक्स्ट कॉपी हो गया!");
+        }
 
-        const sigBlockHtml = signatureDataUrl
-            ? `<div class="sig-image-wrapper"><img src="${signatureDataUrl}" alt="Applicant Signature"></div>`
-            : `<div class="sig-image-wrapper"></div>`;
+        function resetForm() {
+            localStorage.removeItem(STORAGE_KEY);
+            document.getElementById("teacherName").value = "";
+            if (document.getElementById("inchargeTeacherName")) {
+                document.getElementById("inchargeTeacherName").value = "";
+            }
+            document.getElementById("eshikshaId").value = "";
+            document.getElementById("mobile").value = "";
+            document.getElementById("schoolName").value = "";
+            document.getElementById("blockName").value = "";
+            document.getElementById("districtName").value = "";
+            document.getElementById("address").value = "";
+            document.getElementById("reason").value = "";
+            document.getElementById("enclosureText").value = "";
+            uploadedAttachments = [];
+            renderAttachmentList();
+            clearSignature();
+            updatePreview();
+            showToast("सभी सेव किए गए विवरण साफ़ कर दिए गए!");
+        }
 
-        if (lang === "hi") {
-            const bhavadiya = gender === "female" ? "भवदीया" : "भवदीय";
-            const doonga = gender === "female" ? "दूँगी" : "दूँगा";
-            const rahoonga = gender === "female" ? "रहूँगी" : "रहूँगा";
-            const tailoredBodyHtml = buildTailoredApplicationBody(type, "hi", {
-                name, designation, teacherId, school, fromDate, toDate, totalDays, reason, leaveAddress, mobile, doonga
-            });
+        /* Mobile Scaling & Navigation */
+        function scalePreviewForMobile() {
+            const wrapper = document.getElementById("previewSection");
+            const container = document.getElementById("scaleContainer");
+            const page = document.getElementById("letterPreview");
+            if (!wrapper || !container || !page) return;
 
-            let toHtml = "";
-            if (authority === "HM") {
-                toHtml = `सेवा में,<br>
-                          <strong>श्रीमान् प्रधानाध्यापक,</strong><br>
-                          ${school},<br>
-                          प्रखंड- ${block}, जिला- ${district} (बिहार)`;
-            } else if (authority === "IC_HM") {
-                toHtml = `सेवा में,<br>
-                          <strong>श्रीमान् प्रभारी प्रधानाध्यापक,</strong><br>
-                          ${school},<br>
-                          प्रखंड- ${block}, जिला- ${district} (बिहार)`;
-            } else if (authority === "HT") {
-                toHtml = `सेवा में,<br>
-                          <strong>श्रीमान् प्रधान शिक्षक,</strong><br>
-                          ${school},<br>
-                          प्रखंड- ${block}, जिला- ${district} (बिहार)`;
-            } else if (authority === "BEO") {
-                toHtml = `सेवा में,<br>
-                          <strong>श्रीमान् प्रखंड शिक्षा पदाधिकारी (BEO),</strong><br>
-                          प्रखंड- ${block}, जिला- ${district} (बिहार)`;
-            } else if (authority === "DEO_VIA_HM") {
-                toHtml = `सेवा में,<br>
-                          <strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>
-                          जिला- ${district} (बिहार)<br>
-                          <em>द्वारा: प्रधानाध्यापक, ${school}, प्रखंड- ${block}</em>`;
-            } else if (authority === "DEO_VIA_ICHM") {
-                toHtml = `सेवा में,<br>
-                          <strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>
-                          जिला- ${district} (बिहार)<br>
-                          <em>द्वारा: प्रभारी प्रधानाध्यापक, ${school}, प्रखंड- ${block}</em>`;
-            } else if (authority === "DEO_VIA_HT") {
-                toHtml = `सेवा में,<br>
-                          <strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>
-                          जिला- ${district} (बिहार)<br>
-                          <em>द्वारा: प्रधान शिक्षक, ${school}, प्रखंड- ${block}</em>`;
+            const availableWidth = wrapper.clientWidth - 8;
+            const pageWidthPx = page.offsetWidth || 794;
+
+            if (availableWidth < pageWidthPx) {
+                const scale = availableWidth / pageWidthPx;
+                container.style.transform = `scale(${scale})`;
+                container.style.height = `${container.scrollHeight * scale}px`;
             } else {
-                toHtml = `सेवा में,<br>
-                          <strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>
-                          जिला- ${district} (बिहार)<br>
-                          <em>द्वारा: प्रखंड शिक्षा पदाधिकारी, प्रखंड- ${block}</em>`;
+                container.style.transform = "none";
+                container.style.height = "auto";
             }
+        }
 
-            preview.innerHTML = `
-                <div class="letter-to">${toHtml}</div>
+        function scrollToPreview() {
+            document.getElementById("previewSection").scrollIntoView({ behavior: "smooth" });
+        }
 
-                <div class="letter-subject">
-                    विषय: ${totalDays} दिनों के ${leaveRules[type].titleHi} की स्वीकृति के संबंध में।
-                </div>
-
-                <div class="letter-salutation">महाशय,</div>
-
-                ${tailoredBodyHtml}
-
-                <p class="letter-closing">
-                    अतः श्रीमान् से विनम्र प्रार्थना है कि उपरोक्त परिस्थिति पर सहानुभूतिपूर्वक विचार करते हुए दिनांक <strong>${fromDate}</strong> से <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिन</strong> का <strong>${leaveRules[type].titleHi}</strong> स्वीकृत करने की कृपा की जाए। इसके लिए मैं सदा आपका आभारी ${rahoonga}।
-                </p>
-
-                <div class="letter-footer-grid">
-                    <div class="letter-date-place">
-                        <strong>दिनांक:</strong> ${today}<br>
-                        <strong>स्थान:</strong> ${block}, ${district}
-                    </div>
-                    <div class="letter-sign-block">
-                        ${bhavadiya}
-                        ${sigBlockHtml}
-                        <strong>(${name})</strong><br>
-                        ${designation}<br>
-                        e-Shikshakosh ID: ${teacherId}<br>
-                        मो. नं.: ${mobile}
-                    </div>
-                </div>
-
-                ${enclosureText ? `<div class="enclosure-note"><strong>संलग्नक:</strong> ${enclosureText}</div>` : ""}
-            `;
-        } else {
-            let toHtml = "";
-            if (authority === "HM") {
-                toHtml = `To,<br>
-                          <strong>The Headmaster,</strong><br>
-                          ${school},<br>
-                          Block- ${block}, District- ${district} (Bihar)`;
-            } else if (authority === "IC_HM") {
-                toHtml = `To,<br>
-                          <strong>The In-charge Headmaster,</strong><br>
-                          ${school},<br>
-                          Block- ${block}, District- ${district} (Bihar)`;
-            } else if (authority === "HT") {
-                toHtml = `To,<br>
-                          <strong>The Head Teacher,</strong><br>
-                          ${school},<br>
-                          Block- ${block}, District- ${district} (Bihar)`;
-            } else if (authority === "BEO") {
-                toHtml = `To,<br>
-                          <strong>The Block Education Officer (BEO),</strong><br>
-                          Block- ${block}, District- ${district} (Bihar)`;
-            } else if (authority === "DEO_VIA_HM") {
-                toHtml = `To,<br>
-                          <strong>The District Education Officer,</strong><br>
-                          District- ${district} (Bihar)<br>
-                          <em>Through: The Headmaster, ${school}, Block- ${block}</em>`;
-            } else if (authority === "DEO_VIA_ICHM") {
-                toHtml = `To,<br>
-                          <strong>The District Education Officer,</strong><br>
-                          District- ${district} (Bihar)<br>
-                          <em>Through: The In-charge Headmaster, ${school}, Block- ${block}</em>`;
-            } else if (authority === "DEO_VIA_HT") {
-                toHtml = `To,<br>
-                          <strong>The District Education Officer,</strong><br>
-                          District- ${district} (Bihar)<br>
-                          <em>Through: The Head Teacher, ${school}, Block- ${block}</em>`;
-            } else {
-                toHtml = `To,<br>
-                          <strong>The District Education Officer,</strong><br>
-                          District- ${district} (Bihar)<br>
-                          <em>Through: The Block Education Officer, Block- ${block}</em>`;
+        /* WhatsApp Single-Click Gate */
+        function checkWaGate() {
+            const unlocked = localStorage.getItem("bihar_wa_channel_joined_v1");
+            if (!unlocked) {
+                document.getElementById("waGateModal").style.display = "flex";
             }
-
-            const tailoredBodyEnHtml = buildTailoredApplicationBody(type, "en", {
-                name, designation, teacherId, school, fromDate, toDate, totalDays, reason, leaveAddress, mobile, doonga: ""
-            });
-
-            preview.innerHTML = `
-                <div class="letter-to">${toHtml}</div>
-
-                <div class="letter-subject">
-                    Subject: Application for grant of ${leaveRules[type].titleEn} for ${totalDays} day(s).
-                </div>
-
-                <div class="letter-salutation">Sir / Madam,</div>
-
-                ${tailoredBodyEnHtml}
-
-                <p class="letter-closing">
-                    Therefore, I kindly request you to grant me <strong>${leaveRules[type].titleEn}</strong> from <strong>${fromDate}</strong> to <strong>${toDate}</strong> (${totalDays} day(s)). I shall remain ever grateful to you for this kindness.
-                </p>
-
-                <div class="letter-footer-grid">
-                    <div class="letter-date-place">
-                        <strong>Date:</strong> ${today}<br>
-                        <strong>Place:</strong> ${block}, ${district}
-                    </div>
-                    <div class="letter-sign-block">
-                        Yours faithfully,
-                        ${sigBlockHtml}
-                        <strong>(${name})</strong><br>
-                        ${designation}<br>
-                        e-Shikshakosh ID: ${teacherId}<br>
-                        Mob. No.: ${mobile}
-                    </div>
-                </div>
-
-                ${enclosureText ? `<div class="enclosure-note"><strong>Enclosure:</strong> ${enclosureText}</div>` : ""}
-            `;
         }
-        scalePreviewForMobile();
-    }
 
-    function printApplication() {
-        updatePreview();
-        renderAttachedPages();
-        const scaleBox = document.getElementById("a4ScaleBox");
-        const wrapper = document.getElementById("previewContainer");
-        if (scaleBox) scaleBox.style.transform = "none";
-        if (wrapper) wrapper.style.height = "auto";
-        setTimeout(() => {
-            window.print();
-            setTimeout(scalePreviewForMobile, 300);
-        }, 150);
-    }
-
-    function resetForm() {
-        document.querySelectorAll("input[type='text'], textarea").forEach(el => {
-            el.value = "";
-        });
-        document.getElementById("totalDays").value = "1";
-        uploadedAttachments = [];
-        renderAttachmentList();
-        renderAttachedPages();
-        removeSignature();
-        try {
-            localStorage.removeItem(PROFILE_STORAGE_KEY);
-        } catch (e) {}
-        showToast("सभी जानकारी और सेव डेटा रीसेट कर दिया गया है।");
-        updatePreview();
-    }
-
-    function initApp() {
-        checkWhatsAppGate();
-        loadProfileFromLocal();
-        const today = new Date().toISOString().split("T")[0];
-        if (!document.getElementById("fromDate").value) {
-            document.getElementById("fromDate").value = today;
+        function unlockWaGate() {
+            localStorage.setItem("bihar_wa_channel_joined_v1", "true");
+            setTimeout(() => {
+                document.getElementById("waGateModal").style.display = "none";
+                showToast("स्वागत है! अब आप आवेदन बना सकते हैं।");
+            }, 300);
         }
-        if (!document.getElementById("toDate").value) {
-            document.getElementById("toDate").value = today;
+
+        function initApp() {
+            const todayStr = new Date().toISOString().split("T")[0];
+            document.getElementById("fromDate").value = todayStr;
+            document.getElementById("toDate").value = todayStr;
+
+            loadProfileFromLocal();
+            filterLeavesByGender();
+            toggleInchargeField();
+            onLeaveTypeChange();
+            updatePreview();
+            checkWaGate();
         }
-        filterLeavesByGender();
-        onLeaveTypeChange();
-        scalePreviewForMobile();
+
         window.addEventListener("resize", scalePreviewForMobile);
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initApp);
-    } else {
-        initApp();
-    }
-</script>
-
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
 </body>
 </html>
 ```
