@@ -533,7 +533,292 @@
         let signatureDataUrl = "";
         let attachedDocuments = [];
         let toastTimer = null;
-// ... existing code ... -->
+
+        // Bihar Education Department SOP (Memo No. 1263 Dated 27.10.2026) Rules
+        const leaveRules = {
+            CL: {
+                category: "SHORT",
+                hi: "प्रति कैलेंडर वर्ष 16 दिन (नियुक्ति वर्ष में समानुपातिक)। सार्वजनिक अवकाश सहित लगातार अधिकतम 12 दिनों तक देय।",
+                en: "16 days per calendar year (pro-rata in joining year). Max 12 consecutive days including public holidays.",
+                titleHi: "आकस्मिक अवकाश (Casual Leave)",
+                titleEn: "Casual Leave (CL)",
+                timelineTeacherHi: "सक्षम प्राधिकार: प्रधानाध्यापक / प्रधान शिक्षक | स्वीकृति समय-सीमा: उसी दिन (1 दिन)",
+                timelineTeacherEn: "Sanctioning Authority: Headmaster / Head Teacher | Timeline: Same Day (1 Day)",
+                timelineHMHi: "सक्षम प्राधिकार: प्रखंड शिक्षा पदाधिकारी (BEO) | स्वीकृति समय-सीमा: उसी दिन (1 दिन)",
+                timelineHMEn: "Sanctioning Authority: Block Education Officer (BEO) | Timeline: Same Day (1 Day)"
+            },
+            SL: {
+                category: "SHORT",
+                hi: "महिला शिक्षकों को प्रत्येक माह में लगातार 02 दिन देय। आकस्मिक व सार्वजनिक अवकाश सहित लगातार 12 दिनों से अधिक नहीं।",
+                en: "2 consecutive days per month for female teachers. Cannot exceed 12 consecutive days combined with CL/holidays.",
+                titleHi: "विशेष आकस्मिक अवकाश (Special Casual Leave)",
+                titleEn: "Special Casual Leave (SL)",
+                timelineTeacherHi: "सक्षम प्राधिकार: प्रधानाध्यापक / प्रधान शिक्षक | स्वीकृति समय-सीमा: उसी दिन (1 दिन)",
+                timelineTeacherEn: "Sanctioning Authority: Headmaster / Head Teacher | Timeline: Same Day (1 Day)",
+                timelineHMHi: "सक्षम प्राधिकार: प्रखंड शिक्षा पदाधिकारी (BEO) | स्वीकृति समय-सीमा: उसी दिन (1 दिन)",
+                timelineHMEn: "Sanctioning Authority: Block Education Officer (BEO) | Timeline: Same Day (1 Day)"
+            },
+            MAT: {
+                category: "LONG",
+                hi: "बिहार सेवा संहिता नियम 220 एवं परिपत्र 9889 के तहत 2 से कम जीवित संतान वाली महिला सेवक को 180 दिनों तक पूर्ण वेतन पर देय (गर्भपात में 06 सप्ताह)।",
+                en: "180 days on full pay for female teachers with fewer than 2 surviving children under Rule 220 (6 weeks for miscarriage).",
+                titleHi: "मातृत्व / प्रसव अवकाश (Maternity Leave)",
+                titleEn: "Maternity Leave (180 Days)",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            },
+            CCL: {
+                category: "LONG",
+                hi: "नियम 220(A) के तहत संपूर्ण सेवाकाल में 2 अवयस्क संतानों तक अधिकतम 730 दिन देय। एक कैलेंडर वर्ष में अधिकतम 3 बार तथा एक बार में न्यूनतम 15 दिन अनिवार्य।",
+                en: "Up to 730 days across service for up to 2 minor children under Rule 220(A). Max 3 spells/year, min 15 days per spell.",
+                titleHi: "शिशु देखभाल अवकाश (Child Care Leave - CCL)",
+                titleEn: "Child Care Leave (CCL)",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            },
+            PAT: {
+                category: "LONG",
+                hi: "परिपत्र 9889 के तहत 2 से कम जीवित संतान वाले पुरुष कर्मियों को पत्नी के प्रसव की संभावित तिथि से 15 दिन पूर्व से 6 माह तक लगातार 15 दिनों का अवकाश देय।",
+                en: "15 consecutive days for male teachers with fewer than 2 surviving children (from 15 days before EDD up to 6 months post-delivery).",
+                titleHi: "पितृत्व अवकाश (Paternity Leave)",
+                titleEn: "Paternity Leave (15 Days)",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            },
+            EL: {
+                category: "LONG",
+                hi: "बिहार सेवा संहिता नियम 227 एवं 240(घ) के तहत प्रथम 3 वर्षों की सेवा पूर्ण होने पर विश्रामावकाशी नियमानुसार अर्जन (अधिकतम 300 दिनों तक संचय)।",
+                en: "Accrues after completion of first 3 years of service as per Vacation Dept rules (max 300 days accumulation) under Rules 227 & 240(d).",
+                titleHi: "उपार्जित अवकाश (Earned Leave - EL)",
+                titleEn: "Earned Leave (EL)",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            },
+            HPL: {
+                category: "LONG",
+                hi: "बिहार सेवा संहिता नियम 232, 233 एवं 248 के आलोक में निजी कार्य अथवा स्वास्थ्य प्रमाण-पत्र के आधार पर आधे वेतन पर छुट्टी देय।",
+                en: "Granted on medical certificate or private affairs under Bihar Service Code Rules 232, 233 & 248.",
+                titleHi: "आधे वेतन पर छुट्टी (Half Pay Leave - HPL)",
+                titleEn: "Half Pay Leave (HPL)",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            },
+            COMM: {
+                category: "LONG",
+                hi: "नियम 234 एवं 248 के तहत चिकित्सीय आधार पर आधे वेतन की छुट्टी को पूर्ण वेतन में रूपांतरित किया जा सकता है (संपूर्ण सेवाकाल में अधिकतम 180 दिन)।",
+                en: "Half Pay Leave commuted to full pay on medical grounds under Rules 234 & 248 (max 180 days in entire service).",
+                titleHi: "रूपांतरित छुट्टी (Commuted Medical Leave)",
+                titleEn: "Commuted Medical Leave",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            },
+            EOL: {
+                category: "LONG",
+                hi: "नियम 180, 236, 240(घ) एवं 248 के तहत जब कोई अन्य अवकाश देय न हो तब लिखित अनुरोध पर बिना वेतन असाधारण अवकाश स्वीकृत किया जाता है।",
+                en: "Extraordinary Leave without pay granted under Rules 180, 236 & 240(d) when no other leave is admissible.",
+                titleHi: "असाधारण अवकाश (Extraordinary Leave)",
+                titleEn: "Extraordinary Leave (Without Pay)",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            },
+            LND: {
+                category: "LONG",
+                hi: "बिहार सेवा संहिता नियम 235 के तहत केवल निबंधित मेडिकल प्रमाण-पत्र के आधार पर संपूर्ण सेवाकाल में अधिकतम 180 दिन अदेय छुट्टी देय है।",
+                en: "Granted solely on Medical Certificate up to max 180 days during entire service under Rule 235, adjusted against future HPL.",
+                titleHi: "अदेय छुट्टी (Leave Not Due)",
+                titleEn: "Leave Not Due (Medical)",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            },
+            COMP: {
+                category: "LONG",
+                hi: "SOP कंडिका-5 के तहत ग्रीष्मावकाश/दीर्घावकाश में सक्षम प्राधिकार के आदेश से परीक्षा, चुनाव, जनगणना या मूल्यांकन कार्य करने पर क्षतिपूर्ति अवकाश देय है।",
+                en: "Granted under SOP Clause 5 when deputed by competent authority for exams, elections, census, or evaluation during vacation.",
+                titleHi: "क्षतिपूर्ति अवकाश (Compensatory Leave)",
+                titleEn: "Compensatory Leave (Vacation Duty)",
+                timelineTeacherHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (HM): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineTeacherEn: "Sanctioning Authority: DEO | Forwarding (HM): 3 Working Days | Sanction (DEO): 7 Working Days",
+                timelineHMHi: "सक्षम प्राधिकार: जिला शिक्षा पदाधिकारी (DEO) | अग्रसारण (BEO): 3 कार्य दिवस | स्वीकृति (DEO): 7 कार्य दिवस",
+                timelineHMEn: "Sanctioning Authority: DEO | Forwarding (BEO): 3 Working Days | Sanction (DEO): 7 Working Days"
+            }
+        };
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById("toastBox");
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove("opacity-0", "pointer-events-none");
+            toast.classList.add("opacity-100");
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove("opacity-100");
+                toast.classList.add("opacity-0", "pointer-events-none");
+            }, 3000);
+        }
+
+        // First-time WhatsApp Channel Gate
+        function checkFirstTimeWhatsAppGate() {
+            try {
+                const alreadyJoined = localStorage.getItem(WA_JOINED_STORAGE_KEY);
+                if (!alreadyJoined) {
+                    const modal = document.getElementById("waGateModal");
+                    modal.classList.remove("hidden");
+                    modal.classList.add("flex");
+                }
+            } catch (e) {}
+        }
+
+        function onGateChannelClicked() {
+            const continueBtn = document.getElementById("gateContinueBtn");
+            continueBtn.disabled = false;
+            continueBtn.classList.remove("bg-slate-200", "text-slate-400", "cursor-not-allowed");
+            continueBtn.classList.add("bg-blue-900", "hover:bg-blue-950", "text-white", "cursor-pointer", "shadow");
+            continueBtn.textContent = "✓ मैंने चैनल जॉइन कर लिया है — आगे बढ़ें (Continue)";
+        }
+
+        function unlockGenerator() {
+            try {
+                localStorage.setItem(WA_JOINED_STORAGE_KEY, "true");
+            } catch (e) {}
+            const modal = document.getElementById("waGateModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            showToast("स्वागत है! अब आप अपना अवकाश आवेदन पत्र तैयार कर सकते हैं।");
+        }
+
+        // Local Storage Auto-Save & Load
+        function saveProfileToLocal() {
+            try {
+                const profileData = {
+                    lang: document.getElementById("lang").value,
+                    gender: document.getElementById("gender").value,
+                    applicantRole: document.getElementById("applicantRole").value,
+                    designation: document.getElementById("designation").value,
+                    teacherName: document.getElementById("teacherName").value,
+                    teacherId: document.getElementById("teacherId").value,
+                    mobile: document.getElementById("mobile").value,
+                    schoolName: document.getElementById("schoolName").value,
+                    blockName: document.getElementById("blockName").value,
+                    districtName: document.getElementById("districtName").value,
+                    leaveAddress: document.getElementById("leaveAddress").value,
+                    removeSigBg: document.getElementById("removeSigBgToggle").checked,
+                    signatureDataUrl: signatureDataUrl
+                };
+                localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileData));
+            } catch (e) {
+                console.warn("Local storage save skipped:", e);
+            }
+        }
+
+        function loadProfileFromLocal() {
+            try {
+                const saved = localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (!saved) return;
+                const data = JSON.parse(saved);
+                if (data.lang) document.getElementById("lang").value = data.lang;
+                if (data.gender) document.getElementById("gender").value = data.gender;
+                if (data.applicantRole) document.getElementById("applicantRole").value = data.applicantRole;
+                if (data.designation) document.getElementById("designation").value = data.designation;
+                if (data.teacherName) document.getElementById("teacherName").value = data.teacherName;
+                if (data.teacherId) document.getElementById("teacherId").value = data.teacherId;
+                if (data.mobile) document.getElementById("mobile").value = data.mobile;
+                if (data.schoolName) document.getElementById("schoolName").value = data.schoolName;
+                if (data.blockName) document.getElementById("blockName").value = data.blockName;
+                if (data.districtName) document.getElementById("districtName").value = data.districtName;
+                if (data.leaveAddress) document.getElementById("leaveAddress").value = data.leaveAddress;
+                if (typeof data.removeSigBg === "boolean") {
+                    document.getElementById("removeSigBgToggle").checked = data.removeSigBg;
+                }
+                if (data.signatureDataUrl) {
+                    rawSignatureDataUrl = data.signatureDataUrl;
+                    signatureDataUrl = data.signatureDataUrl;
+                    document.getElementById("sigThumbnailImg").src = signatureDataUrl;
+                    document.getElementById("sigThumbnailBox").classList.remove("hidden");
+                    document.getElementById("clearSigBtn").classList.remove("hidden");
+                }
+            } catch (e) {
+                console.warn("Local storage load error:", e);
+            }
+        }
+
+        // Signature Upload & Auto Background Removal (with Compression for LocalStorage)
+        function handleSignatureUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith("image/")) {
+                showToast("कृपया केवल इमेज फ़ाइल (JPG, PNG) चुनें।");
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                rawSignatureDataUrl = e.target.result;
+                reprocessSignature();
+                showToast("हस्ताक्षर अपलोड और बैकग्राउंड साफ़ हो गया।");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function reprocessSignature() {
+            if (!rawSignatureDataUrl) return;
+            const shouldRemoveBg = document.getElementById("removeSigBgToggle").checked;
+            const img = new Image();
+            img.onload = function () {
+                const maxW = 420;
+                const scale = img.width > maxW ? maxW / img.width : 1;
+                const w = Math.round(img.width * scale);
+                const h = Math.round(img.height * scale);
+
+                const canvas = document.createElement("canvas");
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, w, h);
+
+                if (shouldRemoveBg) {
+                    const imgData = ctx.getImageData(0, 0, w, h);
+                    const data = imgData.data;
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i];
+                        const g = data[i + 1];
+                        const b = data[i + 2];
+                        const brightness = (r + g + b) / 3;
+                        const maxDiff = Math.max(Math.abs(r - g), Math.abs(g - b), Math.abs(r - b));
+                        if (brightness > 195 && maxDiff < 35) {
+                            data[i + 3] = 0;
+                        } else if (brightness > 165 && maxDiff < 30) {
+                            data[i + 3] = Math.round(((195 - brightness) / 30) * 255);
+                        }
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                }
+
+                signatureDataUrl = canvas.toDataURL("image/png");
+                document.getElementById("sigThumbnailImg").src = signatureDataUrl;
+                document.getElementById("sigThumbnailBox").classList.remove("hidden");
+                document.getElementById("clearSigBtn").classList.remove("hidden");
+                saveProfileToLocal();
+                updatePreview();
+            };
+            img.src = rawSignatureDataUrl;
+        }
+
         function clearSignature() {
             rawSignatureDataUrl = "";
             signatureDataUrl = "";
@@ -978,4 +1263,28 @@
             updatePreview();
             showToast("फॉर्म और सेव किया गया डेटा साफ़ कर दिया गया है।");
         }
+
+        function initApp() {
+            loadProfileFromLocal();
+            const today = new Date().toISOString().split("T")[0];
+            if (!document.getElementById("fromDate").value) {
+                document.getElementById("fromDate").value = today;
+            }
+            if (!document.getElementById("toDate").value) {
+                document.getElementById("toDate").value = today;
+            }
+            filterLeavesByGender();
+            onLeaveTypeChange();
+            checkFirstTimeWhatsAppGate();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initApp);
+        } else {
+            initApp();
+        }
+    </script>
+
+</body>
+</html>
 ```
