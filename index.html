@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -711,11 +710,15 @@
                     <label for="authority">सेवा में / सक्षम प्राधिकार</label>
                     <select id="authority" onchange="handleInputChange()">
                         <option value="hm">प्रधानाध्यापक (विद्यालय)</option>
+                        <option value="hm_female">प्रधानाध्यापिका (विद्यालय)</option>
                         <option value="incharge_hm">प्रभारी प्रधानाध्यापक (विद्यालय)</option>
+                        <option value="incharge_hm_female">प्रभारी प्रधानाध्यापिका (विद्यालय)</option>
                         <option value="ht">प्रधान शिक्षक (विद्यालय)</option>
                         <option value="beo">प्रखंड शिक्षा पदाधिकारी (BEO)</option>
                         <option value="deo_via_hm">जिला शिक्षा पदाधिकारी (द्वारा: प्रधानाध्यापक)</option>
+                        <option value="deo_via_hm_female">जिला शिक्षा पदाधिकारी (द्वारा: प्रधानाध्यापिका)</option>
                         <option value="deo_via_incharge">जिला शिक्षा पदाधिकारी (द्वारा: प्रभारी प्रधानाध्यापक)</option>
+                        <option value="deo_via_incharge_female">जिला शिक्षा पदाधिकारी (द्वारा: प्रभारी प्रधानाध्यापिका)</option>
                         <option value="deo_via_ht">जिला शिक्षा पदाधिकारी (द्वारा: प्रधान शिक्षक)</option>
                         <option value="deo_via_beo">जिला शिक्षा पदाधिकारी (द्वारा: प्रखंड शिक्षा पदाधिकारी)</option>
                     </select>
@@ -1056,13 +1059,13 @@
             if (type === "cl" || type === "sl") {
                 if (isHead) {
                     authSelect.value = "beo";
-                } else if (!["hm", "incharge_hm", "ht"].includes(authSelect.value)) {
+                } else if (!["hm", "hm_female", "incharge_hm", "incharge_hm_female", "ht"].includes(authSelect.value)) {
                     authSelect.value = "hm";
                 }
             } else {
                 if (isHead) {
                     authSelect.value = "deo_via_beo";
-                } else if (!["deo_via_hm", "deo_via_incharge", "deo_via_ht"].includes(authSelect.value)) {
+                } else if (!["deo_via_hm", "deo_via_hm_female", "deo_via_incharge", "deo_via_incharge_female", "deo_via_ht"].includes(authSelect.value)) {
                     authSelect.value = "deo_via_hm";
                 }
             }
@@ -1104,38 +1107,54 @@
             if (lang === "hi") {
                 switch (authCode) {
                     case "hm":
-                        return `सेवा में,<br><strong>श्रीमान् प्रधानाध्यापक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
+                        return `सेवा में,<br><strong>प्रधानाध्यापक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
+                    case "hm_female":
+                        return `सेवा में,<br><strong>प्रधानाध्यापिका,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
                     case "incharge_hm":
-                        return `सेवा में,<br><strong>श्रीमान् प्रभारी प्रधानाध्यापक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
+                        return `सेवा में,<br><strong>प्रभारी प्रधानाध्यापक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
+                    case "incharge_hm_female":
+                        return `सेवा में,<br><strong>प्रभारी प्रधानाध्यापिका,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
                     case "ht":
-                        return `सेवा में,<br><strong>श्रीमान् प्रधान शिक्षक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
+                        return `सेवा में,<br><strong>प्रधान शिक्षक,</strong><br>${schoolDisp}<br>प्रखंड- ${blockDisp}, जिला- ${distDisp} (बिहार)`;
                     case "beo":
-                        return `सेवा में,<br><strong>श्रीमान् प्रखंड शिक्षा पदाधिकारी,</strong><br>प्रखंड- ${blockDisp}<br>जिला- ${distDisp} (बिहार)`;
+                        return `सेवा में,<br><strong>प्रखंड शिक्षा पदाधिकारी,</strong><br>प्रखंड- ${blockDisp}<br>जिला- ${distDisp} (बिहार)`;
                     case "deo_via_hm":
-                        return `सेवा में,<br><strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रधानाध्यापक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
+                        return `सेवा में,<br><strong>जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रधानाध्यापक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
+                    case "deo_via_hm_female":
+                        return `सेवा में,<br><strong>जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रधानाध्यापिका, ${schoolDisp}, प्रखंड- ${blockDisp}`;
                     case "deo_via_incharge":
-                        return `सेवा में,<br><strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रभारी प्रधानाध्यापक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
+                        return `सेवा में,<br><strong>जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रभारी प्रधानाध्यापक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
+                    case "deo_via_incharge_female":
+                        return `सेवा में,<br><strong>जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रभारी प्रधानाध्यापिका, ${schoolDisp}, प्रखंड- ${blockDisp}`;
                     case "deo_via_ht":
-                        return `सेवा में,<br><strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रधान शिक्षक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
+                        return `सेवा में,<br><strong>जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रधान शिक्षक, ${schoolDisp}, प्रखंड- ${blockDisp}`;
                     case "deo_via_beo":
-                        return `सेवा में,<br><strong>श्रीमान् जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रखंड शिक्षा पदाधिकारी, प्रखंड- ${blockDisp}`;
+                        return `सेवा में,<br><strong>जिला शिक्षा पदाधिकारी,</strong><br>जिला- ${distDisp} (बिहार)<br><strong>द्वारा:</strong> प्रखंड शिक्षा पदाधिकारी, प्रखंड- ${blockDisp}`;
                     default:
-                        return `सेवा में,<br><strong>श्रीमान् प्रधानाध्यापक,</strong><br>${schoolDisp}`;
+                        return `सेवा में,<br><strong>प्रधानाध्यापक,</strong><br>${schoolDisp}`;
                 }
             } else {
                 switch (authCode) {
                     case "hm":
                         return `To,<br><strong>The Headmaster,</strong><br>${schoolDisp}<br>Block- ${blockDisp}, Dist.- ${distDisp} (Bihar)`;
+                    case "hm_female":
+                        return `To,<br><strong>The Headmistress,</strong><br>${schoolDisp}<br>Block- ${blockDisp}, Dist.- ${distDisp} (Bihar)`;
                     case "incharge_hm":
                         return `To,<br><strong>The In-charge Headmaster,</strong><br>${schoolDisp}<br>Block- ${blockDisp}, Dist.- ${distDisp} (Bihar)`;
+                    case "incharge_hm_female":
+                        return `To,<br><strong>The In-charge Headmistress,</strong><br>${schoolDisp}<br>Block- ${blockDisp}, Dist.- ${distDisp} (Bihar)`;
                     case "ht":
                         return `To,<br><strong>The Head Teacher,</strong><br>${schoolDisp}<br>Block- ${blockDisp}, Dist.- ${distDisp} (Bihar)`;
                     case "beo":
                         return `To,<br><strong>The Block Education Officer (BEO),</strong><br>Block- ${blockDisp}<br>Dist.- ${distDisp} (Bihar)`;
                     case "deo_via_hm":
                         return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The Headmaster, ${schoolDisp}, Block- ${blockDisp}`;
+                    case "deo_via_hm_female":
+                        return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The Headmistress, ${schoolDisp}, Block- ${blockDisp}`;
                     case "deo_via_incharge":
                         return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The In-charge Headmaster, ${schoolDisp}, Block- ${blockDisp}`;
+                    case "deo_via_incharge_female":
+                        return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The In-charge Headmistress, ${schoolDisp}, Block- ${blockDisp}`;
                     case "deo_via_ht":
                         return `To,<br><strong>The District Education Officer (DEO),</strong><br>Dist.- ${distDisp} (Bihar)<br><strong>Through:</strong> The Head Teacher, ${schoolDisp}, Block- ${blockDisp}`;
                     case "deo_via_beo":
@@ -1224,6 +1243,10 @@
             const today = new Date().toLocaleDateString("en-GB");
 
             const toHtml = getAuthorityHtml(authority, lang, school, block, district);
+            const isFemaleDirectAuth = ["hm_female", "incharge_hm_female"].includes(authority);
+            const salutationHi = isFemaleDirectAuth ? "महोदया," : "महाशय,";
+            const salutationEn = isFemaleDirectAuth ? "Madam," : "Sir/Madam,";
+            const closingHonorificHi = isFemaleDirectAuth ? "महोदया" : "श्रीमान्";
             const enclosureHtml = getEnclosureLine(type, lang);
             const sigImgHtml = processedSignatureDataUrl
                 ? `<img src="${processedSignatureDataUrl}" alt="Signature">`
@@ -1259,11 +1282,11 @@
                 previewEl.innerHTML = `
                     <div class="letter-to">${toHtml}</div>
                     <div class="letter-subject">विषय: ${totalDays} दिनों के ${rule.titleHi} की स्वीकृति के संबंध में।</div>
-                    <div class="letter-salutation">महाशय,</div>
+                    <div class="letter-salutation">${salutationHi}</div>
                     <p class="letter-body">${rule.bodyHi(ctx)}</p>
                     <p class="letter-body">${contactLine} अवकाश समाप्ति के पश्चात् मैं पुनः अपने कर्तव्य पर योगदान ${doonga}।</p>
                     <p class="letter-closing">
-                        अतः श्रीमान् से विनम्र प्रार्थना है कि उपरोक्त परिस्थिति पर सहानुभूतिपूर्वक विचार करते हुए दिनांक <strong>${fromDate}</strong> से <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिन</strong> का <strong>${rule.titleHi}</strong> स्वीकृत करने की कृपा की जाए।${handoverLineHi} इसके लिए मैं सदा आपका आभारी ${rahoonga}।
+                        अतः ${closingHonorificHi} से विनम्र प्रार्थना है कि उपरोक्त परिस्थिति पर सहानुभूतिपूर्वक विचार करते हुए दिनांक <strong>${fromDate}</strong> से <strong>${toDate}</strong> तक कुल <strong>${totalDays} दिन</strong> का <strong>${rule.titleHi}</strong> स्वीकृत करने की कृपा की जाए।${handoverLineHi} इसके लिए मैं सदा आपका आभारी ${rahoonga}।
                     </p>
                     ${enclosureHtml}
                     <div class="footer-grid">
@@ -1290,7 +1313,7 @@
                 previewEl.innerHTML = `
                     <div class="letter-to">${toHtml}</div>
                     <div class="letter-subject">Subject: Application for grant of ${totalDays} day(s) ${rule.titleEn}.</div>
-                    <div class="letter-salutation">Sir/Madam,</div>
+                    <div class="letter-salutation">${salutationEn}</div>
                     <p class="letter-body">${rule.bodyEn(ctx)}</p>
                     <p class="letter-body">${contactLineEn} I shall resume my duties immediately after the expiry of leave.</p>
                     <p class="letter-closing">
