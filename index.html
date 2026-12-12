@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -124,9 +123,20 @@
             margin: 18px auto 86px;
             padding: 0 14px;
             display: grid;
-            grid-template-columns: 440px 1fr;
+            grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
             gap: 20px;
             align-items: start;
+        }
+
+        /* Form Panel */
+        .form-panel {
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: var(--shadow-md);
+            padding: 18px;
+            width: 100%;
+            min-width: 0;
         }
 
         /* Form Panel */
@@ -219,10 +229,11 @@
         select,
         textarea {
             width: 100%;
-            padding: 9px 11px;
+            max-width: 100%;
+            padding: 10px 12px;
             border: 1.5px solid var(--border-color);
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 16px;
             font-family: inherit;
             color: var(--text-main);
             background: #ffffff;
@@ -458,6 +469,7 @@
             flex-direction: column;
             align-items: center;
             width: 100%;
+            min-width: 0;
         }
 
         .preview-toolbar {
@@ -519,10 +531,19 @@
         /* A4 Scaling Viewport for Mobile & Desktop */
         .a4-viewport {
             width: 100%;
+            max-width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             overflow: hidden;
+            position: relative;
+        }
+
+        .a4-scaler {
+            width: 210mm;
+            transform-origin: top center;
+            transition: transform 0.15s ease;
+            will-change: transform;
         }
 
         .a4-scaler {
@@ -794,10 +815,53 @@
         /* Responsive Breakpoints */
         @media (max-width: 1080px) {
             .workspace {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+                margin: 12px auto 92px;
+                padding: 0 10px;
+                gap: 14px;
             }
             .mobile-sticky-bar {
                 display: grid;
+            }
+            .toast {
+                bottom: 82px;
+                max-width: 92vw;
+                white-space: normal;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .form-row {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .app-header {
+                padding: 10px 12px;
+            }
+            .app-header h1 {
+                font-size: 0.96rem;
+            }
+            .app-header p {
+                font-size: 0.72rem;
+            }
+            .wa-header-btn span:last-child {
+                display: none;
+            }
+            .form-panel {
+                padding: 13px;
+                border-radius: 14px;
+            }
+            .preview-toolbar {
+                padding: 9px 10px;
+            }
+            .preview-toolbar-actions {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            .tool-btn {
+                text-align: center;
+                padding: 8px 8px;
             }
         }
 
@@ -888,6 +952,11 @@
             .attachment-page:last-child {
                 page-break-after: auto;
                 break-after: auto;
+            }
+
+            /* Hide any blank / unfilled blocks or placeholders on print */
+            .print-hide-empty {
+                display: none !important;
             }
         }
     </style>
@@ -1172,7 +1241,7 @@
 
     <!-- Mobile Sticky Bottom Bar -->
     <div class="mobile-sticky-bar">
-        <button type="button" class="btn btn-secondary" onclick="scrollToPreview()">👁️ प्रीव्यू देखें</button>
+        <button type="button" class="btn btn-secondary" id="mobileToggleViewBtn" onclick="toggleMobileSection()">👁️ प्रीव्यू देखें</button>
         <button type="button" class="btn btn-primary" onclick="printApplication()">🖨️ प्रिंट / PDF</button>
     </div>
 
@@ -1723,15 +1792,23 @@
 
             const signBox = document.getElementById("prevSignBox");
             if (processedSignatureDataUrl) {
+                signBox.classList.remove("print-hide-empty");
                 signBox.innerHTML = `<img src="${processedSignatureDataUrl}" alt="Signature">`;
             } else {
+                signBox.classList.add("print-hide-empty");
                 signBox.innerHTML = `<span style="color:#94a3b8; font-size:9.5pt;">${lang === "en" ? "(Signature)" : "(हस्ताक्षर)"}</span>`;
             }
 
-            document.getElementById("prevSignDetails").innerHTML =
-                lang === "en"
-                    ? `<strong>${name}</strong><br>${designation}<br>e-Shikshakosh ID: ${id}<br>Mob: ${mobile}`
-                    : `<strong>${name}</strong><br>${designation}<br>e-Shikshakosh ID: ${id}<br>मो. नं.: ${mobile}`;
+            const sigLines = [`<strong>${rawName || ""}</strong>`, designation];
+            if (document.getElementById("eshikshaId").value.trim()) {
+                sigLines.push(`e-Shikshakosh ID: ${document.getElementById("eshikshaId").value.trim()}`);
+            }
+            if (document.getElementById("mobile").value.trim()) {
+                sigLines.push(lang === "en"
+                    ? `Mob: ${document.getElementById("mobile").value.trim()}`
+                    : `मो. नं.: ${document.getElementById("mobile").value.trim()}`);
+            }
+            document.getElementById("prevSignDetails").innerHTML = sigLines.filter(Boolean).join("<br>");
 
             // 8. Forwarding Officer Stamp Area (if routed to DEO)
             const fwdBox = document.getElementById("prevForwardingBox");
@@ -1757,6 +1834,14 @@
                 }
             } else {
                 fwdBox.style.display = "none";
+            }
+
+            // Hide attached pages container completely when no documents are attached
+            const attContainer = document.getElementById("attachedPagesContainer");
+            if (uploadedAttachments.length === 0) {
+                attContainer.classList.add("print-hide-empty");
+            } else {
+                attContainer.classList.remove("print-hide-empty");
             }
 
             renderAttachedPages(lang);
@@ -1991,42 +2076,78 @@
             const a4Page = document.getElementById("a4Page");
             if (!viewport || !scaler || !a4Page) return;
 
-            const availableWidth = viewport.clientWidth;
-            const a4PixelWidth = a4Page.offsetWidth || 794;
+            const availableWidth = viewport.getBoundingClientRect().width || viewport.clientWidth;
+            const a4PixelWidth = 794; // Exact 210mm at 96 DPI
 
             if (availableWidth > 0 && availableWidth < a4PixelWidth) {
-                const scale = availableWidth / a4PixelWidth;
+                const scale = Math.min(1, (availableWidth - 2) / a4PixelWidth);
                 scaler.style.transform = `scale(${scale})`;
-                viewport.style.height = `${scaler.offsetHeight * scale + 12}px`;
+                requestAnimationFrame(() => {
+                    const unscaledHeight = scaler.scrollHeight || a4Page.offsetHeight || 1123;
+                    viewport.style.height = `${Math.ceil(unscaledHeight * scale) + 14}px`;
+                });
             } else {
                 scaler.style.transform = "none";
                 viewport.style.height = "auto";
             }
         }
 
-        function scrollToPreview() {
-            const sec = document.getElementById("previewSection");
-            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        function toggleMobileSection() {
+            const previewSec = document.getElementById("previewSection");
+            const formSec = document.querySelector(".form-panel");
+            const btn = document.getElementById("mobileToggleViewBtn");
+            if (!previewSec || !formSec) return;
+
+            const previewRect = previewSec.getBoundingClientRect();
+            const isCurrentlyAtPreview = previewRect.top < window.innerHeight * 0.45 && previewRect.bottom > 100;
+
+            if (isCurrentlyAtPreview) {
+                formSec.scrollIntoView({ behavior: "smooth", block: "start" });
+                if (btn) btn.innerHTML = "👁️ प्रीव्यू देखें";
+            } else {
+                scalePreviewToViewport();
+                previewSec.scrollIntoView({ behavior: "smooth", block: "start" });
+                if (btn) btn.innerHTML = "✍️ फॉर्म पर जाएं";
+            }
         }
 
+        window.addEventListener("scroll", () => {
+            const previewSec = document.getElementById("previewSection");
+            const btn = document.getElementById("mobileToggleViewBtn");
+            if (!previewSec || !btn || window.innerWidth > 1080) return;
+            const rect = previewSec.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.45 && rect.bottom > 100) {
+                btn.innerHTML = "✍️ फॉर्म पर जाएं";
+            } else {
+                btn.innerHTML = "👁️ प्रीव्यू देखें";
+            }
+        }, { passive: true });
+
         function copyLetterText() {
-            const page = document.getElementById("a4Page");
-            if (!page) return;
-            const text = page.innerText;
+            const pageEl = document.getElementById("a4Page");
+            if (!pageEl) return;
+            const text = pageEl.innerText.replace(/\(हस्ताक्षर\)|\(Signature\)/g, "").trim();
             const temp = document.createElement("textarea");
             temp.value = text;
             document.body.appendChild(temp);
             temp.select();
             document.execCommand("copy");
             document.body.removeChild(temp);
-            showToast("✓ आवेदन पत्र का टेक्स्ट कॉपी हो गया");
+            showToast("✓ आवेदन का पूरा टेक्स्ट कॉपी हो गया");
         }
 
         function printApplication() {
-            window.print();
+            updatePreview();
+            const scaler = document.getElementById("a4Scaler");
+            const viewport = document.getElementById("a4Viewport");
+            if (scaler) scaler.style.transform = "none";
+            if (viewport) viewport.style.height = "auto";
+            setTimeout(() => {
+                window.print();
+                setTimeout(scalePreviewToViewport, 300);
+            }, 120);
         }
 
-        /* One-Click WhatsApp Channel Gate */
         function checkWaGate() {
             try {
                 if (localStorage.getItem(WA_GATE_KEY) === "true") return;
@@ -2060,6 +2181,8 @@
         }
 
         window.addEventListener("resize", scalePreviewToViewport);
+        window.addEventListener("orientationchange", () => setTimeout(scalePreviewToViewport, 200));
+        window.addEventListener("load", scalePreviewToViewport);
         window.addEventListener("DOMContentLoaded", initApp);
     </script>
 </body>
