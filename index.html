@@ -537,6 +537,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            width: 100%;
+            min-width: 0;
         }
 
         .preview-label-bar {
@@ -549,6 +551,7 @@
             font-size: 0.85rem;
             font-weight: 700;
             color: #334155;
+            gap: 8px;
         }
 
         .preview-wrapper {
@@ -557,8 +560,16 @@
             flex-direction: column;
             align-items: center;
             gap: 1.5rem;
-            overflow-x: auto;
+            overflow-x: hidden;
             padding-bottom: 1rem;
+        }
+
+        .a4-scale-box {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: top center;
         }
 
         /* Traditional A4 Application Format */
@@ -614,13 +625,13 @@
 
         .letter-sign-block {
             width: 48%;
-            text-align: right;
+            text-align: center;
         }
 
         .sig-image-wrapper {
             min-height: 50px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: center;
             align-items: flex-end;
             margin: 6px 0 4px 0;
         }
@@ -671,16 +682,102 @@
             border: 1px solid #e2e8f0;
         }
 
+        /* Mobile Responsive Enhancements */
+        .mobile-sticky-bar {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 68px;
+            }
+
+            header {
+                padding: 0.85rem 1rem;
+            }
+
+            .header-title h1 {
+                font-size: 1.12rem;
+            }
+
+            .header-title p {
+                font-size: 0.74rem;
+            }
+
+            .wa-header-btn, .rule-header-btn {
+                font-size: 0.78rem;
+                padding: 0.45rem 0.8rem;
+            }
+
+            .container {
+                margin: 0.85rem auto;
+                padding: 0 0.65rem;
+                gap: 1.1rem;
+            }
+
+            .form-panel {
+                padding: 1rem;
+            }
+
+            input[type="text"],
+            input[type="number"],
+            input[type="date"],
+            select,
+            textarea {
+                font-size: 16px;
+                padding: 0.6rem 0.75rem;
+            }
+
+            .mobile-sticky-bar {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: #ffffff;
+                border-top: 1px solid #cbd5e1;
+                padding: 0.55rem 0.75rem;
+                gap: 0.6rem;
+                z-index: 9000;
+                box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+            }
+
+            .mobile-sticky-bar button {
+                flex: 1;
+                padding: 0.65rem 0.75rem;
+                border-radius: 8px;
+                font-weight: 700;
+                font-size: 0.86rem;
+                border: none;
+                cursor: pointer;
+            }
+
+            .mobile-btn-preview {
+                background: #eff6ff;
+                color: var(--primary);
+                border: 1px solid #bfdbfe !important;
+            }
+
+            .mobile-btn-print {
+                background: var(--primary);
+                color: #ffffff;
+            }
+        }
+
         /* Toast Notification */
         .toast {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
+            bottom: 76px;
+            right: 16px;
+            left: 16px;
+            max-width: 360px;
+            margin: 0 auto;
             background: #1e293b;
             color: #fff;
             padding: 0.7rem 1.1rem;
             border-radius: 8px;
             font-size: 0.85rem;
+            text-align: center;
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
             z-index: 9998;
             opacity: 0;
@@ -710,6 +807,7 @@
             header,
             .form-panel,
             .preview-label-bar,
+            .mobile-sticky-bar,
             .wa-gate-overlay,
             .toast {
                 display: none !important;
@@ -724,11 +822,14 @@
             }
 
             .preview-section,
-            .preview-wrapper {
+            .preview-wrapper,
+            .a4-scale-box {
                 display: block !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 width: 100% !important;
+                height: auto !important;
+                transform: none !important;
                 overflow: visible !important;
             }
 
@@ -972,16 +1073,24 @@
     </div>
 
     <!-- Live A4 Application Preview -->
-    <div class="preview-section">
+    <div class="preview-section" id="previewSection">
         <div class="preview-label-bar no-print">
             <span>📄 लाइव आवेदन पूर्वावलोकन (Live A4 Preview)</span>
             <span style="color: #64748b; font-weight: 500;">A4 Clean Print Ready</span>
         </div>
         <div class="preview-wrapper" id="previewContainer">
-            <div class="a4-sheet" id="applicationPreview"></div>
-            <div id="attachedPagesContainer"></div>
+            <div class="a4-scale-box" id="a4ScaleBox">
+                <div class="a4-sheet" id="applicationPreview"></div>
+                <div id="attachedPagesContainer"></div>
+            </div>
         </div>
     </div>
+</div>
+
+<!-- Mobile Sticky Bottom Action Bar -->
+<div class="mobile-sticky-bar no-print">
+    <button type="button" class="mobile-btn-preview" onclick="scrollToPreview()">👁️ प्रीव्यू देखें</button>
+    <button type="button" class="mobile-btn-print" onclick="printApplication()">🖨️ प्रिंट / PDF सेव करें</button>
 </div>
 
 <div id="toast" class="toast no-print"></div>
@@ -1484,37 +1593,61 @@
                 <img src="${att.dataUrl}" alt="${att.name}">
             </div>
         `).join("");
+        scalePreviewForMobile();
+    }
+
+    function scalePreviewForMobile() {
+        const wrapper = document.getElementById("previewContainer");
+        const scaleBox = document.getElementById("a4ScaleBox");
+        if (!wrapper || !scaleBox) return;
+
+        const a4WidthPx = 793.7; // 210mm in px at 96dpi
+        const availableWidth = wrapper.clientWidth;
+
+        if (availableWidth > 0 && availableWidth < a4WidthPx) {
+            const scale = (availableWidth - 8) / a4WidthPx;
+            scaleBox.style.transform = `scale(${scale})`;
+            scaleBox.style.width = `${a4WidthPx}px`;
+            // Adjust wrapper height so there is no empty gap below scaled A4 sheet
+            requestAnimationFrame(() => {
+                const scaledHeight = scaleBox.scrollHeight * scale;
+                wrapper.style.height = `${scaledHeight + 16}px`;
+            });
+        } else {
+            scaleBox.style.transform = "none";
+            scaleBox.style.width = "100%";
+            wrapper.style.height = "auto";
+        }
+    }
+
+    function scrollToPreview() {
+        const previewEl = document.getElementById("previewSection");
+        if (previewEl) {
+            previewEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
     }
 
     function getEnclosureLine(type, lang) {
-        const customEnc = document.getElementById("enclosureText").value.trim();
-        const uploadedNames = uploadedAttachments.map(a => a.name).join(", ");
-        let combined = [customEnc, uploadedNames].filter(Boolean).join(" ; ");
-        if (combined) return combined;
+        const customText = document.getElementById("enclosureText").value.trim();
+        const fileNames = uploadedAttachments.map(att => att.name).join(", ");
+        let defaultText = "";
 
         if (lang === "hi") {
-            switch (type) {
-                case "MAT": return "चिकित्सक का प्रसव संबंधी प्रमाण-पत्र (EDD/Medical Certificate) संलग्न।";
-                case "CCL": return "संतान का जन्म प्रमाण-पत्र / विद्यालय प्रमाण-पत्र संलग्न।";
-                case "PAT": return "पत्नी का प्रसव प्रमाण-पत्र / शिशु जन्म प्रमाण-पत्र संलग्न।";
-                case "HPL":
-                case "COMM":
-                case "LND": return "निबंधित चिकित्सक का चिकित्सा प्रमाण-पत्र (Medical Certificate) संलग्न।";
-                case "COMP": return "अवकाश अवधि में कार्य करने से संबंधित विभागीय आदेश की छायाप्रति संलग्न।";
-                default: return "";
-            }
+            if (["HPL", "COMM", "LND"].includes(type)) defaultText = "निबंधित चिकित्सक का चिकित्सा प्रमाण-पत्र।";
+            else if (type === "MAT") defaultText = "प्रसव / चिकित्सकीय प्रमाण-पत्र।";
+            else if (type === "PAT") defaultText = "शिशु का जन्म प्रमाण-पत्र / चिकित्सकीय प्रमाण-पत्र।";
+            else if (type === "CCL") defaultText = "संतान का जन्म प्रमाण-पत्र / विद्यालय प्रमाण-पत्र।";
+            else if (type === "COMP") defaultText = "अवकाश अवधि में कार्य करने से संबंधित विभागीय आदेश की छायाप्रति।";
         } else {
-            switch (type) {
-                case "MAT": return "Medical / Expected Date of Delivery (EDD) Certificate.";
-                case "CCL": return "Child's Birth Certificate / School Bonafide Certificate.";
-                case "PAT": return "Wife's Delivery / Child Birth Certificate.";
-                case "HPL":
-                case "COMM":
-                case "LND": return "Medical Certificate from a registered medical practitioner.";
-                case "COMP": return "Copy of Departmental Duty Order during vacation.";
-                default: return "";
-            }
+            if (["HPL", "COMM", "LND"].includes(type)) defaultText = "Medical Certificate from a registered practitioner.";
+            else if (type === "MAT") defaultText = "Medical / Expected Date of Delivery Certificate.";
+            else if (type === "PAT") defaultText = "Child's Birth Certificate / Hospital Discharge Summary.";
+            else if (type === "CCL") defaultText = "Child's Birth Certificate / School Bonafide Certificate.";
+            else if (type === "COMP") defaultText = "Copy of Departmental Duty Order for holiday work.";
         }
+
+        const parts = [customText || defaultText, fileNames].filter(Boolean);
+        return parts.join(" | ");
     }
 
     /* Tailored Application Letter Body per Leave Type */
@@ -1891,13 +2024,19 @@
                 ${enclosureText ? `<div class="enclosure-note"><strong>Enclosure:</strong> ${enclosureText}</div>` : ""}
             `;
         }
+        scalePreviewForMobile();
     }
 
     function printApplication() {
         updatePreview();
         renderAttachedPages();
+        const scaleBox = document.getElementById("a4ScaleBox");
+        const wrapper = document.getElementById("previewContainer");
+        if (scaleBox) scaleBox.style.transform = "none";
+        if (wrapper) wrapper.style.height = "auto";
         setTimeout(() => {
             window.print();
+            setTimeout(scalePreviewForMobile, 300);
         }, 150);
     }
 
@@ -1929,6 +2068,8 @@
         }
         filterLeavesByGender();
         onLeaveTypeChange();
+        scalePreviewForMobile();
+        window.addEventListener("resize", scalePreviewForMobile);
     }
 
     if (document.readyState === "loading") {
