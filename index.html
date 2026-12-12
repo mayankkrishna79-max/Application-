@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bihar Teacher Leave Application Generator | बिहार शिक्षक अवकाश आवेदन पत्र</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #128C7E;
+            --border: #cbd5e1;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-title h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .header-title p {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .wa-header-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--whatsapp);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 50px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .wa-header-btn:hover {
+            background-color: var(--whatsapp-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Main Layout */
+        .container {
+            max-width: 1280px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 960px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
+        /* Form Panel */
+        .form-panel {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .form-panel h2 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .form-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #334155;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .leave-info-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 0.65rem 0.85rem;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            border-radius: 0 6px 6px 0;
+            color: #1e40af;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.2rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-print {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-print:hover {
+            background: #172554;
+        }
+
+        .btn-reset {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-reset:hover {
+            background: #cbd5e1;
+        }
+
+        /* WhatsApp Promo Card inside Form Panel */
+        .wa-promo-card {
+            margin-top: 1.25rem;
+            padding: 0.9rem 1rem;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .wa-promo-card p {
+            font-size: 0.82rem;
+            color: #065f46;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        .wa-card-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: var(--whatsapp-dark);
+            color: white;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+
+        .wa-card-btn:hover {
+            background: #075E54;
+        }
+
+        /* A4 Paper Preview */
+        .preview-wrapper {
+            display: flex;
+            justify-content: center;
+        }
+
+        .a4-sheet {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 20mm 22mm;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            font-family: 'Noto Sans Devanagari', 'Times New Roman', serif;
+            font-size: 11.5pt;
+            color: #000;
+            position: relative;
+        }
+
+        .doc-header {
+            text-align: center;
+            border-bottom: 1.5px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 18px;
+        }
+
+        .doc-header h3 {
+            font-size: 14pt;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .doc-header p {
+            font-size: 10pt;
+            color: #222;
+        }
+
+        .to-section {
+            margin-bottom: 14px;
+        }
+
+        .subject-line {
+            font-weight: 700;
+            margin: 14px 0;
+            text-decoration: underline;
+        }
+
+        .body-text {
+            text-align: justify;
+            margin-bottom: 14px;
+            text-indent: 35px;
+        }
+
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 10.5pt;
+        }
+
+        .details-table th, .details-table td {
+            border: 1px solid #000;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .details-table th {
+            background-color: #f8fafc;
+            width: 42%;
+        }
+
+        .closing-text {
+            margin-top: 14px;
+            text-indent: 35px;
+        }
+
+        .signature-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 45px;
+            align-items: flex-end;
+        }
+
+        .sig-box {
+            width: 48%;
+        }
+
+        .sig-right {
+            text-align: right;
+        }
+
+        .office-use {
+            margin-top: 35px;
+            border-top: 1px dashed #000;
+            padding-top: 12px;
+            font-size: 10.5pt;
+        }
+
+        .office-use h4 {
+            text-align: center;
+            text-decoration: underline;
+            margin-bottom: 12px;
+        }
+
+        /* Print Media Query */
+        @media print {
+            body {
+                background: white;
+            }
+            header, .form-panel {
+                display: none !important;
+            }
+            .container {
+                display: block;
+                margin: 0;
+                padding: 0;
+            }
+            .a4-sheet {
+                box-shadow: none;
+                width: 100%;
+                min-height: auto;
+                padding: 12mm 15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <h1>बिहार शिक्षक अवकाश आवेदन पत्र जनरेटर</h1>
+        <p>Bihar Education Department Leave Application Format (CL, SL, ML, EL, Maternity, Paternity & CCL)</p>
+    </div>
+    <a href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P" target="_blank" rel="noopener noreferrer" class="wa-header-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406C8.445 21.488 10.16 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        Join WhatsApp Channel
+    </a>
+</header>
+
+<div class="container">
+    <!-- Input Controls -->
+    <div class="form-panel">
+        <h2>आवेदन विवरण भरें (Fill Details)</h2>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>भाषा (Language)</label>
+                <select id="lang" onchange="updatePreview()">
+                    <option value="hi">हिंदी (Hindi - Official)</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>अवकाश का प्रकार (Leave Type)</label>
+                <select id="leaveType" onchange="onLeaveTypeChange()">
+                    <option value="CL">आकस्मिक अवकाश (Casual Leave - CL)</option>
+                    <option value="SL">विशेष अवकाश (Special Leave - SL)</option>
+                    <option value="ML">चिकित्सा अवकाश (Medical / Sick Leave)</option>
+                    <option value="EL">अर्जित अवकाश (Earned Leave - EL)</option>
+                    <option value="MAT">मातृत्व अवकाश (Maternity Leave)</option>
+                    <option value="PAT">पितृत्व अवकाश (Paternity Leave)</option>
+                    <option value="CCL">शिशु देखभाल अवकाश (Child Care Leave - CCL)</option>
+                    <option value="COMP">क्षतिपूरक अवकाश (Compensatory Leave)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="leaveRuleInfo" class="leave-info-box">
+            <strong>विभागीय नियम:</strong> प्रति कैलेंडर वर्ष अधिकतम 16 दिन आकस्मिक अवकाश (CL) देय है।
+        </div>
+
+        <div class="form-group">
+            <label>आवेदन प्रेषित अधिकारी (Approving Authority)</label>
+            <select id="authority" onchange="updatePreview()">
+                <option value="HM">प्रधानाध्यापक / प्रभारी प्रधानाध्यापक (Headmaster)</option>
+                <option value="BEO">प्रखंड शिक्षा पदाधिकारी (BEO) - द्वारा प्रधानाध्यापक</option>
+                <option value="DEO">जिला कार्यक्रम पदाधिकारी (स्थापना) / DEO - द्वारा प्रधानाध्यापक</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>शिक्षक का नाम (Teacher Name)</label>
+                <input type="text" id="teacherName" placeholder="उदा. राजेश कुमार" oninput="updatePreview()">
+            </div>
+            <div class="form-group">
+                <label>पदनाम (Designation)</label>
+                <select id="designation" onchange="updatePreview()">
+                    <option value="विद्यालय अध्यापक (BPSC)">विद्यालय अध्यापक (BPSC)</option>
+                    <option value="विशिष्ट शिक्षक (Exclusive Teacher)">विशिष्ट शिक्षक (Exclusive Teacher)</option>
+                    <option value="प्रखंड शिक्षक (Block Teacher)">प्रखंड शिक्षक (Block Teacher)</option>
+                    <option value="पंचायत शिक्षक (Panchayat Teacher)">पंचायत शिक्षक (Panchayat Teacher)</option>
+                    <option value="नियमित सहायक शिक्षक">नियमित सहायक शिक्षक</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>e-Shikshakosh ID / UAN</label>
+                <input type="text" id="teacherId" placeholder="उदा. 1029384756" oninput="updatePreview()">
+            </div>
+            <div class="form-group">
+                <label>मोबाइल नंबर (Mobile No.)</label>
+                <input type="text" id="mobile" placeholder="उदा. 9876543210" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>विद्यालय का नाम (School Name)</label>
+            <input type="text" id="schoolName" placeholder="उदा. उत्क्रमित मध्य विद्यालय, रामपुर" oninput="updatePreview()">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>प्रखंड (Block)</label>
+                <input type="text" id="blockName" placeholder="उदा. सदर" oninput="updatePreview()">
+            </div>
+            <div class="form-group">
+                <label>जिला (District)</label>
+                <input type="text" id="districtName" placeholder="उदा. दरभंगा" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>कब से (From Date)</label>
+                <input type="date" id="fromDate" onchange="calculateDays()">
+            </div>
+            <div class="form-group">
+                <label>कब तक (To Date)</label>
+                <input type="date" id="toDate" onchange="calculateDays()">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>कुल दिन (Total Days)</label>
+                <input type="number" id="totalDays" value="1" min="1" oninput="updatePreview()">
+            </div>
+            <div class="form-group">
+                <label>पूर्व उपभोगित अवकाश (Availed Earlier)</label>
+                <input type="number" id="availedDays" value="0" min="0" oninput="updatePreview()">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>अवकाश का कारण (Reason for Leave)</label>
+            <textarea id="reason" rows="2" placeholder="उदा. आवश्यक पारिवारिक कार्य / स्वास्थ्य खराब होने के कारण" oninput="updatePreview()"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>अवकाश अवधि में पता (Address During Leave)</label>
+            <input type="text" id="leaveAddress" placeholder="उदा. ग्राम+पोस्ट- रामपुर, जिला- दरभंगा" oninput="updatePreview()">
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-print" onclick="window.print()">🖨️ प्रिंट / PDF सेव करें</button>
+            <button type="button" class="btn-reset" onclick="resetForm()">रीसेट (Reset)</button>
+        </div>
+
+        <!-- WhatsApp Channel Follow Card -->
+        <div class="wa-promo-card">
+            <p>शिक्षा विभाग के ताज़ा पत्र, आदेश एवं शिक्षक अपडेट्स पाने के लिए हमारे WhatsApp चैनल से जुड़ें:</p>
+            <a href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P" target="_blank" rel="noopener noreferrer" class="wa-card-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.406C8.445 21.488 10.16 22 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                WhatsApp चैनल फॉलो करें (Follow Channel)
+            </a>
+        </div>
+    </div>
+
+    <!-- A4 Document Preview -->
+    <div class="preview-wrapper">
+        <div class="a4-sheet" id="applicationPreview">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+    </div>
+</div>
+
+<script>
+    const leaveRules = {
+        CL: {
+            hi: "प्रति कैलेंडर वर्ष अधिकतम 16 दिन आकस्मिक अवकाश (CL) देय है। एक बार में सामान्यतः अधिकतम 10 दिन स्वीकृत हो सकता है।",
+            en: "Maximum 16 days of Casual Leave (CL) per calendar year. Usually up to 10 days can be availed at a stretch.",
+            titleHi: "आकस्मिक अवकाश (Casual Leave)",
+            titleEn: "Casual Leave (CL)"
+        },
+        SL: {
+            hi: "महिला शिक्षिकाओं को प्रतिमाह 02 दिन (वर्ष में 24 दिन) विशेष अवकाश (Special Leave) देय है।",
+            en: "Female teachers are entitled to 02 days per month (24 days per year) of Special Leave.",
+            titleHi: "विशेष अवकाश (Special Leave)",
+            titleEn: "Special Leave (SL)"
+        },
+        ML: {
+            hi: "चिकित्सा अवकाश (Medical Leave) हेतु निबंधित चिकित्सक का प्रमाण-पत्र (Medical Certificate) एवं योगदान के समय Fitness Certificate अनिवार्य है।",
+            en: "Medical Certificate from a registered practitioner is required during leave and Fitness Certificate upon joining.",
+            titleHi: "चिकित्सा अवकाश (Medical Leave)",
+            titleEn: "Medical / Sick Leave"
+        },
+        EL: {
+            hi: "अर्जित अवकाश (Earned Leave) सेवाकाल के अनुसार संचित होता है। स्वीकृति हेतु DPO (स्थापना) / सक्षम प्राधिकार को अग्रसारित किया जाता है।",
+            en: "Earned Leave is credited as per service rules and forwarded to DPO (Establishment) / competent authority for sanction.",
+            titleHi: "अर्जित अवकाश (Earned Leave)",
+            titleEn: "Earned Leave (EL)"
+        },
+        MAT: {
+            hi: "महिला शिक्षिकाओं को अधिकतम दो जीवित संतानों तक 180 दिनों का सवैतनिक मातृत्व अवकाश देय है।",
+            en: "Female teachers are entitled to 180 days of paid Maternity Leave for up to two surviving children.",
+            titleHi: "मातृत्व अवकाश (Maternity Leave - 180 दिन)",
+            titleEn: "Maternity Leave (180 Days)"
+        },
+        PAT: {
+            hi: "पुरुष शिक्षकों को अधिकतम दो जीवित संतानों तक 15 दिनों का सवैतनिक पितृत्व अवकाश (प्रसव के 15 दिन पूर्व से 6 माह के अंदर) देय है।",
+            en: "Male teachers are entitled to 15 days of paid Paternity Leave (from 15 days prior to delivery up to 6 months after) for up to two children.",
+            titleHi: "पितृत्व अवकाश (Paternity Leave - 15 दिन)",
+            titleEn: "Pater
