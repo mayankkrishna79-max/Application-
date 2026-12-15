@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -73,106 +74,106 @@
         .header-badge {
             background: rgba(255, 255, 255, 0.16);
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 6px 10px;
-            border-radius: 10px;
-            font-size: 20px;
-            line-height: 1;
-        }
-
-        .app-header h1 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-        }
-
-        .app-header p {
-            font-size: 0.78rem;
-            color: #dbeafe;
-            margin-top: 2px;
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .wa-header-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--wa-green);
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 7px 13px;
-            border-radius: 999px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-            transition: transform 0.15s ease, background 0.15s ease;
-        }
-
-        .wa-header-btn:hover {
-            background: var(--wa-dark);
-            transform: translateY(-1px);
-        }
-
-        /* Main Workspace */
-        .workspace {
-            max-width: 1420px;
-            margin: 18px auto 86px;
-            padding: 0 14px;
-            display: grid;
-            grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
-            gap: 20px;
-            align-items: start;
-        }
-
-        /* Form Panel */
-        .form-panel {
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            box-shadow: var(--shadow-md);
-            padding: 18px;
-            width: 100%;
-            min-width: 0;
-        }
-
-        /* Form Panel */
-        .form-panel {
-            background: var(--bg-card);
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            box-shadow: var(--shadow-md);
-            padding: 18px;
-        }
-
-        .panel-top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .panel-top-bar h2 {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .autosave-pill {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--success);
+            color: #15803d;
             background: #dcfce7;
             padding: 3px 9px;
             border-radius: 999px;
+        }
+
+        .translit-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 7px 11px;
+            margin-bottom: 12px;
+            font-size: 0.76rem;
+            color: #1e3a8a;
+        }
+
+        .translit-bar label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            cursor: pointer;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        .sop-drive-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 999px;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .sop-drive-link:hover {
+            background: rgba(255, 255, 255, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .sop-inline-drive {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 6px;
+            color: #0f766e;
+            font-weight: 700;
+            text-decoration: underline;
+            font-size: 0.76rem;
+        }
+
+        /* Interactive Image Cropper Modal */
+        .crop-modal-card {
+            background: #ffffff;
+            border-radius: 18px;
+            max-width: 560px;
+            width: 100%;
+            padding: 18px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .crop-stage {
+            position: relative;
+            width: 100%;
+            max-height: 56vh;
+            background: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+            user-select: none;
+        }
+
+        .crop-stage canvas {
+            max-width: 100%;
+            max-height: 56vh;
+            display: block;
+            cursor: crosshair;
+        }
+
+        .crop-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
         }
 
         .section-divider {
@@ -974,6 +975,10 @@
                 </div>
             </div>
             <div class="header-actions">
+                <a href="https://drive.google.com/drive/folders/1-bihar-education-sop-2026" id="headerSopDriveLink" target="_blank" rel="noopener" class="sop-drive-link" title="आधिकारिक SOP आदेश देखें">
+                    <span>📂</span>
+                    <span>SOP आदेश (Drive)</span>
+                </a>
                 <a href="https://whatsapp.com/channel/0029VaIhMoY35fM4YK5xrz3P" target="_blank" rel="noopener" class="wa-header-btn">
                     <span>💬</span>
                     <span>WhatsApp चैनल</span>
@@ -989,6 +994,15 @@
             <div class="panel-top-bar">
                 <h2>✍️ विवरण भरें</h2>
                 <span class="autosave-pill" id="autosaveBadge">✓ ऑटो-सेव सक्रिय</span>
+            </div>
+
+            <!-- Hindi Google Input Transliteration Toggle -->
+            <div class="translit-bar" id="translitBar">
+                <label>
+                    <input type="checkbox" id="hindiTranslitCheck" checked>
+                    <span>अ/A Google हिन्दी टाइपिंग (English में लिखकर Space दबाएं)</span>
+                </label>
+                <span style="font-size:0.7rem; color:#475569;">उदा: Ram → राम</span>
             </div>
 
             <!-- Language & Gender -->
@@ -1031,6 +1045,11 @@
             <div class="sop-info-box" id="sopRuleBox">
                 <strong id="sopRuleTitle">नियम एवं पात्रता (SOP 2026):</strong>
                 <span id="sopRuleDesc">कैलेंडर वर्ष में 16 दिन देय; एक बार में अधिकतम 12 लगातार दिन (सार्वजनिक अवकाश सहित)।</span>
+                <div>
+                    <a href="https://drive.google.com/drive/folders/1-bihar-education-sop-2026" id="boxSopDriveLink" target="_blank" rel="noopener" class="sop-inline-drive">
+                        📄 शिक्षा विभाग SOP (ज्ञापांक-1263) मूल पत्र देखें (Google Drive) ↗
+                    </a>
+                </div>
             </div>
 
             <!-- Dates -->
@@ -1154,7 +1173,10 @@
             <div class="upload-card">
                 <div class="upload-header">
                     <label style="margin:0;">✍️ आवेदक का हस्ताक्षर (Signature)</label>
-                    <button type="button" class="mini-clear-btn" id="clearSigBtn" style="display:none;" onclick="clearSignature()">हटाएं</button>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="tool-btn" id="cropSigBtn" style="display:none; padding:4px 8px; font-size:0.74rem;" onclick="openSignatureCropper()">✂️ क्रॉप</button>
+                        <button type="button" class="mini-clear-btn" id="clearSigBtn" style="display:none;" onclick="clearSignature()">हटाएं</button>
+                    </div>
                 </div>
                 <input type="file" id="signatureInput" accept="image/*" style="display:none;" onchange="handleSignatureUpload(event)">
                 <button type="button" class="upload-btn" onclick="document.getElementById('signatureInput').click()">
@@ -1261,13 +1283,53 @@
         </div>
     </div>
 
+    <!-- Interactive Image Cropper Modal -->
+    <div class="modal-backdrop" id="cropModal">
+        <div class="crop-modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="font-size:1rem; color:#0f172a;" id="cropModalTitle">✂️ फोटो क्रॉप करें (Crop Image)</h3>
+                <button type="button" class="mini-clear-btn" onclick="closeCropModal()">✕ बंद करें</button>
+            </div>
+            <p style="font-size:0.76rem; color:#475569;">फोटो पर उंगली या माउस से खींचकर (Drag) आवश्यक भाग चुनें।</p>
+            <div class="crop-stage">
+                <canvas id="cropCanvas"></canvas>
+            </div>
+            <div class="crop-controls">
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="tool-btn" onclick="rotateCropImage()">🔄 90° घुमाएं</button>
+                    <button type="button" class="tool-btn" onclick="resetCropSelection()">⬜ पूरा चुनें</button>
+                </div>
+                <button type="button" class="btn btn-primary" style="padding:8px 16px; font-size:0.84rem;" onclick="applyCrop()">✓ क्रॉप सेव करें</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const STORAGE_KEY = "bihar_teacher_leave_sop2026_v1";
+        const LEGACY_STORAGE_KEYS = [
+            "bihar_teacher_leave_profile",
+            "bihar_teacher_leave_data",
+            "teacherLeaveProfile",
+            "biharTeacherApp"
+        ];
         const WA_GATE_KEY = "bihar_teacher_wa_joined_v1";
+        const SOP_DRIVE_URL = "https://drive.google.com/drive/folders/1-bihar-education-sop-2026";
 
         let rawSignatureDataUrl = "";
         let processedSignatureDataUrl = "";
         let uploadedAttachments = []; // { id, name, type, dataUrl }
+
+        // Cropper State
+        let cropState = {
+            mode: "signature", // "signature" or "attachment"
+            attachmentId: null,
+            img: null,
+            rotation: 0,
+            sel: { x: 0, y: 0, w: 0, h: 0 },
+            dragging: false,
+            startX: 0,
+            startY: 0
+        };
 
         // Complete Bihar Education Department SOP 2026 Leave Rules (Memo 1263, Dated 27.10.2026)
         const leaveRules = {
@@ -1418,10 +1480,61 @@
         }
 
         function onLanguageChange() {
+            const lang = document.getElementById("lang").value;
+            const translitBar = document.getElementById("translitBar");
+            if (translitBar) {
+                translitBar.style.display = lang === "hi" ? "flex" : "none";
+            }
             updateDropdownLabelsByLanguage();
             onLeaveTypeChange();
             saveProfileToLocal();
             updatePreview();
+        }
+
+        /* Google Input Tools Hindi Transliteration */
+        async function transliterateWordToHindi(word) {
+            if (!word || !/^[a-zA-Z]+$/.test(word)) return word;
+            try {
+                const url = `https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=hi-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data && data[0] === "SUCCESS" && data[1] && data[1][0] && data[1][0][1] && data[1][0][1][0]) {
+                    return data[1][0][1][0];
+                }
+            } catch (e) {
+                // Fallback silently if offline
+            }
+            return word;
+        }
+
+        function attachHindiTransliteration() {
+            const targetIds = ["reason", "inchargeTeacherName", "teacherName", "schoolName", "blockName", "districtName", "address", "enclosureText"];
+            targetIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener("keyup", async function (e) {
+                    const lang = document.getElementById("lang").value;
+                    const enabled = document.getElementById("hindiTranslitCheck").checked;
+                    if (lang !== "hi" || !enabled) return;
+                    if (e.key !== " " && e.key !== "Enter") return;
+
+                    const cursor = el.selectionStart;
+                    const val = el.value;
+                    const beforeCursor = val.slice(0, cursor);
+                    const match = beforeCursor.match(/([a-zA-Z]+)(\s+)$/);
+                    if (!match) return;
+
+                    const engWord = match[1];
+                    const trailingSpace = match[2];
+                    const hindiWord = await transliterateWordToHindi(engWord);
+                    if (hindiWord && hindiWord !== engWord) {
+                        const newBefore = beforeCursor.slice(0, beforeCursor.length - match[0].length) + hindiWord + trailingSpace;
+                        el.value = newBefore + val.slice(cursor);
+                        el.setSelectionRange(newBefore.length, newBefore.length);
+                        handleInputChange();
+                    }
+                });
+            });
         }
 
         function updateDropdownLabelsByLanguage() {
@@ -1933,6 +2046,7 @@
                 document.getElementById("sigThumbImg").src = processedSignatureDataUrl;
                 document.getElementById("sigThumbWrap").style.display = "flex";
                 document.getElementById("clearSigBtn").style.display = "inline-block";
+                document.getElementById("cropSigBtn").style.display = "inline-block";
                 saveProfileToLocal();
                 updatePreview();
             };
@@ -1945,9 +2059,195 @@
             document.getElementById("signatureInput").value = "";
             document.getElementById("sigThumbWrap").style.display = "none";
             document.getElementById("clearSigBtn").style.display = "none";
+            document.getElementById("cropSigBtn").style.display = "none";
             saveProfileToLocal();
             updatePreview();
             showToast("हस्ताक्षर हटाया गया");
+        }
+
+        /* Interactive Image Cropper Functions */
+        function openSignatureCropper() {
+            if (!rawSignatureDataUrl) return;
+            openCropModal(rawSignatureDataUrl, "signature", null);
+        }
+
+        function openAttachmentCropper(id) {
+            const att = uploadedAttachments.find(a => a.id === id);
+            if (!att || !att.type.startsWith("image/")) return;
+            openCropModal(att.dataUrl, "attachment", id);
+        }
+
+        function openCropModal(dataUrl, mode, attachmentId) {
+            cropState.mode = mode;
+            cropState.attachmentId = attachmentId;
+            cropState.rotation = 0;
+
+            const img = new Image();
+            img.onload = function () {
+                cropState.img = img;
+                document.getElementById("cropModal").classList.add("active");
+                renderCropCanvas(true);
+            };
+            img.src = dataUrl;
+        }
+
+        function closeCropModal() {
+            document.getElementById("cropModal").classList.remove("active");
+        }
+
+        function rotateCropImage() {
+            cropState.rotation = (cropState.rotation + 90) % 360;
+            renderCropCanvas(true);
+        }
+
+        function resetCropSelection() {
+            renderCropCanvas(true);
+        }
+
+        function getRotatedOffscreenCanvas() {
+            const img = cropState.img;
+            const rot = cropState.rotation;
+            const off = document.createElement("canvas");
+            if (rot === 90 || rot === 270) {
+                off.width = img.height;
+                off.height = img.width;
+            } else {
+                off.width = img.width;
+                off.height = img.height;
+            }
+            const octx = off.getContext("2d");
+            octx.translate(off.width / 2, off.height / 2);
+            octx.rotate((rot * Math.PI) / 180);
+            octx.drawImage(img, -img.width / 2, -img.height / 2);
+            return off;
+        }
+
+        function renderCropCanvas(resetSel) {
+            const canvas = document.getElementById("cropCanvas");
+            const ctx = canvas.getContext("2d");
+            const off = getRotatedOffscreenCanvas();
+
+            const maxW = 500;
+            const maxH = 380;
+            const scale = Math.min(1, maxW / off.width, maxH / off.height);
+            canvas.width = Math.round(off.width * scale);
+            canvas.height = Math.round(off.height * scale);
+
+            if (resetSel) {
+                const padX = Math.round(canvas.width * 0.08);
+                const padY = Math.round(canvas.height * 0.08);
+                cropState.sel = {
+                    x: padX,
+                    y: padY,
+                    w: canvas.width - padX * 2,
+                    h: canvas.height - padY * 2
+                };
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+
+            // Dim outside selection
+            ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const { x, y, w, h } = cropState.sel;
+            if (w > 4 && h > 4) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(x, y, w, h);
+                ctx.clip();
+                ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+                ctx.restore();
+
+                ctx.strokeStyle = "#38bdf8";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, y, w, h);
+            }
+        }
+
+        function bindCropEvents() {
+            const canvas = document.getElementById("cropCanvas");
+            if (!canvas) return;
+
+            const getPos = (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return {
+                    x: Math.max(0, Math.min(canvas.width, ((clientX - rect.left) / rect.width) * canvas.width)),
+                    y: Math.max(0, Math.min(canvas.height, ((clientY - rect.top) / rect.height) * canvas.height))
+                };
+            };
+
+            const startDrag = (e) => {
+                e.preventDefault();
+                const pos = getPos(e);
+                cropState.dragging = true;
+                cropState.startX = pos.x;
+                cropState.startY = pos.y;
+                cropState.sel = { x: pos.x, y: pos.y, w: 0, h: 0 };
+                renderCropCanvas(false);
+            };
+
+            const moveDrag = (e) => {
+                if (!cropState.dragging) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                cropState.sel = {
+                    x: Math.min(cropState.startX, pos.x),
+                    y: Math.min(cropState.startY, pos.y),
+                    w: Math.abs(pos.x - cropState.startX),
+                    h: Math.abs(pos.y - cropState.startY)
+                };
+                renderCropCanvas(false);
+            };
+
+            const endDrag = () => {
+                cropState.dragging = false;
+            };
+
+            canvas.addEventListener("mousedown", startDrag);
+            canvas.addEventListener("mousemove", moveDrag);
+            window.addEventListener("mouseup", endDrag);
+
+            canvas.addEventListener("touchstart", startDrag, { passive: false });
+            canvas.addEventListener("touchmove", moveDrag, { passive: false });
+            window.addEventListener("touchend", endDrag);
+        }
+
+        function applyCrop() {
+            const canvas = document.getElementById("cropCanvas");
+            const off = getRotatedOffscreenCanvas();
+            const scaleX = off.width / canvas.width;
+            const scaleY = off.height / canvas.height;
+
+            let { x, y, w, h } = cropState.sel;
+            if (w < 10 || h < 10) {
+                x = 0; y = 0; w = canvas.width; h = canvas.height;
+            }
+
+            const out = document.createElement("canvas");
+            out.width = Math.round(w * scaleX);
+            out.height = Math.round(h * scaleY);
+            const octx = out.getContext("2d");
+            octx.drawImage(off, x * scaleX, y * scaleY, out.width, out.height, 0, 0, out.width, out.height);
+
+            const croppedDataUrl = out.toDataURL("image/png");
+            if (cropState.mode === "signature") {
+                rawSignatureDataUrl = croppedDataUrl;
+                reprocessSignature();
+                showToast("✓ हस्ताक्षर क्रॉप हो गया");
+            } else if (cropState.mode === "attachment") {
+                const att = uploadedAttachments.find(a => a.id === cropState.attachmentId);
+                if (att) {
+                    att.dataUrl = croppedDataUrl;
+                    renderAttachmentChips();
+                    updatePreview();
+                    showToast("✓ संलग्न फोटो क्रॉप हो गई");
+                }
+            }
+            closeCropModal();
         }
 
         /* Multiple Attachments Upload */
@@ -1958,14 +2258,19 @@
             files.forEach(file => {
                 const reader = new FileReader();
                 reader.onload = function (e) {
+                    const newId = Date.now() + Math.random();
                     uploadedAttachments.push({
-                        id: Date.now() + Math.random(),
+                        id: newId,
                         name: file.name,
                         type: file.type,
                         dataUrl: e.target.result
                     });
                     renderAttachmentChips();
                     updatePreview();
+                    // Automatically open cropper if single image uploaded
+                    if (files.length === 1 && file.type.startsWith("image/")) {
+                        openAttachmentCropper(newId);
+                    }
                 };
                 reader.readAsDataURL(file);
             });
@@ -1985,9 +2290,15 @@
             uploadedAttachments.forEach(att => {
                 const chip = document.createElement("div");
                 chip.className = "attachment-chip";
+                const cropAction = att.type.startsWith("image/")
+                    ? `<button type="button" class="tool-btn" style="padding:3px 7px; font-size:0.72rem;" onclick="openAttachmentCropper(${att.id})">✂️ क्रॉप</button>`
+                    : "";
                 chip.innerHTML = `
                     <span>📄 ${att.name}</span>
-                    <button type="button" class="mini-clear-btn" onclick="removeAttachment(${att.id})">हटाएं</button>
+                    <div style="display:flex; gap:5px; align-items:center;">
+                        ${cropAction}
+                        <button type="button" class="mini-clear-btn" onclick="removeAttachment(${att.id})">हटाएं</button>
+                    </div>
                 `;
                 list.appendChild(chip);
             });
@@ -2021,7 +2332,18 @@
 
         function loadProfileFromLocal() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
+                let saved = localStorage.getItem(STORAGE_KEY);
+                // Migrate old saved data across GitHub updates so teachers never lose their saved profile
+                if (!saved) {
+                    for (const legacyKey of LEGACY_STORAGE_KEYS) {
+                        const legacyVal = localStorage.getItem(legacyKey);
+                        if (legacyVal) {
+                            saved = legacyVal;
+                            localStorage.setItem(STORAGE_KEY, legacyVal);
+                            break;
+                        }
+                    }
+                }
                 if (!saved) return;
                 const data = JSON.parse(saved);
                 if (data.lang) document.getElementById("lang").value = data.lang;
@@ -2044,6 +2366,7 @@
                     document.getElementById("sigThumbImg").src = processedSignatureDataUrl;
                     document.getElementById("sigThumbWrap").style.display = "flex";
                     document.getElementById("clearSigBtn").style.display = "inline-block";
+                    document.getElementById("cropSigBtn").style.display = "inline-block";
                 }
             } catch (err) {
                 console.warn("Failed to restore profile:", err);
@@ -2171,8 +2494,10 @@
             document.getElementById("toDate").value = todayStr;
             document.getElementById("applicationDate").value = todayStr;
 
+            bindCropEvents();
+            attachHindiTransliteration();
             loadProfileFromLocal();
-            updateDropdownLabelsByLanguage();
+            onLanguageChange();
             filterLeavesByGender();
             toggleInchargeField();
             onLeaveTypeChange();
