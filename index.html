@@ -80,29 +80,6 @@
             border-radius: 999px;
         }
 
-        .translit-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            border-radius: 10px;
-            padding: 7px 11px;
-            margin-bottom: 12px;
-            font-size: 0.76rem;
-            color: #1e3a8a;
-        }
-
-        .translit-bar label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin: 0;
-            cursor: pointer;
-            font-weight: 600;
-            color: #1e3a8a;
-        }
-
         .sop-drive-link {
             display: inline-flex;
             align-items: center;
@@ -975,7 +952,7 @@
                 </div>
             </div>
             <div class="header-actions">
-                <a href="https://drive.google.com/drive/folders/1-bihar-education-sop-2026" id="headerSopDriveLink" target="_blank" rel="noopener" class="sop-drive-link" title="आधिकारिक SOP आदेश देखें">
+                <a href="https://drive.google.com/file/d/1iS2c02tn_ebp8SSQ4uJFfm1FgmfFAdMK/view?usp=drivesdk" id="headerSopDriveLink" target="_blank" rel="noopener" class="sop-drive-link" title="आधिकारिक SOP आदेश देखें">
                     <span>📂</span>
                     <span>SOP आदेश (Drive)</span>
                 </a>
@@ -996,17 +973,8 @@
                 <span class="autosave-pill" id="autosaveBadge">✓ ऑटो-सेव सक्रिय</span>
             </div>
 
-            <!-- Hindi Google Input Transliteration Toggle -->
-            <div class="translit-bar" id="translitBar">
-                <label>
-                    <input type="checkbox" id="hindiTranslitCheck" checked>
-                    <span>अ/A Google हिन्दी टाइपिंग (English में लिखकर Space दबाएं)</span>
-                </label>
-                <span style="font-size:0.7rem; color:#475569;">उदा: Ram → राम</span>
-            </div>
-
             <!-- Language & Gender -->
-            <div class="section-divider">1. भाषा एवं अवकाश विवरण</div>
+            <div class="section-divider">1. भाषा एवं आवेदन प्रकार</div>
             <div class="form-row">
                 <div class="form-group">
                     <label for="lang">आवेदन की भाषा (Language)</label>
@@ -1015,6 +983,96 @@
                         <option value="en">English (अंग्रेजी)</option>
                     </select>
                 </div>
+                <div class="form-group">
+                    <label for="gender">आवेदक का लिंग (Gender)</label>
+                    <select id="gender" onchange="onGenderChange()">
+                        <option value="male" selected>पुरुष (Male)</option>
+                        <option value="female">महिला (Female)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="leaveType">आवेदन का प्रकार चुनें (अवकाश / योगदान / वेतन / NOC / स्वयं लिखें)</label>
+                <select id="leaveType" onchange="onLeaveTypeChange()">
+                    <optgroup label="📌 अवकाश आवेदन (SOP 2026)">
+                        <option value="cl" selected>1. आकस्मिक अवकाश (Casual Leave - CL)</option>
+                        <option value="sl" data-female-only="true">2. विशेष आकस्मिक अवकाश (Special Leave - SL)</option>
+                        <option value="maternity" data-female-only="true">3. मातृत्व / प्रसव अवकाश (Maternity Leave)</option>
+                        <option value="ccl" data-female-only="true">4. शिशु देखभाल अवकाश (Child Care Leave - CCL)</option>
+                        <option value="paternity" data-male-only="true">5. पितृत्व अवकाश (Paternity Leave)</option>
+                        <option value="el">6. उपार्जित अवकाश (Earned Leave - EL)</option>
+                        <option value="hpl">7. आधे वेतन पर छुट्टी (Half Pay Leave - HPL)</option>
+                        <option value="commuted">8. रूपांतरित चिकित्सा अवकाश (Commuted Medical Leave)</option>
+                        <option value="eol">9. असाधारण अवकाश - वेतन रहित (Extraordinary Leave)</option>
+                        <option value="lnd">10. अदेय छुट्टी - चिकित्सा आधार (Leave Not Due)</option>
+                        <option value="compensatory">11. क्षतिपूर्ति अवकाश (Compensatory Leave)</option>
+                    </optgroup>
+                    <optgroup label="🏫 योगदान, वेतन एवं सेवा-पुस्तिका आवेदन">
+                        <option value="joining_leave">12. अवकाश उपरांत विद्यालय में योगदान (Joining after Leave)</option>
+                        <option value="joining_new">13. नव-नियुक्त / स्थानांतरित शिक्षक का योगदान (New/Transfer Joining)</option>
+                        <option value="pending_salary">14. लंबित / बकाया वेतन भुगतान (Pending / Arrear Salary)</option>
+                        <option value="increment">15. वार्षिक वेतन वृद्धि स्वीकृति (Annual Increment)</option>
+                        <option value="service_book">16. सेवा-पुस्तिका संधारण / अद्यतन (Service Book Update)</option>
+                        <option value="pran_pay">17. PRAN (NPS) / वेतन संरक्षण (Pay Protection & PRAN)</option>
+                        <option value="eshiksha_att">18. e-Shikshakosh ऑनलाइन उपस्थिति सुधार (Attendance Correction)</option>
+                    </optgroup>
+                    <optgroup label="📑 अनुमति, NOC एवं स्थानांतरण आवेदन">
+                        <option value="hq_leave">19. मुख्यालय छोड़ने की अनुमति (Permission to Leave HQ)</option>
+                        <option value="exam_noc">20. परीक्षा / उच्च शिक्षा हेतु NOC (Exam / Higher Study NOC)</option>
+                        <option value="dept_noc">21. अन्य विभागीय परीक्षा / पासपोर्ट हेतु NOC (General NOC)</option>
+                        <option value="transfer_req">22. ऐच्छिक / पारस्परिक स्थानांतरण अनुरोध (Transfer Request)</option>
+                    </optgroup>
+                    <optgroup label="✍️ स्वयं आवेदन लिखें (Custom)">
+                        <option value="custom">23. अन्य / स्वयं विषय एवं आवेदन लिखें (Write Custom Application)</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <!-- Custom Application Subject & Body Box -->
+            <div class="incharge-box" id="customAppBox" style="background:#f0fdf4; border-color:#86efac;">
+                <div class="incharge-box-title" style="color:#166534;">✍️ स्वयं आवेदन लिखें (Custom Subject & Body)</div>
+                <div class="form-group">
+                    <label for="customSubject">आवेदन का विषय (Subject)</label>
+                    <input type="text" id="customSubject" placeholder="उदा. विद्यालय में आवश्यक संसाधन / अभिलेख उपलब्ध कराने के संबंध में।" oninput="updatePreview()">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="customBody">आवेदन का मुख्य विवरण (Body Text)</label>
+                    <textarea id="customBody" rows="5" placeholder="यहाँ अपना पूरा आवेदन विवरण लिखें... (आपका नाम, पदनाम, विद्यालय और e-Shikshakosh ID नीचे हस्ताक्षर में स्वतः जुड़ जाएगा)" oninput="updatePreview()"></textarea>
+                </div>
+            </div>
+
+            <!-- Dynamic SOP 2026 Guidance Box -->
+            <div class="sop-info-box" id="sopRuleBox">
+                <strong id="sopRuleTitle">नियम एवं पात्रता (SOP 2026):</strong>
+                <span id="sopRuleDesc">कैलेंडर वर्ष में 16 दिन देय; एक बार में अधिकतम 12 लगातार दिन (सार्वजनिक अवकाश सहित)।</span>
+                <div>
+                    <a href="https://drive.google.com/file/d/1iS2c02tn_ebp8SSQ4uJFfm1FgmfFAdMK/view?usp=drivesdk" id="boxSopDriveLink" target="_blank" rel="noopener" class="sop-inline-drive">
+                        📄 शिक्षा विभाग SOP (ज्ञापांक-1263) मूल पत्र देखें (Google Drive) ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dates -->
+            <div id="leaveDateFields">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fromDate" id="fromDateLabel">प्रारंभ तिथि (From Date)</label>
+                        <input type="date" id="fromDate" onchange="onDateChange()">
+                    </div>
+                    <div class="form-group" id="toDateGroup">
+                        <label for="toDate">समाप्ति तिथि (To Date)</label>
+                        <input type="date" id="toDate" onchange="onDateChange()">
+                    </div>
+                </div>
+
+                <div class="days-pill" id="daysCounterPill">📅 कुल अवकाश अवधि: 1 दिन</div>
+            </div>
+
+            <div class="form-group" id="reasonGroup">
+                <label for="reason" id="reasonLabel">कारण / विवरण <span class="opt-tag">(वैकल्पिक / Optional)</span></label>
+                <input type="text" id="reason" placeholder="उदा. आवश्यक पारिवारिक कार्य / अस्वस्थता / परीक्षा का नाम" oninput="handleInputChange()">
+            </div>
                 <div class="form-group">
                     <label for="gender">आवेदक का लिंग (Gender)</label>
                     <select id="gender" onchange="onGenderChange()">
@@ -1046,7 +1104,7 @@
                 <strong id="sopRuleTitle">नियम एवं पात्रता (SOP 2026):</strong>
                 <span id="sopRuleDesc">कैलेंडर वर्ष में 16 दिन देय; एक बार में अधिकतम 12 लगातार दिन (सार्वजनिक अवकाश सहित)।</span>
                 <div>
-                    <a href="https://drive.google.com/drive/folders/1-bihar-education-sop-2026" id="boxSopDriveLink" target="_blank" rel="noopener" class="sop-inline-drive">
+                    <a href="https://drive.google.com/file/d/1iS2c02tn_ebp8SSQ4uJFfm1FgmfFAdMK/view?usp=drivesdk" id="boxSopDriveLink" target="_blank" rel="noopener" class="sop-inline-drive">
                         📄 शिक्षा विभाग SOP (ज्ञापांक-1263) मूल पत्र देखें (Google Drive) ↗
                     </a>
                 </div>
@@ -1313,41 +1371,38 @@
             "biharTeacherApp"
         ];
         const WA_GATE_KEY = "bihar_teacher_wa_joined_v1";
-        const SOP_DRIVE_URL = "https://drive.google.com/drive/folders/1-bihar-education-sop-2026";
+        const SOP_DRIVE_URL = "https://drive.google.com/file/d/1iS2c02tn_ebp8SSQ4uJFfm1FgmfFAdMK/view?usp=drivesdk";
 
         let rawSignatureDataUrl = "";
         let processedSignatureDataUrl = "";
-        let uploadedAttachments = []; // { id, name, type, dataUrl }
-
-        // Cropper State
+        let uploadedAttachments = [];
         let cropState = {
-            mode: "signature", // "signature" or "attachment"
+            mode: "signature",
             attachmentId: null,
             img: null,
             rotation: 0,
-            sel: { x: 0, y: 0, w: 0, h: 0 },
             dragging: false,
             startX: 0,
-            startY: 0
+            startY: 0,
+            sel: { x: 20, y: 20, w: 120, h: 120 }
         };
 
-        // Complete Bihar Education Department SOP 2026 Leave Rules (Memo 1263, Dated 27.10.2026)
         const leaveRules = {
             cl: {
                 hiName: "आकस्मिक अवकाश (Casual Leave)",
                 enName: "Casual Leave (CL)",
-                ruleHi: "कैलेंडर वर्ष में 16 दिन देय (नव-नियुक्त को समानुपातिक); सार्वजनिक अवकाश सहित लगातार अधिकतम 12 दिन। HM/HT द्वारा उसी दिन स्वीकृति।",
-                ruleEn: "16 days per calendar year (pro-rata in joining year); max 12 consecutive days including holidays. Same-day sanction by HM/HT.",
+                ruleHi: "कैलेंडर वर्ष में 16 दिन देय; एक बार में अधिकतम 12 लगातार दिन (सार्वजनिक अवकाश सहित)।",
+                ruleEn: "16 days per calendar year; maximum 12 consecutive days at a time (including holidays).",
                 defaultAuthorityTeacher: "hm",
                 defaultAuthorityHead: "beo",
                 autoEnclosureHi: "",
                 autoEnclosureEn: ""
             },
             sl: {
-                hiName: "विशेष आकस्मिक अवकाश (Special Casual Leave)",
+                hiName: "विशेष आकस्मिक अवकाश (Special Leave)",
                 enName: "Special Casual Leave (SL)",
-                ruleHi: "महिला शिक्षिकाओं हेतु प्रत्येक माह लगातार 02 दिन देय (कुल मिलाकर लगातार 12 दिन से अधिक नहीं)। HM/HT द्वारा उसी दिन स्वीकृति।",
-                ruleEn: "2 consecutive days per month for female teachers (max 12 consecutive days combined). Same-day sanction by HM/HT.",
+                ruleHi: "महिला शिक्षकों को प्रत्येक माह 02 दिन (वर्ष में अधिकतम 24 दिन) देय।",
+                ruleEn: "Admissible to female teachers for 2 days every month (up to 24 days per year).",
                 defaultAuthorityTeacher: "hm",
                 defaultAuthorityHead: "beo",
                 autoEnclosureHi: "",
@@ -1356,38 +1411,38 @@
             maternity: {
                 hiName: "मातृत्व / प्रसव अवकाश (Maternity Leave)",
                 enName: "Maternity Leave",
-                ruleHi: "बिहार सेवा संहिता नियम-220: 2 से कम जीवित संतान वाली महिला शिक्षिका को 180 दिन पूर्ण वेतन पर देय (गर्भपात में 6 सप्ताह)। DEO द्वारा स्वीकृति।",
-                ruleEn: "Bihar Service Code Rule 220: 180 days on full pay for female teachers with fewer than 2 surviving children (6 weeks for miscarriage). Sanctioned by DEO.",
+                ruleHi: "बिहार सेवा संहिता नियम-220: प्रथम दो जीवित संतानों के लिए पूर्ण वेतन पर 180 दिन देय।",
+                ruleEn: "Bihar Service Code Rule 220: Up to 180 days on full pay for first two surviving children.",
                 defaultAuthorityTeacher: "deo_via_hm",
                 defaultAuthorityHead: "deo_via_beo",
-                autoEnclosureHi: "चिकित्सकीय / प्रसव संबंधी प्रमाण-पत्र की छायाप्रति।",
-                autoEnclosureEn: "Copy of Medical / Expected Delivery Certificate."
+                autoEnclosureHi: "चिकित्सकीय प्रमाण-पत्र / अल्ट्रासाउंड रिपोर्ट एवं स्व-घोषणा पत्र",
+                autoEnclosureEn: "Medical Certificate / Ultrasound Report & Self-Declaration"
             },
             ccl: {
-                hiName: "शिशु देखभाल अवकाश (Child Care Leave - CCL)",
+                hiName: "शिशु देखभाल अवकाश (Child Care Leave)",
                 enName: "Child Care Leave (CCL)",
-                ruleHi: "नियम-220(A): संपूर्ण सेवाकाल में 2 संतान तक अधिकतम 730 दिन। वर्ष में अधिकतम 3 बार एवं एक बार में न्यूनतम 15 दिन अनिवार्य।",
-                ruleEn: "Rule 220(A): Max 730 days across service for up to 2 minor children. Max 3 spells/year and minimum 15 days per spell.",
+                ruleHi: "नियम-220(A): 18 वर्ष से कम आयु के दो ज्येष्ठ संतानों की देखभाल हेतु संपूर्ण सेवाकाल में 730 दिन।",
+                ruleEn: "Rule 220(A): Up to 730 days during entire service for care of two eldest minor children.",
                 defaultAuthorityTeacher: "deo_via_hm",
                 defaultAuthorityHead: "deo_via_beo",
-                autoEnclosureHi: "संतान के जन्म प्रमाण-पत्र / आवश्यकता संबंधी प्रमाण-पत्र की छायाप्रति।",
-                autoEnclosureEn: "Copy of Child's Birth Certificate / Supporting Document."
+                autoEnclosureHi: "संतान के जन्म प्रमाण-पत्र की छायाप्रति एवं स्व-घोषणा पत्र",
+                autoEnclosureEn: "Copy of Child's Birth Certificate & Self-Declaration"
             },
             paternity: {
                 hiName: "पितृत्व अवकाश (Paternity Leave)",
                 enName: "Paternity Leave",
-                ruleHi: "वित्त विभाग परिपत्र-9889: 2 से कम जीवित संतान वाले पुरुष शिक्षक को प्रसव की संभावित तिथि से 15 दिन पूर्व से 6 माह के भीतर लगातार 15 दिन।",
-                ruleEn: "Finance Dept Circular 9889: 15 consecutive days for male teachers with fewer than 2 surviving children (from 15 days before EDD up to 6 months after delivery).",
-                defaultAuthorityTeacher: "deo_via_hm",
-                defaultAuthorityHead: "deo_via_beo",
-                autoEnclosureHi: "पत्नी के प्रसव / जन्म प्रमाण-पत्र की छायाप्रति।",
-                autoEnclosureEn: "Copy of Wife's Delivery / Hospital Certificate."
+                ruleHi: "वित्त विभाग परिपत्र-9889: प्रथम दो संतानों के जन्म के 15 दिन पूर्व से 6 माह के भीतर 15 दिन देय।",
+                ruleEn: "Finance Dept Circular 9889: 15 days admissible from 15 days before to 6 months after childbirth.",
+                defaultAuthorityTeacher: "hm",
+                defaultAuthorityHead: "beo",
+                autoEnclosureHi: "पत्नी का प्रसव / चिकित्सा प्रमाण-पत्र",
+                autoEnclosureEn: "Wife's Delivery / Medical Certificate"
             },
             el: {
                 hiName: "उपार्जित अवकाश (Earned Leave)",
                 enName: "Earned Leave (EL)",
-                ruleHi: "नियम-227 एवं 240(घ): प्रथम 3 वर्ष की सेवा पूर्ण होने के उपरांत अर्जित अवकाश देय (अधिकतम 300 दिन संचय सीमा)। DEO द्वारा स्वीकृति।",
-                ruleEn: "Rules 227 & 240(d): Earned Leave accrues after completing first 3 years of service (max 300 days accumulation). Sanctioned by DEO.",
+                ruleHi: "नियम-227 एवं 240(घ): सेवा अभिलेख में संचित उपार्जित अवकाश से देय।",
+                ruleEn: "Rules 227 & 240(d): Admissible against Earned Leave balance in Service Book.",
                 defaultAuthorityTeacher: "deo_via_hm",
                 defaultAuthorityHead: "deo_via_beo",
                 autoEnclosureHi: "",
@@ -1396,28 +1451,28 @@
             hpl: {
                 hiName: "आधे वेतन पर छुट्टी (Half Pay Leave)",
                 enName: "Half Pay Leave (HPL)",
-                ruleHi: "बिहार सेवा संहिता नियम-232, 233 एवं 248 के अंतर्गत निजी कार्य अथवा चिकित्सा प्रमाण-पत्र के आधार पर देय। DEO द्वारा स्वीकृति।",
-                ruleEn: "Granted for private affairs or on medical certificate under Bihar Service Code Rules 232, 233 & 248. Sanctioned by DEO.",
+                ruleHi: "नियम-232, 233 एवं 248: प्रत्येक पूर्ण सेवा वर्ष पर 20 दिन अर्द्धवेतन अवकाश देय।",
+                ruleEn: "Rules 232, 233 & 248: 20 days admissible for each completed year of service.",
                 defaultAuthorityTeacher: "deo_via_hm",
                 defaultAuthorityHead: "deo_via_beo",
                 autoEnclosureHi: "",
                 autoEnclosureEn: ""
             },
             commuted: {
-                hiName: "रूपांतरित चिकित्सा अवकाश (Commuted Medical Leave)",
+                hiName: "रूपांतरित चिकित्सा अवकाश (Commuted Leave)",
                 enName: "Commuted Medical Leave",
-                ruleHi: "नियम-234 एवं 248: चिकित्सा प्रमाण-पत्र के आधार पर आधे वेतन की छुट्टी को पूर्ण वेतन में रूपांतरित (संपूर्ण सेवाकाल में अधिकतम 180 दिन)।",
-                ruleEn: "Rules 234 & 248: Conversion of Half Pay Leave into full pay on Medical Certificate (max 180 days in entire service).",
+                ruleHi: "नियम-234: चिकित्सकीय प्रमाण-पत्र पर आधे वेतन की छुट्टी को पूर्ण वेतन में रूपांतरित कर देय।",
+                ruleEn: "Rule 234: Half Pay Leave commuted into full pay leave on valid Medical Certificate.",
                 defaultAuthorityTeacher: "deo_via_hm",
                 defaultAuthorityHead: "deo_via_beo",
-                autoEnclosureHi: "पंजीकृत चिकित्सक द्वारा निर्गत चिकित्सा प्रमाण-पत्र (Medical Certificate)।",
-                autoEnclosureEn: "Medical Certificate issued by Registered Medical Practitioner."
+                autoEnclosureHi: "निबंधित चिकित्सक का चिकित्सा प्रमाण-पत्र (Medical Certificate)",
+                autoEnclosureEn: "Registered Medical Practitioner's Medical Certificate"
             },
             eol: {
-                hiName: "असाधारण अवकाश (Extraordinary Leave without pay)",
-                enName: "Extraordinary Leave (Without Pay)",
-                ruleHi: "नियम-180, 236 एवं 240(घ): जब कोई अन्य अवकाश देय न हो तब वेतन-रहित असाधारण अवकाश स्वीकृत किया जा सकता है।",
-                ruleEn: "Rules 180, 236 & 240(d): Extraordinary Leave without pay when no other leave is admissible.",
+                hiName: "असाधारण अवकाश (Extraordinary Leave)",
+                enName: "Extraordinary Leave (EOL)",
+                ruleHi: "नियम-180 एवं 236: जब कोई अन्य अवकाश देय न हो तब वेतन-रहित असाधारण अवकाश देय।",
+                ruleEn: "Rules 180 & 236: Leave without pay when no other leave is admissible.",
                 defaultAuthorityTeacher: "deo_via_hm",
                 defaultAuthorityHead: "deo_via_beo",
                 autoEnclosureHi: "",
@@ -1425,23 +1480,163 @@
             },
             lnd: {
                 hiName: "अदेय छुट्टी (Leave Not Due)",
-                enName: "Leave Not Due (Medical Ground)",
-                ruleHi: "नियम-235: केवल चिकित्सा प्रमाण-पत्र के आधार पर पूरे सेवाकाल में अधिकतम 180 दिन (भविष्य में अर्जित होने वाली HPL से समायोज्य)।",
-                ruleEn: "Rule 235: Max 180 days in entire service strictly on Medical Certificate, adjustable against future Half Pay Leave.",
+                enName: "Leave Not Due (LND)",
+                ruleHi: "नियम-235: केवल चिकित्सकीय प्रमाण-पत्र के आधार पर भविष्य में अर्जित होने वाले HPL से समायोज्य।",
+                ruleEn: "Rule 235: Granted strictly on Medical Certificate, adjusted against future HPL.",
                 defaultAuthorityTeacher: "deo_via_hm",
                 defaultAuthorityHead: "deo_via_beo",
-                autoEnclosureHi: "चिकित्सा प्रमाण-पत्र (Medical Certificate) की प्रति।",
-                autoEnclosureEn: "Copy of Medical Certificate."
+                autoEnclosureHi: "चिकित्सा प्रमाण-पत्र एवं फिटनेस अंडरटेकिंग",
+                autoEnclosureEn: "Medical Certificate & Fitness Undertaking"
             },
             compensatory: {
                 hiName: "क्षतिपूर्ति अवकाश (Compensatory Leave)",
                 enName: "Compensatory Leave",
-                ruleHi: "SOP कंडिका-5: ग्रीष्मावकाश / दीर्घावकाश के दौरान सक्षम प्राधिकार के आदेश से विभागीय कार्य (परीक्षा, चुनाव, जनगणना, मूल्यांकन) करने पर देय।",
-                ruleEn: "SOP Para 5: Granted in lieu of official duty (exams, election, census, evaluation) performed during vacation under competent order.",
+                ruleHi: "SOP-2026 कंडिका-5: दीर्घावकाश में सक्षम प्राधिकार के आदेश से किए गए विभागीय कार्य के बदले देय।",
+                ruleEn: "SOP 2026 Para 5: Admissible in lieu of official duty performed during vacation on competent order.",
                 defaultAuthorityTeacher: "hm",
                 defaultAuthorityHead: "beo",
-                autoEnclosureHi: "प्रतिनियुक्ति आदेश एवं कार्य समाप्ति प्रमाण-पत्र की छायाप्रति।",
-                autoEnclosureEn: "Copy of Deputation Order and Duty Completion Certificate."
+                autoEnclosureHi: "दीर्घावकाश में कार्य करने संबंधी सक्षम प्राधिकार के आदेश की छायाप्रति",
+                autoEnclosureEn: "Copy of Competent Authority's Duty Order during Vacation"
+            },
+            joining_leave: {
+                category: "service",
+                singleDate: true,
+                hiName: "अवकाश उपरांत विद्यालय में योगदान स्वीकृति",
+                enName: "Joining Duty after Availing Leave",
+                ruleHi: "अवकाश समाप्ति के तुरंत बाद पूर्वाहन/अपराहन में विद्यालय में योगदान देना एवं e-Shikshakosh पर अद्यतन करना अनिवार्य है।",
+                ruleEn: "Joining school immediately upon expiry of leave and updating status on e-Shikshakosh.",
+                defaultAuthorityTeacher: "hm",
+                defaultAuthorityHead: "beo",
+                autoEnclosureHi: "स्वीकृत अवकाश आदेश की छायाप्रति (एवं चिकित्सा अवकाश की स्थिति में फिटनेस प्रमाण-पत्र)",
+                autoEnclosureEn: "Copy of Sanctioned Leave Order (and Medical Fitness Certificate if applicable)"
+            },
+            joining_new: {
+                category: "service",
+                singleDate: true,
+                hiName: "नव-नियुक्त / स्थानांतरित पद पर विद्यालय में योगदान",
+                enName: "Joining on New Appointment / Transfer",
+                ruleHi: "नियुक्ति / पदस्थापन / स्थानांतरण पत्र के आलोक में निर्धारित समय-सीमा के भीतर विद्यालय में योगदान समर्पित करना।",
+                ruleEn: "Submitting joining report at the posted school within stipulated time as per appointment/transfer order.",
+                defaultAuthorityTeacher: "hm",
+                defaultAuthorityHead: "beo",
+                autoEnclosureHi: "पदस्थापन / स्थानांतरण आदेश पत्र, विरमन प्रमाण-पत्र एवं शैक्षणिक प्रमाण-पत्रों की स्व-अभिप्रमाणित छायाप्रति",
+                autoEnclosureEn: "Posting/Transfer Order, Relieving Certificate & Self-attested Educational Certificates"
+            },
+            pending_salary: {
+                category: "service",
+                hiName: "लंबित / बकाया वेतन भुगतान",
+                enName: "Payment of Pending / Arrear Salary",
+                ruleHi: "अनुुपस्थिति विवरणी (Absentee Statement) एवं e-Shikshakosh उपस्थिति के आधार पर लंबित वेतन भुगतान हेतु आवेदन।",
+                ruleEn: "Application for release of pending/arrear salary based on Absentee Statement & e-Shikshakosh attendance.",
+                defaultAuthorityTeacher: "deo_via_hm",
+                defaultAuthorityHead: "deo_via_beo",
+                autoEnclosureHi: "अनुपस्थिति विवरणी, योगदान स्वीकृति पत्र एवं बैंक पासबुक की छायाप्रति",
+                autoEnclosureEn: "Absentee Statement, Joining Acceptance & Bank Passbook Copy"
+            },
+            increment: {
+                category: "service",
+                singleDate: true,
+                hiName: "वार्षिक वेतन वृद्धि (Annual Increment) की स्वीकृति",
+                enName: "Grant of Annual Salary Increment",
+                ruleHi: "बिहार राज्य विद्यालय अध्यापक नियमावली / सेवा शर्त के अनुरूप संतोषजनक सेवा पूर्ण करने पर वार्षिक वेतन वृद्धि देय।",
+                ruleEn: "Annual increment admissible upon completion of qualifying service period as per Bihar Teacher Service Rules.",
+                defaultAuthorityTeacher: "deo_via_hm",
+                defaultAuthorityHead: "deo_via_beo",
+                autoEnclosureHi: "सेवा-पुस्तिका की छायाप्रति एवं अंतिम वेतन पर्ची (Pay Slip)",
+                autoEnclosureEn: "Copy of Service Book & Last Pay Slip"
+            },
+            service_book: {
+                category: "service",
+                hideDates: true,
+                hiName: "सेवा-पुस्तिका (Service Book) संधारण एवं अद्यतन",
+                enName: "Opening / Updating of Service Book",
+                ruleHi: "शिक्षक की नियुक्ति, योगदान, वेतन निर्धारण एवं अवकाश विवरण का सेवा-पुस्तिका में विधिवत संधारण।",
+                ruleEn: "Proper entry and verification of appointment, joining, pay fixation and leave records in Service Book.",
+                defaultAuthorityTeacher: "deo_via_hm",
+                defaultAuthorityHead: "deo_via_beo",
+                autoEnclosureHi: "नियुक्ति पत्र, योगदान पत्र, प्रशिक्षण प्रमाण-पत्र एवं आधार/पैन कार्ड की छायाप्रति",
+                autoEnclosureEn: "Appointment Letter, Joining Report, Training Certificate & PAN/Aadhaar Copy"
+            },
+            pran_pay: {
+                category: "service",
+                hideDates: true,
+                hiName: "PRAN (NPS) आवंटन / वेतन संरक्षण (Pay Protection)",
+                enName: "PRAN (NPS) Allotment / Pay Protection",
+                ruleHi: "पूर्व नियोजित से BPSC विद्यालय अध्यापक / विशिष्ट शिक्षक बने शिक्षकों के लिए PRAN शिफ्टिंग एवं वेतन संरक्षण।",
+                ruleEn: "PRAN shifting and Pay Protection for previously working Niyojit teachers appointed as BPSC/Exclusive Teachers.",
+                defaultAuthorityTeacher: "deo_via_hm",
+                defaultAuthorityHead: "deo_via_beo",
+                autoEnclosureHi: "पूर्व सेवा का LPC (अंतिम वेतन प्रमाण-पत्र), विरमन पत्र एवं PRAN कार्ड की छायाप्रति",
+                autoEnclosureEn: "Previous Service LPC, Relieving Letter & Copy of PRAN Card"
+            },
+            eshiksha_att: {
+                category: "service",
+                hiName: "e-Shikshakosh पोर्टल पर ऑनलाइन उपस्थिति सुधार",
+                enName: "Correction of Online Attendance on e-Shikshakosh",
+                ruleHi: "तकनीकी त्रुटि / नेटवर्क समस्या के कारण e-Shikshakosh पर मार्क न हो सकी उपस्थिति के सत्यापन एवं सुधार हेतु।",
+                ruleEn: "Verification and regularization of attendance missed on e-Shikshakosh due to technical/network glitch.",
+                defaultAuthorityTeacher: "beo",
+                defaultAuthorityHead: "beo",
+                autoEnclosureHi: "विद्यालय उपस्थिति पंजी की अभिप्रमाणित छायाप्रति एवं लोकेशन स्क्रीनशॉट",
+                autoEnclosureEn: "Certified Copy of School Attendance Register & App Screenshot"
+            },
+            hq_leave: {
+                category: "service",
+                hiName: "मुख्यालय छोड़ने की अनुमति (Permission to Leave HQ)",
+                enName: "Permission to Leave Headquarters",
+                ruleHi: "अवकाश अवधि या रविवार/सार्वजनिक अवकाश में जिला मुख्यालय से बाहर जाने हेतु सक्षम प्राधिकार की पूर्वानुमति।",
+                ruleEn: "Prior permission of competent authority to leave headquarters during leave or gazetted holidays.",
+                defaultAuthorityTeacher: "hm",
+                defaultAuthorityHead: "beo",
+                autoEnclosureHi: "",
+                autoEnclosureEn: ""
+            },
+            exam_noc: {
+                category: "service",
+                hiName: "प्रतियोगी परीक्षा / उच्च शिक्षा में सम्मिलित होने हेतु NOC",
+                enName: "NOC for Appearing in Competitive Exam / Higher Study",
+                ruleHi: "विभागीय निदेशानुसार किसी परीक्षा या उच्च योग्यता अध्ययन में शामिल होने से पूर्व अनापत्ति प्रमाण-पत्र (NOC) अनिवार्य है।",
+                ruleEn: "Prior No Objection Certificate (NOC) is mandatory before appearing in any competitive exam or higher study.",
+                defaultAuthorityTeacher: "deo_via_hm",
+                defaultAuthorityHead: "deo_via_beo",
+                autoEnclosureHi: "परीक्षा के आवेदन / प्रवेश-पत्र (Admit Card) की छायाप्रति",
+                autoEnclosureEn: "Copy of Exam Application / Admit Card"
+            },
+            dept_noc: {
+                category: "service",
+                hideDates: true,
+                hiName: "अनापत्ति प्रमाण-पत्र (NOC) निर्गत करने के संबंध में",
+                enName: "Issuance of No Objection Certificate (NOC)",
+                ruleHi: "पासपोर्ट बनवाने या अन्य सरकारी प्रयोजन हेतु विभाग द्वारा निर्गत अनापत्ति प्रमाण-पत्र।",
+                ruleEn: "No Objection Certificate issued by the department for Passport or other official purposes.",
+                defaultAuthorityTeacher: "deo_via_hm",
+                defaultAuthorityHead: "deo_via_beo",
+                autoEnclosureHi: "पहचान-पत्र एवं संबंधित आवेदन की छायाप्रति",
+                autoEnclosureEn: "Copy of ID Proof & Relevant Application"
+            },
+            transfer_req: {
+                category: "service",
+                hideDates: true,
+                hiName: "ऐच्छिक / पारस्परिक स्थानांतरण (Mutual Transfer) अनुरोध",
+                enName: "Request for Optional / Mutual Transfer",
+                ruleHi: "शिक्षा विभाग की स्थानांतरण नीति के आलोक में पारिवारिक / चिकित्सीय / पारस्परिक आधार पर स्थानांतरण अनुरोध।",
+                ruleEn: "Transfer request on medical, family or mutual consent basis under Bihar Education Department Transfer Policy.",
+                defaultAuthorityTeacher: "deo_via_hm",
+                defaultAuthorityHead: "deo_via_beo",
+                autoEnclosureHi: "सहमति पत्र / चिकित्सीय प्रमाण-पत्र एवं पदस्थापन विवरण",
+                autoEnclosureEn: "Consent Letter / Medical Certificate & Posting Details"
+            },
+            custom: {
+                category: "custom",
+                hideDates: true,
+                hiName: "अन्य आवेदन (स्वयं लिखित)",
+                enName: "Custom Application",
+                ruleHi: "ऊपर दिए गए बॉक्स में अपनी आवश्यकतानुसार विषय (Subject) और आवेदन का पूरा विवरण स्वयं लिखें।",
+                ruleEn: "Write your custom Subject and full Application Body in the box above as per your requirement.",
+                defaultAuthorityTeacher: "hm",
+                defaultAuthorityHead: "beo",
+                autoEnclosureHi: "",
+                autoEnclosureEn: ""
             }
         };
 
@@ -1451,21 +1646,20 @@
             toast.textContent = msg;
             toast.classList.add("show");
             clearTimeout(toast._timer);
-            toast._timer = setTimeout(() => {
-                toast.classList.remove("show");
-            }, 2600);
+            toast._timer = setTimeout(() => toast.classList.remove("show"), 2600);
         }
 
-        function formatDate(isoStr) {
-            if (!isoStr || !isoStr.includes("-")) return "____/____/2026";
-            const [y, m, d] = isoStr.split("-");
-            return `${d}/${m}/${y}`;
+        function formatDate(dateStr) {
+            if (!dateStr) return "____/____/2026";
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
 
         function calculateDays(fromStr, toStr) {
             if (!fromStr || !toStr) return 1;
-            const d1 = new Date(fromStr + "T00:00:00");
-            const d2 = new Date(toStr + "T00:00:00");
+            const d1 = new Date(fromStr);
+            const d2 = new Date(toStr);
             const diff = Math.round((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
             return diff > 0 ? diff : 1;
         }
@@ -1480,61 +1674,10 @@
         }
 
         function onLanguageChange() {
-            const lang = document.getElementById("lang").value;
-            const translitBar = document.getElementById("translitBar");
-            if (translitBar) {
-                translitBar.style.display = lang === "hi" ? "flex" : "none";
-            }
             updateDropdownLabelsByLanguage();
             onLeaveTypeChange();
             saveProfileToLocal();
             updatePreview();
-        }
-
-        /* Google Input Tools Hindi Transliteration */
-        async function transliterateWordToHindi(word) {
-            if (!word || !/^[a-zA-Z]+$/.test(word)) return word;
-            try {
-                const url = `https://inputtools.google.com/request?text=${encodeURIComponent(word)}&itc=hi-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8`;
-                const res = await fetch(url);
-                const data = await res.json();
-                if (data && data[0] === "SUCCESS" && data[1] && data[1][0] && data[1][0][1] && data[1][0][1][0]) {
-                    return data[1][0][1][0];
-                }
-            } catch (e) {
-                // Fallback silently if offline
-            }
-            return word;
-        }
-
-        function attachHindiTransliteration() {
-            const targetIds = ["reason", "inchargeTeacherName", "teacherName", "schoolName", "blockName", "districtName", "address", "enclosureText"];
-            targetIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                el.addEventListener("keyup", async function (e) {
-                    const lang = document.getElementById("lang").value;
-                    const enabled = document.getElementById("hindiTranslitCheck").checked;
-                    if (lang !== "hi" || !enabled) return;
-                    if (e.key !== " " && e.key !== "Enter") return;
-
-                    const cursor = el.selectionStart;
-                    const val = el.value;
-                    const beforeCursor = val.slice(0, cursor);
-                    const match = beforeCursor.match(/([a-zA-Z]+)(\s+)$/);
-                    if (!match) return;
-
-                    const engWord = match[1];
-                    const trailingSpace = match[2];
-                    const hindiWord = await transliterateWordToHindi(engWord);
-                    if (hindiWord && hindiWord !== engWord) {
-                        const newBefore = beforeCursor.slice(0, beforeCursor.length - match[0].length) + hindiWord + trailingSpace;
-                        el.value = newBefore + val.slice(cursor);
-                        el.setSelectionRange(newBefore.length, newBefore.length);
-                        handleInputChange();
-                    }
-                });
-            });
         }
 
         function updateDropdownLabelsByLanguage() {
@@ -1609,9 +1752,39 @@
             const rule = leaveRules[type] || leaveRules.cl;
 
             document.getElementById("sopRuleTitle").textContent =
-                lang === "en" ? "SOP 2026 Eligibility & Timeline:" : "नियम एवं पात्रता (SOP 2026):";
+                lang === "en" ? "Departmental Rule & Guidance:" : "विभागीय नियम एवं मार्गदर्शन:";
             document.getElementById("sopRuleDesc").textContent =
                 lang === "en" ? rule.ruleEn : rule.ruleHi;
+
+            // Toggle Custom Box vs Standard Date/Reason Fields
+            const customBox = document.getElementById("customAppBox");
+            const dateFields = document.getElementById("leaveDateFields");
+            const toDateGroup = document.getElementById("toDateGroup");
+            const daysPill = document.getElementById("daysCounterPill");
+            const fromDateLabel = document.getElementById("fromDateLabel");
+            const reasonGroup = document.getElementById("reasonGroup");
+
+            if (type === "custom") {
+                customBox.classList.add("active");
+                dateFields.style.display = "none";
+                reasonGroup.style.display = "none";
+            } else {
+                customBox.classList.remove("active");
+                reasonGroup.style.display = "block";
+                if (rule.hideDates) {
+                    dateFields.style.display = "none";
+                } else if (rule.singleDate) {
+                    dateFields.style.display = "block";
+                    toDateGroup.style.display = "none";
+                    daysPill.style.display = "none";
+                    fromDateLabel.textContent = lang === "en" ? "Effective / Joining Date" : "प्रभावी / योगदान तिथि";
+                } else {
+                    dateFields.style.display = "block";
+                    toDateGroup.style.display = "block";
+                    daysPill.style.display = "inline-flex";
+                    fromDateLabel.textContent = lang === "en" ? "From Date" : "प्रारंभ तिथि (From Date)";
+                }
+            }
 
             // Route authority automatically per SOP 2026
             document.getElementById("authority").value = isHeadDesignationSelected()
@@ -1676,6 +1849,14 @@
             const isFemale = gender === "female";
 
             if (lang === "en") {
+                const customBodyVal = document.getElementById("customBody").value.trim();
+                if (type === "custom") {
+                    const formattedCustom = customBodyVal
+                        ? customBodyVal.split(/\n+/).map(line => `<p>${line}</p>`).join("")
+                        : `<p>With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${id}</strong>) at <strong>${school}</strong>, beg to submit my request for your kind consideration and necessary action.</p>`;
+                    return formattedCustom;
+                }
+
                 const reasonPhrase = reason ? ` due to <strong>${reason}</strong>` : "";
                 const periodPhrase = `from <strong>${fromFmt}</strong> to <strong>${toFmt}</strong> (total <strong>${days} ${days > 1 ? "days" : "day"}</strong>)`;
                 const intro = `With due respect, I, <strong>${name}</strong>, working as <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${id}</strong>) at <strong>${school}</strong>, beg to submit that `;
@@ -1715,6 +1896,28 @@
                     case "compensatory":
                         para1 = `${intro}as per Para 5 of Education Department SOP 2026, I performed official departmental duty during the scheduled vacation and accordingly require <strong>Compensatory Leave</strong> ${periodPhrase}${reasonPhrase}.`;
                         break;
+                    case "joining_leave":
+                        return `<p>${intro}after availing my sanctioned leave${reasonPhrase}, I am submitting my joining report at the school in the forenoon of <strong>${fromFmt}</strong>.</p><p>Therefore, I humbly request you to kindly accept my joining and update my status on the e-Shikshakosh portal.</p>`;
+                    case "joining_new":
+                        return `<p>${intro}in compliance with the departmental appointment/transfer order${reasonPhrase}, I am submitting my joining report at <strong>${school}</strong> on <strong>${fromFmt}</strong>.</p><p>Therefore, I humbly request you to kindly accept my joining and oblige.</p>`;
+                    case "pending_salary":
+                        return `<p>${intro}my salary ${periodPhrase}${reasonPhrase} is still pending despite my regular attendance at the school.</p><p>Therefore, I humbly request you to kindly arrange for early release of my pending salary.</p>`;
+                    case "increment":
+                        return `<p>${intro}I have completed the qualifying period of continuous and satisfactory service and am eligible for my annual salary increment effective from <strong>${fromFmt}</strong>${reasonPhrase}.</p><p>Therefore, I humbly request you to kindly sanction my annual increment and make necessary entry in my Service Book.</p>`;
+                    case "service_book":
+                        return `<p>${intro}I request you to kindly open/update my Service Book with my latest service, qualification and pay details${reasonPhrase} so that my service records remain complete and up to date.</p>`;
+                    case "pran_pay":
+                        return `<p>${intro}I request you to kindly process my PRAN (NPS) shifting and Pay Protection in accordance with Bihar Education Department guidelines${reasonPhrase}.</p>`;
+                    case "eshiksha_att":
+                        return `<p>${intro}due to technical/network issues${reasonPhrase}, my online attendance on the e-Shikshakosh portal could not be recorded ${periodPhrase}, even though I was physically present and performed my duties in school.</p><p>Therefore, I humbly request you to kindly verify and regularize my attendance on e-Shikshakosh.</p>`;
+                    case "hq_leave":
+                        return `<p>${intro}I seek prior permission to leave the headquarters ${periodPhrase}${reasonPhrase}. During this period, my contact number will remain <strong>${mobile}</strong>.</p>`;
+                    case "exam_noc":
+                        return `<p>${intro}I intend to appear in the competitive examination / pursue higher studies${reasonPhrase} scheduled ${periodPhrase}. I assure you that normal school teaching will not be adversely affected.</p><p>Therefore, I humbly request you to kindly issue me a No Objection Certificate (NOC).</p>`;
+                    case "dept_noc":
+                        return `<p>${intro}I require a departmental No Objection Certificate (NOC)${reasonPhrase}. I hereby declare that no departmental proceeding or financial recovery is pending against me.</p><p>Therefore, I humbly request you to kindly issue the required NOC.</p>`;
+                    case "transfer_req":
+                        return `<p>${intro}due to compelling personal/family circumstances${reasonPhrase}, I humbly request consideration of my optional/mutual transfer in accordance with the Bihar Education Department Transfer Policy.</p>`;
                     default:
                         para1 = `${intro}I require leave ${periodPhrase}${reasonPhrase}.`;
                 }
@@ -1740,6 +1943,15 @@
             const periodClause = `दिनांक <strong>${fromFmt}</strong> से दिनांक <strong>${toFmt}</strong> तक कुल <strong>${days} ${days > 1 ? "दिनों" : "दिन"}</strong>`;
 
             const baseIntro = `सविनय निवेदन है कि मैं <strong>${name}</strong>, पद- <strong>${designation}</strong> (e-Shikshakosh ID: <strong>${id}</strong>), आपके विद्यालय <strong>${school}</strong> में कार्यरत ${verbHoon}।`;
+            const honorific = isFemaleAuthority ? "महोदया" : "श्रीमान्";
+
+            if (type === "custom") {
+                const customBodyVal = document.getElementById("customBody").value.trim();
+                if (customBodyVal) {
+                    return customBodyVal.split(/\n+/).map(line => `<p>${line}</p>`).join("");
+                }
+                return `<p>${baseIntro} मुझे आपके समक्ष अपना निवेदन प्रस्तुत करना है।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि उपरोक्त विषय पर सहानुभूतिपूर्वक विचार करते हुए आवश्यक कार्रवाई करने की कृपा की जाए।</p>`;
+            }
 
             let para1 = "";
             switch (type) {
@@ -1776,6 +1988,28 @@
                 case "compensatory":
                     para1 = `${baseIntro} शिक्षा विभाग के मानक संचालन प्रक्रिया (SOP-2026) की कंडिका-5 के आलोक में दीर्घावकाश अवधि में विभागीय कार्य सम्पादित करने के फलस्वरूप मुझे${reasonClause} ${periodClause} के <strong>क्षतिपूर्ति अवकाश</strong> की आवश्यकता है।`;
                     break;
+                case "joining_leave":
+                    return `<p>${baseIntro} मैं अपने स्वीकृत अवकाश${reasonClause} की समाप्ति के उपरांत आज दिनांक <strong>${fromFmt}</strong> को पूर्वाहन में विद्यालय में अपना योगदान समर्पित ${kartiKarta}।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मेरा योगदान स्वीकृत करते हुए e-Shikshakosh पोर्टल पर अद्यतन करने की कृपा की जाए।</p>`;
+                case "joining_new":
+                    return `<p>${baseIntro} विभागीय पदस्थापन / स्थानांतरण आदेश${reasonClause} के अनुपालन में मैं आज दिनांक <strong>${fromFmt}</strong> को पूर्वाहन में <strong>${school}</strong> में अपना योगदान समर्पित ${kartiKarta}।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मेरा योगदान स्वीकृत करने की कृपा की जाए।</p>`;
+                case "pending_salary":
+                    return `<p>${baseIntro} विद्यालय में नियमित रूप से कर्तव्य निर्वहन करने के बावजूद मेरा ${periodClause} का वेतन${reasonClause} अभी तक लंबित है, जिससे मुझे आर्थिक कठिनाई का सामना करना पड़ रहा है।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मेरे लंबित वेतन का शीघ्र भुगतान कराने की कृपा की जाए।</p>`;
+                case "increment":
+                    return `<p>${baseIntro} मैंने संतोषजनक सेवा की निर्धारित अवधि पूर्ण कर ली है तथा विभागीय नियमानुसार दिनांक <strong>${fromFmt}</strong> से वार्षिक वेतन वृद्धि (Annual Increment)${reasonClause} की पात्रता ${isFemale ? "रखती" : "रखता"} ${verbHoon}।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मेरी वार्षिक वेतन वृद्धि स्वीकृत करते हुए सेवा-पुस्तिका में अंकित करने की कृपा की जाए।</p>`;
+                case "service_book":
+                    return `<p>${baseIntro} मेरी नियुक्ति, योगदान, प्रशिक्षण एवं वेतन निर्धारण संबंधी विवरणों का मेरी सेवा-पुस्तिका (Service Book) में संधारण एवं अद्यतन किया जाना आवश्यक है${reasonClause}।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मेरी सेवा-पुस्तिका संधारित एवं अद्यतन करने की कृपा की जाए।</p>`;
+                case "pran_pay":
+                    return `<p>${baseIntro} शिक्षा विभाग के दिशा-निदेशों के आलोक में मेरे पूर्व सेवा के आधार पर PRAN (NPS) शिफ्टिंग एवं वेतन संरक्षण (Pay Protection) का लाभ स्वीकृत किया जाना है${reasonClause}।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि संलग्न अभिलेखों के आधार पर PRAN एवं वेतन संरक्षण की स्वीकृति प्रदान करने की कृपा की जाए।</p>`;
+                case "eshiksha_att":
+                    return `<p>${baseIntro} मैं ${periodClause} तक विद्यालय में भौतिक रूप से उपस्थित रहकर शिक्षण कार्य संपादित ${isFemale ? "करती रही" : "करता रहा"}, परंतु तकनीकी / नेटवर्क त्रुटि${reasonClause} के कारण e-Shikshakosh पोर्टल पर मेरी ऑनलाइन उपस्थिति दर्ज नहीं हो सकी।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि विद्यालय उपस्थिति पंजी से मिलान करते हुए मेरी e-Shikshakosh उपस्थिति सुधारने की कृपा की जाए।</p>`;
+                case "hq_leave":
+                    return `<p>${baseIntro} मुझे${reasonClause} ${periodClause} तक जिला मुख्यालय से बाहर जाने की आवश्यकता है। उक्त अवधि में मेरा संपर्क मोबाइल नंबर <strong>${mobile}</strong> रहेगा।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मुझे मुख्यालय छोड़ने की अनुमति प्रदान करने की कृपा की जाए।</p>`;
+                case "exam_noc":
+                    return `<p>${baseIntro} मैं ${periodClause} को आयोजित होने वाली प्रतियोगी परीक्षा / उच्च योग्यता अध्ययन${reasonClause} में सम्मिलित होना ${isFemale ? "चाहती" : "चाहता"} ${verbHoon}। इससे विद्यालय के शिक्षण कार्य पर कोई प्रतिकूल प्रभाव नहीं पड़ेगा।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मुझे उक्त परीक्षा / अध्ययन में सम्मिलित होने हेतु अनापत्ति प्रमाण-पत्र (NOC) निर्गत करने की कृपा की जाए।</p>`;
+                case "dept_noc":
+                    return `<p>${baseIntro} मुझे${reasonClause} हेतु विभागीय अनापत्ति प्रमाण-पत्र (NOC) की आवश्यकता है। मेरे विरुद्ध किसी प्रकार की विभागीय कार्रवाई अथवा बकाया लंबित नहीं है।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मुझे अनापत्ति प्रमाण-पत्र (NOC) निर्गत करने की कृपा की जाए।</p>`;
+                case "transfer_req":
+                    return `<p>${baseIntro} शिक्षा विभाग की स्थानांतरण नीति के आलोक में पारिवारिक / चिकित्सीय कारणों${reasonClause} से मैं अपना ऐच्छिक / पारस्परिक स्थानांतरण अनुरोध प्रस्तुत ${kartiKarta}।</p><p>अतः ${honorific} से विनम्र प्रार्थना है कि मेरे स्थानांतरण आवेदन पर सहानुभूतिपूर्वक विचार करने की कृपा की जाए।</p>`;
                 default:
                     para1 = `${baseIntro} मुझे${reasonClause} ${periodClause} के अवकाश की आवश्यकता है।`;
             }
@@ -1790,7 +2024,6 @@
             const addrClause = address ? `पता <strong>${address}</strong> एवं ` : "";
             para2 += `अवकाश अवधि में मेरा संपर्क ${addrClause}मोबाइल नंबर <strong>${mobile}</strong> रहेगा। अवकाश समाप्ति के पश्चात् मैं पुनः अपने कर्तव्य पर योगदान ${dungiDunga}।`;
 
-            const honorific = isFemaleAuthority ? "महोदया" : "श्रीमान्";
             const leaveShort = (leaveRules[type] || leaveRules.cl).hiName.split("(")[0].trim();
             const para3 = `अतः ${honorific} से विनम्र प्रार्थना है कि उपरोक्त परिस्थिति पर सहानुभूतिपूर्वक विचार करते हुए ${periodClause} का <strong>${leaveShort}</strong> स्वीकृत करने की कृपा की जाए। इसके लिए मैं सदा आपका आभारी ${rahungiRahunga}।`;
 
@@ -1850,11 +2083,24 @@
             document.getElementById("prevTo").innerHTML = getAuthorityBlock(authority, school, block, district, lang);
 
             // 2. Subject
+            const customSubVal = document.getElementById("customSubject").value.trim();
             const leaveTitle = lang === "en" ? rule.enName : rule.hiName;
-            document.getElementById("prevSubject").innerHTML =
-                lang === "en"
-                    ? `Subject: Application for sanction of ${days} ${days > 1 ? "days'" : "day's"} ${leaveTitle}.`
-                    : `विषय: ${days} ${days > 1 ? "दिनों" : "दिन"} के ${leaveTitle} की स्वीकृति के संबंध में।`;
+            if (type === "custom") {
+                document.getElementById("prevSubject").innerHTML =
+                    lang === "en"
+                        ? `Subject: ${customSubVal || "________________________________________"}`
+                        : `विषय: ${customSubVal || "________________________________________"}`;
+            } else if (rule.category === "service") {
+                document.getElementById("prevSubject").innerHTML =
+                    lang === "en"
+                        ? `Subject: Regarding ${leaveTitle}.`
+                        : `विषय: ${leaveTitle} के संबंध में।`;
+            } else {
+                document.getElementById("prevSubject").innerHTML =
+                    lang === "en"
+                        ? `Subject: Application for sanction of ${days} ${days > 1 ? "days'" : "day's"} ${leaveTitle}.`
+                        : `विषय: ${days} ${days > 1 ? "दिनों" : "दिन"} के ${leaveTitle} की स्वीकृति के संबंध में।`;
+            }
 
             // 3. Salutation
             if (lang === "en") {
@@ -2495,7 +2741,6 @@
             document.getElementById("applicationDate").value = todayStr;
 
             bindCropEvents();
-            attachHindiTransliteration();
             loadProfileFromLocal();
             onLanguageChange();
             filterLeavesByGender();
